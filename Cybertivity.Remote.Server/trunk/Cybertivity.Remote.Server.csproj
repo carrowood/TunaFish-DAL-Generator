@@ -101,7 +101,7 @@
                 <Reference
                     Name = "log4net"
                     AssemblyName = "log4net"
-                    HintPath = "..\..\Cybertivity.DataLib\trunk\_deps\log4net.dll"
+                    HintPath = "_deps\log4net.dll"
                 />
             </References>
         </Build>
@@ -135,6 +135,10 @@
                 />
                 <File
                     RelPath = "web.config"
+                    BuildAction = "Content"
+                />
+                <File
+                    RelPath = "_deps\log4net.dll"
                     BuildAction = "Content"
                 />
             </Include>

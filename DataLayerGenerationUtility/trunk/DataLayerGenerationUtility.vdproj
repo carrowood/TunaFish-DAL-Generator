@@ -52,6 +52,12 @@
         "Entry"
         {
         "MsmKey" = "8:_42153640391149F79618D982676CA2A7"
+        "OwnerKey" = "8:_8713D3729E70BA64402CA20B8D21CD33"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_42153640391149F79618D982676CA2A7"
         "OwnerKey" = "8:_9DC9A72C4CB420787C940CAA46B6AC5C"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -65,12 +71,6 @@
         {
         "MsmKey" = "8:_42153640391149F79618D982676CA2A7"
         "OwnerKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_42153640391149F79618D982676CA2A7"
-        "OwnerKey" = "8:_8C86BA81A7396C1F3E0072CADB15B574"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -135,14 +135,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
-        "OwnerKey" = "8:_UNDEFINED"
+        "MsmKey" = "8:_8713D3729E70BA64402CA20B8D21CD33"
+        "OwnerKey" = "8:_682178CA8BD64F0DA1EC9BB1226AB5EC"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_8C86BA81A7396C1F3E0072CADB15B574"
-        "OwnerKey" = "8:_682178CA8BD64F0DA1EC9BB1226AB5EC"
+        "MsmKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -270,7 +270,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.1.40486, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.1.184, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_27C8CA7697C167D39A1F19890D7E246F"
@@ -408,14 +408,14 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_8C86BA81A7396C1F3E0072CADB15B574"
+            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_8713D3729E70BA64402CA20B8D21CD33"
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:log4net, Version=1.2.0.21221, Culture=neutral, PublicKeyToken=b32731d11ce58905"
+            "AssemblyAsmDisplayName" = "8:log4net, Version=1.2.0.30714, Culture=neutral, PublicKeyToken=b32731d11ce58905"
                 "ScatterAssemblies"
                 {
-                    "_8C86BA81A7396C1F3E0072CADB15B574"
+                    "_8713D3729E70BA64402CA20B8D21CD33"
                     {
                     "Name" = "8:log4net.dll"
                     "Attributes" = "3:512"
@@ -443,7 +443,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.1.1845.40548, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.1.1846.179, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_9DC9A72C4CB420787C940CAA46B6AC5C"
@@ -514,7 +514,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.1.40468, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.1.162, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_DEFBE3FE47DEC9E37E7E87F3EFF1E6F3"
@@ -652,11 +652,11 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:DataLayer Generation Utility"
         "ProductCode" = "8:{F62D2850-3003-4151-96A0-5D36E8D2C26E}"
-        "PackageCode" = "8:{FACB3276-32D4-475B-B912-E2848BB87813}"
+        "PackageCode" = "8:{0F9445B5-7952-4C48-A6C5-E2CB9C0F1BC9}"
         "UpgradeCode" = "8:{B1B6C956-378F-4EBC-8962-FDB96ACEE403}"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
-        "DetectNewerInstalledVersion" = "11:FALSE"
+        "DetectNewerInstalledVersion" = "11:TRUE"
         "ProductVersion" = "8:0.6"
         "Manufacturer" = "8:Cybertivity"
         "ARPHELPTELEPHONE" = "8:"

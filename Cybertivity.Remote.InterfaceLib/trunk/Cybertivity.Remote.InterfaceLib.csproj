@@ -96,7 +96,7 @@
                 <Reference
                     Name = "log4net"
                     AssemblyName = "log4net"
-                    HintPath = "..\..\Cybertivity.DataLib\trunk\_deps\log4net.dll"
+                    HintPath = "..\..\Cybertivity.Remote.Server\trunk\_deps\log4net.dll"
                 />
             </References>
         </Build>
