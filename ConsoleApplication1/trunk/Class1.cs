@@ -38,7 +38,7 @@ namespace ConsoleApplication1
 					PerformanceCounterCategory.Delete("DataLayerCache");
 				}*/
 				
-				DataLayer.InitCacheMetrics(true);
+				//DataLayer.InitCacheMetrics(true);
 
 				CacheConfiguration.EnableUserCacheConfiguration = true;
 				Address.CacheEnabled = true;
