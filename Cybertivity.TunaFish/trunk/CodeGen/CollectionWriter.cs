@@ -220,7 +220,7 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 				_sb.Append("		public static " + _tableOptions.ClassName + "Collection GetBySqlCommand(SqlCommand cmd, DataLayer dataLayer)\r\n");
 				_sb.Append("		{\r\n");
 
-				_sb.Append("			if(cmd.Connection==null && dataLayer.ConnectionString!=string.Empty){\r\n");
+				_sb.Append("			if(cmd.Connection==null && dataLayer.ConnectionString!=string.Empty)\r\n");
 				_sb.Append("				cmd.Connection = new SqlConnection(dataLayer.ConnectionString);\r\n");
 				_sb.Append("			\r\n");
 				_sb.Append("			SqlConnection conn = cmd.Connection;\r\n");
