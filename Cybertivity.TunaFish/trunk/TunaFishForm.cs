@@ -26,7 +26,7 @@ namespace Cybertivity.TunaFish {
 	/// </summary>
 	public class TunaFishForm : System.Windows.Forms.Form {
 
-#region " Member Variables "
+		#region " Member Variables "
 		static internal System.Diagnostics.FileVersionInfo _appVersionInfo =
 			System.Diagnostics.FileVersionInfo.GetVersionInfo
 			(System.Reflection.Assembly.GetExecutingAssembly().Location);
@@ -149,13 +149,14 @@ namespace Cybertivity.TunaFish {
 		private System.Windows.Forms.MenuItem mnuHelpAbout;
 		private System.Windows.Forms.SaveFileDialog saveFileDialog1;
 		private System.Windows.Forms.OpenFileDialog openFileDialog1;
+		private System.Windows.Forms.Button btnSQL2kLockingHints;
 	
 		private enum DBType : byte {
 			SQL2K = 0
 		}
 		private DBType _dbType = DBType.SQL2K;
 
-#endregion
+		#endregion
 
 		/// <summary>
 		/// The main entry point for the application.
@@ -338,6 +339,7 @@ namespace Cybertivity.TunaFish {
 			this.mnuHelpAbout = new System.Windows.Forms.MenuItem();
 			this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
 			this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+			this.btnSQL2kLockingHints = new System.Windows.Forms.Button();
 			this.tbctlServerTypes.SuspendLayout();
 			this.tabSql2k.SuspendLayout();
 			this.pnlSql2kTablesViews.SuspendLayout();
@@ -412,11 +414,12 @@ namespace Cybertivity.TunaFish {
 			this.tbctlServerTypes.Location = new System.Drawing.Point(4, 4);
 			this.tbctlServerTypes.Name = "tbctlServerTypes";
 			this.tbctlServerTypes.SelectedIndex = 0;
-			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 353);
+			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 337);
 			this.tbctlServerTypes.TabIndex = 1;
 			// 
 			// tabSql2k
 			// 
+			this.tabSql2k.Controls.Add(this.btnSQL2kLockingHints);
 			this.tabSql2k.Controls.Add(this.chkIgnoreSQL2KReplicationObjects);
 			this.tabSql2k.Controls.Add(this.pnlSql2kTablesViews);
 			this.tabSql2k.Controls.Add(this.pnlSql2kLoginOptions);
@@ -426,7 +429,7 @@ namespace Cybertivity.TunaFish {
 			this.tabSql2k.Controls.Add(this.cmbSql2kDatabase);
 			this.tabSql2k.Location = new System.Drawing.Point(4, 22);
 			this.tabSql2k.Name = "tabSql2k";
-			this.tabSql2k.Size = new System.Drawing.Size(216, 327);
+			this.tabSql2k.Size = new System.Drawing.Size(216, 311);
 			this.tabSql2k.TabIndex = 0;
 			this.tabSql2k.Text = "Sql2k";
 			// 
@@ -608,7 +611,7 @@ namespace Cybertivity.TunaFish {
 			// chkAllCollections
 			// 
 			this.chkAllCollections.Enabled = false;
-			this.chkAllCollections.Location = new System.Drawing.Point(8, 64);
+			this.chkAllCollections.Location = new System.Drawing.Point(8, 56);
 			this.chkAllCollections.Name = "chkAllCollections";
 			this.chkAllCollections.Size = new System.Drawing.Size(192, 24);
 			this.chkAllCollections.TabIndex = 12;
@@ -618,7 +621,7 @@ namespace Cybertivity.TunaFish {
 			// chkAllExtended
 			// 
 			this.chkAllExtended.Enabled = false;
-			this.chkAllExtended.Location = new System.Drawing.Point(8, 40);
+			this.chkAllExtended.Location = new System.Drawing.Point(8, 32);
 			this.chkAllExtended.Name = "chkAllExtended";
 			this.chkAllExtended.Size = new System.Drawing.Size(192, 24);
 			this.chkAllExtended.TabIndex = 11;
@@ -630,7 +633,7 @@ namespace Cybertivity.TunaFish {
 			this.chkAllBases.Checked = true;
 			this.chkAllBases.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.chkAllBases.Enabled = false;
-			this.chkAllBases.Location = new System.Drawing.Point(8, 16);
+			this.chkAllBases.Location = new System.Drawing.Point(8, 8);
 			this.chkAllBases.Name = "chkAllBases";
 			this.chkAllBases.Size = new System.Drawing.Size(152, 24);
 			this.chkAllBases.TabIndex = 10;
@@ -647,7 +650,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsLeft.DockPadding.Top = 4;
 			this.pnlDatabaseOptionsLeft.Location = new System.Drawing.Point(0, 0);
 			this.pnlDatabaseOptionsLeft.Name = "pnlDatabaseOptionsLeft";
-			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 361);
+			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 345);
 			this.pnlDatabaseOptionsLeft.TabIndex = 2;
 			// 
 			// pnlDatabaseGeneral
@@ -656,9 +659,9 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseGeneral.Controls.Add(this.chkAllExtended);
 			this.pnlDatabaseGeneral.Controls.Add(this.chkAllBases);
 			this.pnlDatabaseGeneral.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.pnlDatabaseGeneral.Location = new System.Drawing.Point(4, 257);
+			this.pnlDatabaseGeneral.Location = new System.Drawing.Point(4, 261);
 			this.pnlDatabaseGeneral.Name = "pnlDatabaseGeneral";
-			this.pnlDatabaseGeneral.Size = new System.Drawing.Size(224, 100);
+			this.pnlDatabaseGeneral.Size = new System.Drawing.Size(224, 80);
 			this.pnlDatabaseGeneral.TabIndex = 2;
 			// 
 			// pnlDatabaseOptionsRight
@@ -668,7 +671,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsRight.DockPadding.All = 4;
 			this.pnlDatabaseOptionsRight.Location = new System.Drawing.Point(228, 0);
 			this.pnlDatabaseOptionsRight.Name = "pnlDatabaseOptionsRight";
-			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(396, 361);
+			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(388, 345);
 			this.pnlDatabaseOptionsRight.TabIndex = 3;
 			// 
 			// _grid
@@ -680,7 +683,7 @@ namespace Cybertivity.TunaFish {
 			this._grid.Location = new System.Drawing.Point(4, 4);
 			this._grid.Name = "_grid";
 			this._grid.RowHeadersVisible = false;
-			this._grid.Size = new System.Drawing.Size(388, 353);
+			this._grid.Size = new System.Drawing.Size(380, 337);
 			this._grid.TabIndex = 0;
 			// 
 			// pnlDatabaseOptions
@@ -690,7 +693,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptions.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlDatabaseOptions.Location = new System.Drawing.Point(0, 0);
 			this.pnlDatabaseOptions.Name = "pnlDatabaseOptions";
-			this.pnlDatabaseOptions.Size = new System.Drawing.Size(624, 361);
+			this.pnlDatabaseOptions.Size = new System.Drawing.Size(616, 345);
 			this.pnlDatabaseOptions.TabIndex = 4;
 			// 
 			// tbctlMain
@@ -703,7 +706,7 @@ namespace Cybertivity.TunaFish {
 			this.tbctlMain.Location = new System.Drawing.Point(0, 0);
 			this.tbctlMain.Name = "tbctlMain";
 			this.tbctlMain.SelectedIndex = 0;
-			this.tbctlMain.Size = new System.Drawing.Size(632, 394);
+			this.tbctlMain.Size = new System.Drawing.Size(624, 378);
 			this.tbctlMain.TabIndex = 5;
 			// 
 			// tabDatabaseOptions
@@ -711,7 +714,7 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions.Controls.Add(this.pnlDatabaseOptions);
 			this.tabDatabaseOptions.Location = new System.Drawing.Point(4, 29);
 			this.tabDatabaseOptions.Name = "tabDatabaseOptions";
-			this.tabDatabaseOptions.Size = new System.Drawing.Size(624, 361);
+			this.tabDatabaseOptions.Size = new System.Drawing.Size(616, 345);
 			this.tabDatabaseOptions.TabIndex = 0;
 			this.tabDatabaseOptions.Text = "Database";
 			// 
@@ -917,9 +920,9 @@ namespace Cybertivity.TunaFish {
 			// 
 			// sbMain
 			// 
-			this.sbMain.Location = new System.Drawing.Point(0, 394);
+			this.sbMain.Location = new System.Drawing.Point(0, 378);
 			this.sbMain.Name = "sbMain";
-			this.sbMain.Size = new System.Drawing.Size(632, 22);
+			this.sbMain.Size = new System.Drawing.Size(624, 22);
 			this.sbMain.TabIndex = 6;
 			// 
 			// pnlMain
@@ -928,7 +931,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlMain.Location = new System.Drawing.Point(0, 0);
 			this.pnlMain.Name = "pnlMain";
-			this.pnlMain.Size = new System.Drawing.Size(632, 394);
+			this.pnlMain.Size = new System.Drawing.Size(624, 378);
 			this.pnlMain.TabIndex = 7;
 			// 
 			// mainMenu1
@@ -1000,14 +1003,25 @@ namespace Cybertivity.TunaFish {
 			this.mnuHelpAbout.Index = 0;
 			this.mnuHelpAbout.Text = "&About";
 			// 
+			// btnSQL2kLockingHints
+			// 
+			this.btnSQL2kLockingHints.Location = new System.Drawing.Point(8, 208);
+			this.btnSQL2kLockingHints.Name = "btnSQL2kLockingHints";
+			this.btnSQL2kLockingHints.Size = new System.Drawing.Size(120, 23);
+			this.btnSQL2kLockingHints.TabIndex = 10;
+			this.btnSQL2kLockingHints.Text = "Copy Locking Hints";
+			this.ttTunaFishForm.SetToolTip(this.btnSQL2kLockingHints, "This will set the locking hints for all tables the same as the first table in the" +
+				" grid.");
+			this.btnSQL2kLockingHints.Click += new System.EventHandler(this.btnSQL2kLockingHints_Click);
+			// 
 			// TunaFishForm
 			// 
 			this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
-			this.ClientSize = new System.Drawing.Size(632, 416);
+			this.ClientSize = new System.Drawing.Size(624, 400);
 			this.Controls.Add(this.pnlMain);
 			this.Controls.Add(this.sbMain);
 			this.Menu = this.mainMenu1;
-			this.MinimumSize = new System.Drawing.Size(620, 450);
+			this.MinimumSize = new System.Drawing.Size(620, 455);
 			this.Name = "TunaFishForm";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "TunaFish [New]";
@@ -1388,23 +1402,23 @@ namespace Cybertivity.TunaFish {
 				//SetGridMenus(false);
 			}
 		}
-/*
-		private void SetGridMenus(bool Enable) {
-			this.mnuGridBaseOn.Enabled = Enable;
-			this.mnuGridUserOn.Enabled = Enable;
-			this.mnuGridCollectionOn.Enabled = Enable;
-			this.mnuGridCollectionOff.Enabled = Enable;
-			this.mnuGridSelectAll.Enabled = Enable;
+		/*
+				private void SetGridMenus(bool Enable) {
+					this.mnuGridBaseOn.Enabled = Enable;
+					this.mnuGridUserOn.Enabled = Enable;
+					this.mnuGridCollectionOn.Enabled = Enable;
+					this.mnuGridCollectionOff.Enabled = Enable;
+					this.mnuGridSelectAll.Enabled = Enable;
 
-		}
+				}
 
-		private void mnuGrid_SelectAll(object sender, System.EventArgs e) {
-			foreach (DataRow dr in _dataTable.Rows) {
-				if (!this._grid.SelectedRows.Contains(dr))
-					this._grid.SelectedRows.Add(dr);
-			}
-		}
-*/
+				private void mnuGrid_SelectAll(object sender, System.EventArgs e) {
+					foreach (DataRow dr in _dataTable.Rows) {
+						if (!this._grid.SelectedRows.Contains(dr))
+							this._grid.SelectedRows.Add(dr);
+					}
+				}
+		*/
 		private void btnChooseDirectory_Click(object sender, System.EventArgs e) {
 			if(txtOutputDirectory.Text.Trim().Length<1) txtOutputDirectory.Text = "c:\\" ;
 			folderBrowserDialog1.SelectedPath = txtOutputDirectory.Text;
@@ -1457,18 +1471,20 @@ namespace Cybertivity.TunaFish {
 					string tableNameFromGrid = (string) _grid[i,COLUMN_INDEX_TABLE];
 					if(tableNameFromGrid==tableName){
 						lFound +=1;
-						_grid[i,COLUMN_INDEX_CLASS] = (string) tableSettings["ClassName"];
-						_grid[i,COLUMN_INDEX_COLLECTION] = (bool) tableSettings["GenCol"];
-						_grid[i,COLUMN_INDEX_BASE] = (bool) tableSettings["GenBase"];
-						_grid[i,COLUMN_INDEX_USER] = (bool) tableSettings["GenUser"];
+						DataRow rw = _dataTable.Rows[i];
+
+						rw[_dataTable.Columns[COLUMN_INDEX_CLASS]] = (string) tableSettings["ClassName"];
+						rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = (bool) tableSettings["GenCol"];
+						rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = (bool) tableSettings["GenBase"];
+						rw[_dataTable.Columns[COLUMN_INDEX_USER]] = (bool) tableSettings["GenUser"];
 						if(_dbType == DBType.SQL2K){
-							_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT] = 
+							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT]]  = 
 								FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect) tableSettings["LHintSelect"]);
-							_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT] = 
+							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT]]  = 
 								FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect) tableSettings["LHintInsert"]);
-							_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE] = 
+							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE]]  = 
 								FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect) tableSettings["LHintUpdate"]);
-							_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE] = 
+							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE]]  = 
 								FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect) tableSettings["LHintDelete"]);
 						}
 					}
@@ -1571,7 +1587,7 @@ namespace Cybertivity.TunaFish {
 
 				CodeGenerationManager coder = null;
 				coder = new CodeGenerationManager(toCol, tableInfoCol, 
-						(string)cmbSql2kDatabase.SelectedItem);	
+					(string)cmbSql2kDatabase.SelectedItem);	
 				coder.NameSpace = txtNamespace.Text;
 				coder.DBServer = cmbSql2kServer.Text;
 				coder.OutputDirectory = txtOutputDirectory.Text;
@@ -1839,11 +1855,12 @@ namespace Cybertivity.TunaFish {
 		private void chkAllBases_CheckedChanged(object sender, System.EventArgs e) {
 			_grid.SuspendLayout();
 			for(int i=_dataTable.Rows.Count-1; i>=0; i--){
-				_grid[i, COLUMN_INDEX_BASE] = chkAllBases.Checked;
+				DataRow rw = _dataTable.Rows[i];
+				rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = chkAllBases.Checked;
 				//uncheck dependents if needed
 				if( ! chkAllBases.Checked){
-					_grid[i, COLUMN_INDEX_USER] = false;
-					_grid[i, COLUMN_INDEX_COLLECTION] = false;
+					rw[_dataTable.Columns[COLUMN_INDEX_USER]] = false;
+					rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = false;
 					chkAllExtended.Checked = false;
 					chkAllCollections.Checked = false;
 				}
@@ -1855,15 +1872,15 @@ namespace Cybertivity.TunaFish {
 		private void chkAllExtended_CheckedChanged(object sender, System.EventArgs e) {
 			_grid.SuspendLayout();
 			for(int i=_dataTable.Rows.Count-1; i>=0; i--){
-				_grid[i, COLUMN_INDEX_USER] = chkAllExtended.Checked;
-				//check dependents if needed
+				DataRow rw = _dataTable.Rows[i];
+				rw[_dataTable.Columns[COLUMN_INDEX_USER]] = chkAllExtended.Checked;
 				if(chkAllExtended.Checked){
 					chkAllBases.Checked = true;
-					_grid[i, COLUMN_INDEX_BASE] = true;
+					rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = true;
 				}
 				//uncheck dependents if needed
 				if( ! chkAllExtended.Checked){
-					_grid[i, COLUMN_INDEX_COLLECTION] = false;
+					rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = false;
 					chkAllCollections.Checked = false;
 				}
 			}	
@@ -1874,11 +1891,11 @@ namespace Cybertivity.TunaFish {
 		private void chkAllCollections_CheckedChanged(object sender, System.EventArgs e) {
 			_grid.SuspendLayout();
 			for(int i=_dataTable.Rows.Count-1; i>=0; i--){
-				_grid[i, COLUMN_INDEX_COLLECTION] = chkAllCollections.Checked;
-				//check dependents if needed
+				DataRow rw = _dataTable.Rows[i];
+				rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = chkAllCollections.Checked;
 				if(chkAllCollections.Checked){
-					_grid[i, COLUMN_INDEX_BASE] = true;
-					_grid[i, COLUMN_INDEX_USER] = true;
+					rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = true;
+					rw[_dataTable.Columns[COLUMN_INDEX_USER]] = true;
 					chkAllBases.Checked = true;
 					chkAllExtended.Checked = true;
 				}
@@ -1953,7 +1970,7 @@ namespace Cybertivity.TunaFish {
 				+ _storedProcNameTime 
 				+ _storedProcNameCustom 
 				+ "GetByPrimaryKey";
-			}
+		}
 
 		private string GetFinalStoredProcText(){
 			DateTime now = DateTime.Now;
@@ -1990,7 +2007,7 @@ namespace Cybertivity.TunaFish {
 		}
 
 		private void mnuFileOpen_Click(object sender, System.EventArgs e) {
-			 WarnIfNotSaved();
+			WarnIfNotSaved();
 			try{
 				string path = string.Empty;
 
@@ -2139,6 +2156,21 @@ namespace Cybertivity.TunaFish {
 
 		private void HandleGridComboBoxChanged(object sender, EventArgs e) {
 			MarkSettingsDirty();
+		}
+
+		private void btnSQL2kLockingHints_Click(object sender, System.EventArgs e) {
+			string select = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT];
+			string update = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE];
+			string insert = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT];
+			string delete = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE];
+
+			for(int i=0; i<_dataTable.Rows.Count; i++){
+				DataRow rw = _dataTable.Rows[i];
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT]] = select;
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE]] = update;
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT]] = insert;
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]] = delete;
+			}
 		}
 	}
 
