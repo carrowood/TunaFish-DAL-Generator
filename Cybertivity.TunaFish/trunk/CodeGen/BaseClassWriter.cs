@@ -132,9 +132,9 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("				this._conn.Close();\r\n");
 				_sb.Append("			}\r\n");
 				_sb.Append("\r\n");
-				_sb.Append("			if(_localCache.Enabled){\r\n");
+				_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
 
-				_sb.Append("				_localCache.cache(");
+				_sb.Append("				_cacheManager.Cache(");
 				//loop keys in primary key
 				IDictionaryEnumerator enumPrimaryKeyColumns = _primaryKey.Columns.GetEnumerator();
 				int tmpCounter = 0;
@@ -233,27 +233,21 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("			bool bSuccess = false;\r\n");							
 
 							if(k.Type == UniqueKeyTypeEnum.PrimaryKey){
-								_sb.Append("			object o = null;\r\n");
 								_sb.Append("\r\n");
 								_sb.Append("			//check cache\r\n");
-								_sb.Append("			if(_localCache.Enabled){\r\n");
-
-								_sb.Append("				o = _localCache.QueryCache(");
+								_sb.Append("			bSuccess = PopulateFromCache(");
 								//loop keys in primary key
 								enumPrimaryKeyColumns.Reset();
 								tmpCounter = 0;
 								while(enumPrimaryKeyColumns.MoveNext()){
 									IDBColumnInfo c = (IDBColumnInfo) enumPrimaryKeyColumns.Value;
 									if(tmpCounter>0) _sb.Append(" + ");
-									_sb.Append("Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")");
+									_sb.Append("l"+StringUtils.DBTableNameToTitleCase(c.Name));
 									tmpCounter++;
 								}
 								_sb.Append(");\r\n");
 
-								_sb.Append("			}\r\n");
-								_sb.Append("			if (o != null){\r\n");
-								_sb.Append("				this._data = (" + _dataClassName + ") o;\r\n");
-								_sb.Append("				bSuccess = true;\r\n");
+								_sb.Append("			if (bSuccess){\r\n");
 								_sb.Append("				return bSuccess;\r\n");
 								_sb.Append("			}\r\n");
 								_sb.Append("\r\n");
@@ -297,22 +291,8 @@ namespace Cybertivity.TunaFish.CodeGen
 							if(_primaryKey!=null){
 								_sb.Append("						//add or update cache\r\n");
 
-								_sb.Append("						if(_localCache.Enabled");
-								if(k.Type != UniqueKeyTypeEnum.PrimaryKey){
-									enumPrimaryKeyColumns.Reset();
-									//tmpCounter = 0;
-									while(enumPrimaryKeyColumns.MoveNext()){
-										IDBColumnInfo c = (IDBColumnInfo) enumPrimaryKeyColumns.Value;
-										if(c.DataType.Name!="SqlString"){
-											//if(tmpCounter>0) _sb.Append(" + ");
-											_sb.Append(" & ! this." + StringUtils.DBTableNameToTitleCase(c.Name) + "IsNull()");
-											//tmpCounter++;
-										}
-									}
-								}
-								_sb.Append("){\r\n");
-
-								_sb.Append("							_localCache.cache(");
+								_sb.Append("						if(_cacheManager.GetEnabled(_cacheType)){\r\n");
+								_sb.Append("							_cacheManager.Cache(");
 								//loop keys in primary key
 								enumPrimaryKeyColumns.Reset();
 								tmpCounter = 0;
@@ -632,9 +612,9 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("				_bPopulatedFromDB = false;\r\n");
 							_sb.Append("\r\n");
 							_sb.Append("				//remove from cache\r\n");
-							_sb.Append("				if(_localCache.Enabled){\r\n");
+							_sb.Append("				if(_cacheManager.GetEnabled(_cacheType)){\r\n");
 
-							_sb.Append("					_localCache.removeFromCache(");
+							_sb.Append("					_cacheManager.RemoveFromCache(_cacheType, ");
 							//loop keys in primary key
 							IDictionaryEnumerator enumPrimaryKeyColumns = _primaryKey.Columns.GetEnumerator();
 							int tmpCounter = 0;
@@ -671,7 +651,7 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("			/// Returns the name of the class for whom it is storing config information\r\n");
 				_sb.Append("			/// </summary>\r\n");
 				_sb.Append("			/// <returns></returns>\r\n");
-				_sb.Append("			public object getCacheKey(){\r\n");
+				_sb.Append("			public object GetCacheKey(){\r\n");
 
 				_sb.Append("				return ");
 				//loop keys in primary key
@@ -826,11 +806,13 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		#region Local Members\r\n");
 			_sb.Append("		protected SqlConnection _conn = null;\r\n");
 			_sb.Append("		protected " + _dataClassName + " _data = new " + _dataClassName + "();\r\n");
-			_sb.Append("		private static DBObjectCache _localCache = new DBObjectCache(true);\r\n");
+			_sb.Append("		private static CacheManager _cacheManager = CacheManager.GetInstance();\r\n");
 			_sb.Append("		private static CacheConfiguration _cacheProps = null;\r\n");
 			_sb.Append("		private static bool _cacheInitialized = false;\r\n");
 			_sb.Append("		private bool _bIsPersistable = true;  //can de saved to db;\r\n");
 			_sb.Append("		private bool _bPopulatedFromDB = false;\r\n");
+			_sb.Append("		//the next var is used to get the correct cache from the cache manager in static methods\r\n");
+			_sb.Append("		private static "+_dataClassName+" _cacheType = new "+_dataClassName+"();\r\n");
 			_sb.Append("		#endregion Local Members\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Constructors\r\n");
@@ -862,11 +844,11 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("\r\n");
 			_sb.Append("		private static void SetCacheConfiguration(){\r\n");
 			_sb.Append("			if(_cacheProps !=null){\r\n");
-			_sb.Append("				_localCache.Enabled = _cacheProps.Enabled;\r\n");
-			_sb.Append("				_localCache.UsePopularCaching = _cacheProps.UsePopularCaching;\r\n");
-			_sb.Append("				_localCache.MaxItems = _cacheProps.MaxItems;\r\n");
-			_sb.Append("				_localCache.UnusedThreshold = _cacheProps.UnusedThreshold;\r\n");
-			_sb.Append("				_localCache.MaxLife = _cacheProps.MaxLife;\r\n");
+			_sb.Append("				_cacheManager.SetEnabled(_cacheType,_cacheProps.Enabled);\r\n");
+			_sb.Append("				_cacheManager.SetUsePopularCaching(_cacheType,_cacheProps.UsePopularCaching);\r\n");
+			_sb.Append("				_cacheManager.SetMaxItems(_cacheType,_cacheProps.MaxItems);\r\n");
+			_sb.Append("				_cacheManager.SetUnusedThreshold(_cacheType,_cacheProps.UnusedThreshold);\r\n");
+			_sb.Append("				_cacheManager.SetMaxLife(_cacheType,_cacheProps.MaxLife);\r\n");
 			_sb.Append("			}\r\n");
 			_sb.Append("		}\r\n");
 
@@ -906,8 +888,96 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		/// Empties the cache of all objects.  No counters are reset.\r\n");
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		public static void FlushCache(){\r\n");
-			_sb.Append("			_localCache.flush(false,false);\r\n");
+			_sb.Append("			_cacheManager.FlushCache(_cacheType,false,false);\r\n");
 			_sb.Append("		}\r\n");
+
+
+
+			IDictionaryEnumerator enumPKColumns = _primaryKey.Columns.GetEnumerator();
+
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Determines whether or not an object is in the cache.  It does NOT populate\r\n");
+			_sb.Append("		/// this objects data from the cache.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			//add a param for each column of this unique key
+			enumPKColumns.Reset();
+			while(enumPKColumns.MoveNext()){
+				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+				_sb.Append("		/// <param name=\"l" + StringUtils.DBTableNameToTitleCase(c.Name) + "\"></param>\r\n");
+			}
+			_sb.Append("		public static bool QueryCache(");
+			
+			enumPKColumns.Reset();
+			int tmpCounter = 0;
+			while(enumPKColumns.MoveNext()){
+				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+				if(tmpCounter>0) _sb.Append(", ");
+				_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
+					" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
+				tmpCounter++;
+			}
+			_sb.Append(") {\r\n");
+			_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
+			_sb.Append("				ICachedObject cached = _cacheManager.QueryCache(_cacheType,");
+			enumPKColumns.Reset();
+			tmpCounter = 0;
+			while(enumPKColumns.MoveNext()){
+				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+				if(tmpCounter>0) _sb.Append(", ");
+				_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
+				tmpCounter++;
+			}
+			_sb.Append(");\r\n");
+
+			_sb.Append("				return cached != null;\r\n");
+			_sb.Append("			}else{\r\n");
+			_sb.Append("				return false;\r\n");
+			_sb.Append("			}\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Determines whether or not an object is in the cache.  If a cached value is\r\n");
+			_sb.Append("		/// found, the data from this class is replaced with the cached data.  This can be used\r\n");
+			_sb.Append("		/// to \"reset\" an object is if has been altered and not updated to the db or cache yet.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			//add a param for each column of this unique key
+			enumPKColumns.Reset();
+			while(enumPKColumns.MoveNext()){
+				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+				_sb.Append("		/// <param name=\"l" + StringUtils.DBTableNameToTitleCase(c.Name) + "\"></param>\r\n");
+			}
+			_sb.Append("		/// <returns>A bool indicating success</returns>\r\n");
+			_sb.Append("		public bool PopulateFromCache(");
+				enumPKColumns.Reset();
+			tmpCounter = 0;
+			while(enumPKColumns.MoveNext()){
+				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+				if(tmpCounter>0) _sb.Append(", ");
+				_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
+					" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
+				tmpCounter++;
+			}
+			_sb.Append(") {\r\n");
+			_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
+			_sb.Append("				ICachedObject cached = _cacheManager.QueryCache(_cacheType,");
+
+			enumPKColumns.Reset();
+			tmpCounter = 0;
+			while(enumPKColumns.MoveNext()){
+				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+				if(tmpCounter>0) _sb.Append(", ");
+				_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
+				tmpCounter++;
+			}
+			_sb.Append(");\r\n");
+			_sb.Append("				bool success = cached != null;\r\n");
+			_sb.Append("				if(success) _data = ("+_dataClassName+") cached;\r\n");
+			_sb.Append("				return success;\r\n");
+			_sb.Append("			}else{\r\n");
+			_sb.Append("				return false;\r\n");
+			_sb.Append("			}\r\n");
+			_sb.Append("		}\r\n");
+
 			_sb.Append("\r\n");
 			_sb.Append("		#endregion Methods\r\n");
 			_sb.Append("\r\n");
@@ -1017,9 +1087,9 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// Gets the Cacheobject to view metrics\r\n");
 			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static DBObjectCache Cache{\r\n");
+			_sb.Append("		public static CacheMetrics CacheMetrics{\r\n");
 			_sb.Append("			get { \r\n");
-			_sb.Append("				return _localCache;\r\n");
+			_sb.Append("				return _cacheManager.GetMetrics(_cacheType);\r\n");
 			_sb.Append("			}\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
@@ -1074,7 +1144,7 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("			/// Returns \"" + _nameSpace + ".BaseClasses." + _dataClassName + "\"\r\n");
 			_sb.Append("			/// </summary>\r\n");
 			_sb.Append("			/// <returns></returns>\r\n");
-			_sb.Append("			public string getCacheObjectType(){\r\n");
+			_sb.Append("			public string GetCacheObjectType(){\r\n");
 			_sb.Append("				return this.GetType().ToString();\r\n");
 			_sb.Append("			}\r\n");
 			_sb.Append("\r\n");
