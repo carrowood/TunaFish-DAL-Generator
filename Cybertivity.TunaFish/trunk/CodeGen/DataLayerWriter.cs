@@ -143,7 +143,7 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("\r\n");
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// Initializes the statistics/metrics for the caches. This automatically called when\r\n");
-			_sb.Append("		/// the first DBOjectCache is created. To prevent users from being able to cofigure the \r\n");
+			_sb.Append("		/// the first DBOjectCache is created. To prevent users from being able to configure the \r\n");
 			_sb.Append("		/// metrics in the config file, the developer needs to call this with a value of \"FALSE\"\r\n");
 			_sb.Append("		/// very early in the application, before any DataLayer base or user classes are created.\r\n");
 			_sb.Append("		/// </summary>\r\n");
