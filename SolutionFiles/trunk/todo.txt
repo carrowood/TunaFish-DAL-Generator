@@ -95,3 +95,32 @@ Cache Total
 	<add key="ClassCachesEnabled" value="0" />
 	<add key="AddressCacheMetricsEnabled" value="1" />
 </MetricsConfig>
+
+
+
+
+
+----------------------------------------
+01-31-2004
+cacheServer
+- retries
+- priority
+- DBConnstring
+
+App
+- uniuiId1
+
+
+EJB - business logic tier
+
+B.O.S.s
+
+Toby - bankruptcy - DLGen, stored procs
+
+Products
+- Gen util
+- Caching Server (Gen Util free)
+- Business Logic Server (caching and Gen Util free)
+- Enterprise (??)
+
+STUDY EJB Containers!!
