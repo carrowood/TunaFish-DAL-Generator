@@ -27,7 +27,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OutputPrototypeTest", "Outp
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApplication1", "ConsoleApplication1\ConsoleApplication1.csproj", "{8B94649E-0EE2-4BFF-94B9-AD48900AED43}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestConsoleApp", "ConsoleApplication1\TestConsoleApp.csproj", "{8B94649E-0EE2-4BFF-94B9-AD48900AED43}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
@@ -35,9 +35,17 @@ Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "DataLayerGenerationUtility"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Remote.InterfaceLib", "Cybertivity.Remote.InterfaceLib\Cybertivity.Remote.InterfaceLib.csproj", "{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Remote.Server", "Cybertivity.Remote.Server\Cybertivity.Remote.Server.csproj", "{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SourceCodeControl) = preSolution
-		SccNumberOfProjects = 10
+		SccNumberOfProjects = 12
 		SccProjectName0 = \u0022$/DotNet/TunaFish\u0022,\u0020UUKAAAAA
 		SccLocalPath0 = .
 		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
@@ -71,14 +79,22 @@ Global
 		SccLocalPath7 = .
 		CanCheckoutShared = false
 		SccProjectFilePathRelativizedFromConnection7 = OutputPrototypeTest\\
-		SccProjectUniqueName8 = ConsoleApplication1\\ConsoleApplication1.csproj
-		SccProjectName8 = \u0022$/DotNet/TunaFish/ConsoleApplication1\u0022,\u0020GALAAAAA
-		SccLocalPath8 = ConsoleApplication1
+		SccProjectUniqueName8 = DataLayerGenerationUtility\\DataLayerGenerationUtility.vdproj
+		SccLocalPath8 = .
 		CanCheckoutShared = false
-		SccProjectUniqueName9 = DataLayerGenerationUtility\\DataLayerGenerationUtility.vdproj
-		SccLocalPath9 = .
+		SccProjectFilePathRelativizedFromConnection8 = DataLayerGenerationUtility\\
+		SccProjectUniqueName9 = ConsoleApplication1\\TestConsoleApp.csproj
+		SccProjectName9 = \u0022$/DotNet/TunaFish/ConsoleApplication1\u0022,\u0020GALAAAAA
+		SccLocalPath9 = ConsoleApplication1
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection9 = DataLayerGenerationUtility\\
+		SccProjectUniqueName10 = Cybertivity.Remote.InterfaceLib\\Cybertivity.Remote.InterfaceLib.csproj
+		SccLocalPath10 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection10 = Cybertivity.Remote.InterfaceLib\\
+		SccProjectUniqueName11 = Cybertivity.Remote.Server\\Cybertivity.Remote.Server.csproj
+		SccLocalPath11 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection11 = Cybertivity.Remote.Server\\
 	EndGlobalSection
 	GlobalSection(SolutionConfiguration) = preSolution
 		Debug = Debug
@@ -119,6 +135,14 @@ Global
 		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Release.Build.0 = Release|.NET
 		{CFE401DD-629D-4162-BDA8-20FC65DA755B}.Debug.ActiveCfg = Debug
 		{CFE401DD-629D-4162-BDA8-20FC65DA755B}.Release.ActiveCfg = Release
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Debug.ActiveCfg = Debug|.NET
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Debug.Build.0 = Debug|.NET
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Release.ActiveCfg = Release|.NET
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Release.Build.0 = Release|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Debug.ActiveCfg = Debug|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Debug.Build.0 = Debug|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Release.ActiveCfg = Release|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Release.Build.0 = Release|.NET
 	EndGlobalSection
 	GlobalSection(SolutionItems) = postSolution
 		ChangeLog.txt = ChangeLog.txt
