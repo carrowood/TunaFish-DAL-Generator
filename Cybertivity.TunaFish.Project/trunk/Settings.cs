@@ -2,14 +2,12 @@ using System;
 using System.Collections;
 using System.Windows.Forms;
 
-namespace Cybertivity.TunaFish
-{
+namespace Cybertivity.DAL.Generator.Project {
 	/// <summary>
 	/// This allows the user to persist their settings for a database
 	/// </summary>
 	[Serializable]
-	public class Settings
-	{
+	public class Settings {
 		#region Member Variables
 		private string _filePath = string.Empty;
 		private Hashtable _miscSettings = new Hashtable();
@@ -17,17 +15,16 @@ namespace Cybertivity.TunaFish
 		private const int version = 1;
 		#endregion Member Variables
 
-		public Settings(string dbServer, string dbName)
-		{
+		public Settings(string dbServer, string dbName) {
 			_miscSettings.Add("AppVersion", Application.ProductVersion);
 			_miscSettings.Add("dbServer", dbServer);
 			_miscSettings.Add("dbName", dbName);
 			_miscSettings.Add("fileVersion",version);
 		}
 
-//		internal Settings(TableOptionsCollection toc) {
-//			_tableOptionsCol = toc;
-//		}
+		//		internal Settings(TableOptionsCollection toc) {
+		//			_tableOptionsCol = toc;
+		//		}
 
 		/// <summary>
 		/// For versioning of a serializable object, you can not change the API.  This allows
@@ -109,14 +106,14 @@ namespace Cybertivity.TunaFish
 			}
 		}
 
-//
-//		internal TableOptionsCollection TableOptionsCollection{
-//			get {
-//				return _tableOptionsCol;
-//			}
-//			set { _tableOptionsCol = value;
-//			}
-//		}
+		//
+		//		internal TableOptionsCollection TableOptionsCollection{
+		//			get {
+		//				return _tableOptionsCol;
+		//			}
+		//			set { _tableOptionsCol = value;
+		//			}
+		//		}
 		
 	}
 }
