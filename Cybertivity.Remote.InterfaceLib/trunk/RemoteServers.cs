@@ -436,7 +436,7 @@ namespace Cybertivity.Remote.InterfaceLib
 		/// </summary>
 		/// <returns></returns>
 		public  object ReadRemoteServers(){
-			if (!_allowUserConfiguration) return;
+			if (!_allowUserConfiguration) return new RemoteServers();
 			XmlDocument doc = new XmlDocument();
 			doc.Load(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile);
 			XmlNodeList nodes  = doc.GetElementsByTagName("RemoteServers");
