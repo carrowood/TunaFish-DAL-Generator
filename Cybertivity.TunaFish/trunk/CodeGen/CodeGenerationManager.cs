@@ -25,7 +25,7 @@
 				_toCol = toCol;
 				_dbName = dbName;
 				_tableInfoCol = tableInfoCol;
-				_useCaching = false;
+				_useCaching = true;
 			}
 
 			internal void GenerateCode(){
