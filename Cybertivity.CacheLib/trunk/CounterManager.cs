@@ -22,7 +22,7 @@ namespace Cybertivity.CacheLib {
 		private static ArrayList _names;
 
 		static CounterManager(){
-			_category  = System.Windows.Forms.Application.ProductName;//+"DataLayerCache";
+			_category  = System.Windows.Forms.Application.ProductName;
 		}
 
 
@@ -172,11 +172,12 @@ namespace Cybertivity.CacheLib {
 			filteredNames = FilterCounters(names);		
 
 			//CREATE COUNTERS
+			/*
 			if (!PerformanceCounterCategory.Exists(_machineCategory)){
 				SetUpMachineTotalCounters();
 			}else{
 				LoadExistingMachineCounters();
-			}
+			}*/
 			SetUpApplicationTotalCounters();
 			SetUpPerCacheCounters(filteredNames);
 
@@ -205,6 +206,9 @@ namespace Cybertivity.CacheLib {
 					PerformanceCounterCategory.Delete(name);
 				}
 			}catch(System.ComponentModel.Win32Exception e){
+				System.Diagnostics.Trace.WriteLine("Error deleting category "+name+": "+ e.ToString());
+				System.Diagnostics.Trace.WriteLine(e.StackTrace);
+			}catch(InvalidOperationException e){
 				System.Diagnostics.Trace.WriteLine("Error deleting category "+name+": "+ e.ToString());
 				System.Diagnostics.Trace.WriteLine(e.StackTrace);
 			}
@@ -429,9 +433,7 @@ namespace Cybertivity.CacheLib {
 		public static void CleanUpCategories(){
 			for(int i=0; i<_names.Count; i++){  //for each name
 				string name = (string) _names[i];
-				if ( PerformanceCounterCategory.Exists(_category + ":" +  name) ){
-					DeleteCategory(_category + ":" +  name);
-				}
+				DeleteCategory(_category + ":" +  name);
 			}
 
 			if ( PerformanceCounterCategory.Exists(_category) ){
