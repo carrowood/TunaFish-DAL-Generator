@@ -438,18 +438,6 @@ namespace Teletrack.Common.DataLayer{
 				);
 		}
 
-		[Test]
-		public void Collections() {
-			//AddressCollection col = new AddressCollection();
-
-			SqlCommand com = new SqlCommand("select top 10 * from address",_dl.Connection);
-			AddressCollection col = AddressCollection.GetBySqlCommand(com, _dl);
-
-			Assertion.Assert("The collection failed to populate 10 rows.  Is the table empty?", col.Count>0);
-			Assertion.Assert("The collection failed to populate 10 rows.  Does the table have less than 10?", col.Count>=10);
-			Assertion.Assert("The collection populates more than 10 rows.", col.Count<=10);
-		}
-
 
 		/// <summary>
 		/// This test creates a cache with maxItems set to 2.  Then it inserts
@@ -477,8 +465,8 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add3,7);
 			success = add3.Commit();
 			
-			Assertion.Assert("maxEntries not being respected when in Standard mode!", Address.Cache.Count<=2);
-			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.Cache.Count, Address.Cache.Count==2);
+			Assertion.Assert("maxEntries not being respected when in Standard mode!", Address.CacheMetrics.Count<=2);
+			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.CacheMetrics.Count, Address.CacheMetrics.Count==2);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
@@ -509,8 +497,8 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add3,7);
 			success = add3.Commit();
 
-			Assertion.Assert("maxEntries not being respected when in Popular mode!", Address.Cache.Count<=2);
-			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.Cache.Count, Address.Cache.Count==2);
+			Assertion.Assert("maxEntries not being respected when in Popular mode!", Address.CacheMetrics.Count<=2);
+			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.CacheMetrics.Count, Address.CacheMetrics.Count==2);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
@@ -532,6 +520,8 @@ namespace Teletrack.Common.DataLayer{
 			Address.MaxItemsCached = 2;
 			Address.UsePopularCaching = true;
 
+			Address.FlushCache();
+
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
 			bool success = add1.Commit();
@@ -551,9 +541,9 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add7,6);
 			success = add7.Commit();
 			
-			object o = Address.Cache.QueryCache(add7.AddressId);
+			bool inCache = Address.QueryCache(add7.AddressId);
 
-			Assertion.Assert("A less popular object was incorrectly added to the cache!", o==null);
+			Assertion.Assert("A less popular object was incorrectly added to the cache!", !inCache);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
@@ -600,10 +590,10 @@ namespace Teletrack.Common.DataLayer{
 
 			success = add3.Commit();
 
-			object o = Address.Cache.QueryCache(add3.AddressId);
+			object o = Address.QueryCache(add3.AddressId);
 
 			Assertion.Assert("A more popular object failed to be added to the cache!", o!=null);
-			Assertion.Assert(" Egad! There should be exactly 2 items in the cache!", Address.Cache.Count==2);
+			Assertion.Assert(" Egad! There should be exactly 2 items in the cache!", Address.CacheMetrics.Count==2);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
@@ -622,13 +612,15 @@ namespace Teletrack.Common.DataLayer{
 			Address.MaxItemsCached = 2;
 			Address.UsePopularCaching = true;
 
+			Address.FlushCache();
+
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
 			bool success = add1.Commit();
 
-			object o = Address.Cache.QueryCache(add1.AddressId);
+			bool inCache = Address.QueryCache(add1.AddressId);
 
-			Assertion.Assert("Cached occured while disabled!!", o==null);
+			Assertion.Assert("Cached occured while disabled!!", !inCache);
 
 			add1.DeleteByAddressId();
 		}
@@ -641,17 +633,19 @@ namespace Teletrack.Common.DataLayer{
 			Address.MaxItemsCached = 2;
 			Address.UsePopularCaching = true;
 
+			Address.FlushCache();
+
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
 			bool success = add1.Commit();
 
 			Address.CacheEnabled = false;
-			object obj = Address.Cache.QueryCache(add1.AddressId);
-			Assertion.Assert("Cache query occured while disabled!!", obj == null);
+			bool inCache = Address.QueryCache(add1.AddressId);
+			Assertion.Assert("Cache query occured while disabled!!", !inCache);
 
 			Address.CacheEnabled = true;
-			obj = Address.Cache.QueryCache(add1.AddressId);
-			Assertion.Assert("Cache query failed after being re-enabled!!", obj != null);
+			inCache = Address.QueryCache(add1.AddressId);
+			Assertion.Assert("Cache query failed after being re-enabled!!", inCache);
 
 			add1.DeleteByAddressId();
 		}
@@ -668,15 +662,17 @@ namespace Teletrack.Common.DataLayer{
 			Address.MaxItemsCached = 2;
 			Address.UsePopularCaching = false;
 
+			Address.FlushCache();
+
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
 			bool success = add1.Commit();
 
 			Address.FlushCache();
 
-			object obj = Address.Cache.QueryCache(add1.AddressId);
+			bool inCache = Address.QueryCache(add1.AddressId);
 
-			Assertion.Assert("Flush failed!", obj==null);
+			Assertion.Assert("Flush failed!", !inCache);
 
 			add1.DeleteByAddressId();
 		}
@@ -736,6 +732,18 @@ namespace Teletrack.Common.DataLayer{
 			add1 = _dl.Address(key2);
 
 			Assertion.Assert("The deleted row was populated from the database;", add1.PopulatedFromDatabase==false);
+		}
+
+		[Test]
+		public void Collections() {
+			//AddressCollection col = new AddressCollection();
+
+			SqlCommand com = new SqlCommand("select top 10 * from address",_dl.Connection);
+			AddressCollection col = AddressCollection.GetBySqlCommand(com, _dl);
+
+			Assertion.Assert("The collection failed to populate 10 rows.  Is the table empty?  Returned: " + col.Count, col.Count>0);
+			Assertion.Assert("The collection failed to populate 10 rows.  Does the table have less than 10? Returned: " + col.Count, col.Count>=10);
+			Assertion.Assert("The collection populates more than 10 rows.", col.Count<=10);
 		}
 
 		private void PopulateMembers(Address add1, int i){
