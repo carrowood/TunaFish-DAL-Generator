@@ -2110,6 +2110,7 @@ namespace Cybertivity.DAL.Generator {
 			}
 			_settings = BuildSettingsFromGrid();
 			saveFileDialog1.Filter = "DataLayer Project Files (*.dlp)|*.dlp";
+			saveFileDialog1.AddExtension = true;
 			DialogResult res = saveFileDialog1.ShowDialog();
 			if(res==DialogResult.OK) {
 				SaveFile(saveFileDialog1.FileName);
