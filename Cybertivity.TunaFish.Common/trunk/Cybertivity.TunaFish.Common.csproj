@@ -4,7 +4,7 @@
         ProductVersion = "7.10.3077"
         SchemaVersion = "2.0"
         ProjectGuid = "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
-        SccProjectName = '"$/TunaFish", BAAAAAAA'
+        SccProjectName = '"$/DotNet/TunaFish", UUKAAAAA'
         SccLocalPath = ".."
         SccProvider = "MSSCCI:Microsoft Visual SourceSafe"
     >
@@ -79,7 +79,7 @@
                 />
                 <Reference
                     Name = "System.XML"
-                    AssemblyName = "System.XML"
+                    AssemblyName = "System.Xml"
                     HintPath = "..\..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.1.4322\System.XML.dll"
                 />
             </References>
