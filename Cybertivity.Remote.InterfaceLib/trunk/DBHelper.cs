@@ -19,7 +19,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		#endregion Local Members
 
 		public DBHelper(){
-			CacheConfig.EnableUserCacheConfiguration=true;
+			CacheConfig.EnableUserCacheConfiguration=true;  //we are on the server side so this is ok
 			_log.Info("Created new DBHelper");
 		}
 
