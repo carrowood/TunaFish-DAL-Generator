@@ -3,18 +3,34 @@ using System.Collections;
 
 namespace Cybertivity.CacheLib
 {
-
+	/// <summary>
+	/// An enumeration of codes that specify the result of attempting to add/remove an item to the cache.
+	/// </summary>
 	public enum CacheResultCode{
+		/// <summary>
+		/// The item was added to the cache successfully.
+		/// </summary>
 		ADDED_TO_CACHE_OK,
+		/// <summary>
+		/// The item was not added to the cache.  This does not indicate an error however.  The 
+		/// item may not have met the criteria to be added to this cache.  For example, if it
+		/// was not popular enough...
+		/// </summary>
 		ADDED_TO_CACHE_FAIL,
 		ALREADY_IN_CACHE,
+		/// <summary>
+		/// The item was successfully removed from the cache.
+		/// </summary>
 		REMOVE_SUCCESS,
+		/// <summary>
+		/// The object was not found in the cache.
+		/// </summary>
 		NOT_IN_CACHE
 	}
 
 	/// <summary>
 	/// Provides a loose caching system for objects that do not change often.
-	//  This is intended to be a way to prevent us from recreating objects that depend
+	/// This is intended to be a way to prevent us from recreating objects that depend
 	/// on db lookups to populate their data, thus saving trips to the db.
 	/// 
 	/// For metrics (WMI) to work, you must use the CacheManager instead of using the
@@ -82,9 +98,10 @@ namespace Cybertivity.CacheLib
 		/// one is found.  If none is found, null is returned.
 		/// </summary>
 		/// <param name="key"></param>
-		/// <returns></returns>
-		public object QueryCache(object key, out bool isHit) {
-			object obj = null;
+		/// <param name="isHit">Out parameter, indicates whether we had a cache hit or not</param>
+		/// <returns>The ICachedObject from the cache matching the key passed in</returns>
+		public ICachedObject QueryCache(object key, out bool isHit) {
+			ICachedObject obj = null;
 			DateTime now = DateTime.Now;
 			isHit=false;
 
@@ -99,7 +116,7 @@ namespace Cybertivity.CacheLib
 			RemoveExpiredObjects();
 						
 			if(_cacheTable.ContainsKey(key)==true){
-				obj = _cacheTable[key];	
+				obj = (ICachedObject) _cacheTable[key];	
 				_statistics.IncrementNumCacheHits();				
 				_lastHitTimePerKey[key] = now;
 				isHit=true;
@@ -121,7 +138,13 @@ namespace Cybertivity.CacheLib
 			return obj;
 		}
 
-		public object QueryCache(object key) {
+		/// <summary>
+		/// If caching is enabled, returns an object from the cache that matches the key if 
+		/// one is found.  If none is found, null is returned.
+		/// </summary>
+		/// <param name="key">The key of the object to be retrieved.</param>
+		/// <returns>The ICachedObject from the cache matching the key passed in</returns>
+		public ICachedObject QueryCache(object key) {
 			bool isHit = false; 
 			return QueryCache(key, out isHit);
 		}
@@ -357,7 +380,7 @@ namespace Cybertivity.CacheLib
 		/// Returns the number of queries for a specified key.
 		/// </summary>
 		/// <param name="key"></param>
-		/// <returns></returns>
+		/// <returns>The number of queries for a specified key</returns>
 		public int FindNumberOfQueries(object key){
 			if(key==null){
 				return 0;

@@ -42,6 +42,7 @@ namespace Cybertivity.CacheLib {
 		///	The item may or may not actually be added depending on how many times it has 
 		///	been sent to the cache, whether the UsePopularCaching is enabled, etc 
 		/// </summary>
+		/// <param name="cacheName">Name of the cache to use</param>
 		/// <param name="obj">A unique identifer for this object;  If this is from a 
 		/// database, the primary key would be a great choice.</param>
 		/// <returns>An integer that matches either:
@@ -53,24 +54,31 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(cacheName);
 			CacheResultCode result = objCache.Cache(obj.GetCacheKey(), obj);
 			if(result==CacheResultCode.ADDED_TO_CACHE_OK){
-//				CounterManager.IncrementNumberCached(obj.GetType());
+				//				CounterManager.IncrementNumberCached(obj.GetType());
 			}else if(result==CacheResultCode.ADDED_TO_CACHE_FAIL){
-//				CounterManager.IncrementNumberRequestsDeclined(obj.GetType());
+				//				CounterManager.IncrementNumberRequestsDeclined(obj.GetType());
 			}else if(result==CacheResultCode.ALREADY_IN_CACHE){
-//				CounterManager.IncrementNumberUpdates(obj.GetType());
+				//				CounterManager.IncrementNumberUpdates(obj.GetType());
 			}
 			return result;
 		}
 
+		/// <summary>
+		/// Adds an object to the cache.
+		/// </summary>
+		/// <param name="cacheName">The name of the cache to add to</param>
+		/// <param name="key">A unique identifier for this object.</param>
+		/// <param name="cachedObject">The object to cache</param>
+		/// <returns>A result code of type CacheResultCode that identifies success or failure</returns>
 		public CacheResultCode Cache(string cacheName, object key, ICachedObject cachedObject){
 			ObjectCache objCache = GetClassCache(cacheName);
 			CacheResultCode result = objCache.Cache(key, cachedObject);
 			if(result==CacheResultCode.ADDED_TO_CACHE_OK){
-//				CounterManager.IncrementNumberCached(obj.GetType());
+				//				CounterManager.IncrementNumberCached(obj.GetType());
 			}else if(result==CacheResultCode.ADDED_TO_CACHE_FAIL){
-//				CounterManager.IncrementNumberRequestsDeclined(obj.GetType());
+				//				CounterManager.IncrementNumberRequestsDeclined(obj.GetType());
 			}else if(result==CacheResultCode.ALREADY_IN_CACHE){
-//				CounterManager.IncrementNumberUpdates(obj.GetType());
+				//				CounterManager.IncrementNumberUpdates(obj.GetType());
 			}
 			return result;
 		}
@@ -80,13 +88,13 @@ namespace Cybertivity.CacheLib {
 		/// it is created (using the cache name as a key in the collection of
 		/// caches) and returned.
 		/// </summary>
-		/// <param name="obj"></param>
+		/// <param name="cacheName">The name of the Cache</param>
 		private ObjectCache GetClassCache(string cacheName){
 			ObjectCache objCache = (ObjectCache) caches[cacheName];
 			if(objCache==null){
 				objCache = new ObjectCache(cacheName);
 				caches.Add(cacheName,objCache);
-//				CounterManager.IncrementTotalCacheInstances();
+				//				CounterManager.IncrementTotalCacheInstances();
 			}
 			return objCache;
 		}
@@ -94,12 +102,13 @@ namespace Cybertivity.CacheLib {
 		/// <summary>
 		/// Clears all cached objects from the appropriate cache.
 		/// </summary>
+		/// <param name="cacheName">Name of the cache to use</param>
 		/// <param name="resetQueryCounts">Whether to reset the number of queries per object</param>
 		/// <param name="resetNumCacheHits">Whether to reset the total number of hits to zero.</param>
 		public void FlushCache(string cacheName, bool resetQueryCounts, bool resetNumCacheHits){
 			ObjectCache objCache = GetClassCache(cacheName);
 			objCache.Flush(resetQueryCounts,resetNumCacheHits);
-//			CounterManager.IncrementNumberFlushes(obj.GetType());
+			//			CounterManager.IncrementNumberFlushes(obj.GetType());
 		}
 
 		/// <summary>
@@ -110,27 +119,27 @@ namespace Cybertivity.CacheLib {
 		public void FlushCache(string cacheName){
 			ObjectCache objCache = GetClassCache(cacheName);
 			objCache.Flush();
-//			CounterManager.IncrementNumberFlushes(obj.GetType());
+			//			CounterManager.IncrementNumberFlushes(obj.GetType());
 		}
 
 		/// <summary>
 		/// Tries to retrieve the ICachedObject with the specified key from 
 		/// the appropriate cache.  If it is not found a null will be returned 
 		/// </summary>
-		/// <param name="scoredLoan"></param>
-		/// <param name="connectionString"></param>
+		/// <param name="cacheName">Name of the cache to use</param>
+		/// <param name="key">A unique identifier for the object to be cached</param>
 		/// <returns></returns>
 		public ICachedObject QueryCache(string cacheName, object key){	
 			ObjectCache objCache = GetClassCache(cacheName);
 
-//			if(objCache.CacheConfig.Enabled) CounterManager.IncrementNumberQueries(obj.GetType());
+			//			if(objCache.CacheConfig.Enabled) CounterManager.IncrementNumberQueries(obj.GetType());
 			bool isHit = false;  
 			ICachedObject objReturned = (ICachedObject) objCache.QueryCache(key, out isHit);
 
 			if(isHit){
-//				CounterManager.IncrementNumberHits(obj.GetType());
+				//				CounterManager.IncrementNumberHits(obj.GetType());
 			}else{
-//				CounterManager.IncrementNumberMisses(obj.GetType());
+				//				CounterManager.IncrementNumberMisses(obj.GetType());
 			}
 
 			return objReturned;
@@ -141,8 +150,9 @@ namespace Cybertivity.CacheLib {
 		/// Returns the number of queries against the appropriate cache 
 		/// for the specified key
 		/// </summary>
-		/// <param name="int"></param>
-		/// <returns></returns>
+		/// <param name="cacheName">Name of the cache to use</param>
+		/// <param name="key">A unique identifier for the object to be cached</param>
+		/// <returns>The number of queries for a specified key</returns>
 		public long FindNumberOfCacheQueries(string cacheName, object key){
 			ObjectCache objCache = GetClassCache(cacheName);
 			return objCache.FindNumberOfQueries(key);
@@ -160,12 +170,13 @@ namespace Cybertivity.CacheLib {
 		/// <summary>
 		/// Removes the ICachedObject specified by the key provided from the appropriate cache
 		/// </summary>
-		/// <param name="int"></param>
+		/// <param name="cacheName">Name of the cache to use</param>
+		/// <param name="key">A unique identifier for the object to be cached</param>
 		public void RemoveFromCache(string cacheName, object key){
 			ObjectCache objCache = GetClassCache(cacheName);
 			CacheResultCode result = objCache.RemoveFromCache( key);
 			if(result==CacheResultCode.REMOVE_SUCCESS){
-//				CounterManager.IncrementNumberRemovals(obj.GetType());
+				//				CounterManager.IncrementNumberRemovals(obj.GetType());
 			}
 		}
 
@@ -176,9 +187,9 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(cacheName);
 			CacheResultCode result = objCache.RemoveFromCache(obj.GetCacheKey());
 			if(result==CacheResultCode.REMOVE_SUCCESS){
-//				CounterManager.IncrementNumberRemovals(obj.GetType());
+				//				CounterManager.IncrementNumberRemovals(obj.GetType());
 			}
-	}
+		}
 
 		/// <summary>
 		/// Returns the number of queries for a this instance of a ICachedObject.
@@ -208,7 +219,7 @@ namespace Cybertivity.CacheLib {
 		/// Deconstructor.  Same as Dispose() except that it calls the vase dispose for you.
 		/// </summary>
 		~CacheManager(){
-//			CounterManager.CleanUpCategories();
+			//			CounterManager.CleanUpCategories();
 		}
 
 	}

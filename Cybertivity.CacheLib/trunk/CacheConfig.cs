@@ -261,8 +261,8 @@ namespace Cybertivity.CacheLib {
 		}
 
 		/// <summary>
-		//// The number of minutes an item will remain in the appropriate cache without 
-		//// any requests for it. Set to 0 for unlimited.
+		/// The number of minutes an item will remain in the appropriate cache without 
+		/// any requests for it. Set to 0 for unlimited.
 		/// If this cache is on a cache server, changes to this value will be ignored.
 		/// </summary>
 		public int UnusedThreshold {
@@ -270,9 +270,10 @@ namespace Cybertivity.CacheLib {
 			set {if (!_cacheServerMode) this._unusedThreshold = value;	}
 		}
 
+
 		/// <summary>
-		//// The maximum number of minutes an item will remain in the appropriate cache 
-		//// regardless of all other factors. Set to 0 for unlimited.
+		/// The maximum number of minutes an item will remain in the appropriate cache 
+		/// regardless of all other factors. Set to 0 for unlimited.
 		/// If this cache is on a cache server, changes to this value will be ignored.
 		/// </summary>
 		public int MaxLife {

@@ -46,6 +46,10 @@ namespace Cybertivity.CacheLib
 
 		}
 
+		/// <summary>
+		/// Returns a new instance of this class.  Enforces the Singleton pattern.
+		/// </summary>
+		/// <returns></returns>
 		public static ConfigFileWatcher GetInstance() {
 			if(_instance==null){
 				// parse the file path and name
@@ -61,6 +65,11 @@ namespace Cybertivity.CacheLib
 
 		#region Methods
 
+		/// <summary>
+		/// Loads a section of the app.config file
+		/// </summary>
+		/// <param name="tagName"></param>
+		/// <returns></returns>
 		public  NameValueCollection LoadConfig(string tagName){
 			XmlDocument doc = new XmlDocument();
 			doc.Load(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile);
