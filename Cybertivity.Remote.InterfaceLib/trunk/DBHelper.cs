@@ -67,7 +67,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		public int ExecuteNonQuery(string spName, object[] spParams){
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
-			_log.Debug(InstanceHash.ToString() + ": ExecuteDataset: " + key);
+			_log.Debug(InstanceHash.ToString() + ": ExecuteNonQuery: " + key);
 			return SqlHelper.ExecuteNonQuery(_connString,  spName, spParams);
 
 		}
@@ -75,7 +75,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		public object ExecuteScalar(string spName, object[] spParams){
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
-			_log.Debug(InstanceHash.ToString() + ": ExecuteDataset: " + key);
+			_log.Debug(InstanceHash.ToString() + ": ExecuteScalar: " + key);
 			return SqlHelper.ExecuteScalar(_connString,  spName, spParams);
 
 		}		
