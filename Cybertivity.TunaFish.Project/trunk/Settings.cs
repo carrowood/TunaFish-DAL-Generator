@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Windows.Forms;
 
 namespace Cybertivity.TunaFish
 {
@@ -13,11 +14,15 @@ namespace Cybertivity.TunaFish
 		private string _filePath = string.Empty;
 		private Hashtable _miscSettings = new Hashtable();
 		private Hashtable _tableOptions = new Hashtable();
+		private const int version = 1;
 		#endregion Member Variables
 
-		public Settings()
+		public Settings(string dbServer, string dbName)
 		{
-			
+			_miscSettings.Add("AppVersion", Application.ProductVersion);
+			_miscSettings.Add("dbServer", dbServer);
+			_miscSettings.Add("dbName", dbName);
+			_miscSettings.Add("fileVersion",version);
 		}
 
 //		internal Settings(TableOptionsCollection toc) {
@@ -73,6 +78,37 @@ namespace Cybertivity.TunaFish
 				return _tableOptions;
 			}
 		}
+
+		public string DBServer{
+			get{
+				return (string) _miscSettings["dbServer"];
+			}
+		}
+
+		public string DBName{
+			get{
+				return (string) _miscSettings["dbName"];
+			}
+		}
+
+		/// <summary>
+		/// Gets the version of the the format used
+		/// </summary>
+		public string FormatVersion{
+			get{
+				return (string) _miscSettings["fileVersion"];
+			}
+		}
+
+		/// <summary>
+		/// The version of the exe that saved this file
+		/// </summary>
+		public string AppVersion{
+			get{
+				return (string) _miscSettings["AppVersion"];
+			}
+		}
+
 //
 //		internal TableOptionsCollection TableOptionsCollection{
 //			get {
