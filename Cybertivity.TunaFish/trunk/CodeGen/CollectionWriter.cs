@@ -173,16 +173,16 @@ namespace Cybertivity.TunaFish.CodeGen {
 				_sb.Append("\r\n");
 				_sb.Append("		private static " + _tableOptions.ClassName + "Collection GetByStoredProcWithLocalDBConnection(DataLayer dataLayer, string spName, object[] spParams){\r\n");
 				_sb.Append("			DataSet data = SqlHelper.ExecuteDataset(dataLayer.ConnectionString,spName,spParams);\r\n");
-				_sb.Append("			return BuildCollectionFromDataSet(data);\r\n");
+				_sb.Append("			return BuildCollectionFromDataSet(data, dataLayer);\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
 				_sb.Append("		private static " + _tableOptions.ClassName + "Collection GetByStoredProcWithRemoteServer(DataLayer dataLayer, string spName, object[] spParams){\r\n");
 				_sb.Append("			DataSet data = dataLayer.RemoteServers.ExecuteDataset(spName,spParams);\r\n");
 				_sb.Append("			\r\n");
-				_sb.Append("			return BuildCollectionFromDataSet(data);\r\n");
+				_sb.Append("			return BuildCollectionFromDataSet(data, dataLayer);\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
-				_sb.Append("		private static " + _tableOptions.ClassName + "Collection BuildCollectionFromDataSet(DataSet data){\r\n");
+				_sb.Append("		private static " + _tableOptions.ClassName + "Collection BuildCollectionFromDataSet(DataSet data, DataLayer dl){\r\n");
 				_sb.Append("			" + _tableOptions.ClassName + "Collection collection = new " + _tableOptions.ClassName + "Collection();\r\n");
 				_sb.Append("\r\n");
 				_sb.Append("			if(data==null) return collection;\r\n");
@@ -191,7 +191,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 				_sb.Append("			if(data!=null && data.Tables.Count>0){\r\n");
 				_sb.Append("				DataTable table = data.Tables[0];\r\n");
 				_sb.Append("				foreach(DataRow dr in data.Tables[0].Rows){\r\n");
-				_sb.Append("					" + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " c = new " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "();\r\n");
+				_sb.Append("					" + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " c = new " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "(dl);\r\n");
 				_sb.Append("					c.SetPopulatedFromDatabase(true);\r\n");
 				_sb.Append("					" + _nameSpace + ".DBObjects." + _tableOptions.ClassName + ".PopulateFromDataRow(dr,c.DBFields);\r\n");
 				_sb.Append("					collection.List.Add(c);\r\n");
