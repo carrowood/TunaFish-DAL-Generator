@@ -159,6 +159,7 @@ Global
 		Cybertivity.TunaFish.snk = Cybertivity.TunaFish.snk
 		DevelopersGuide.html = DevelopersGuide.html
 		FAQ.txt = FAQ.txt
+		Remoting_tips.txt = Remoting_tips.txt
 		todo.txt = todo.txt
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
