@@ -20,6 +20,7 @@ namespace Cybertivity.Remote.InterfaceLib
 
 		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
 		private string _URL;
+		private string _useBinaryFormatter = false;
 		private float _weight;
 		private bool _useIntegratedAuth = false;
 		private ulong _useCount = 0;
@@ -111,6 +112,11 @@ namespace Cybertivity.Remote.InterfaceLib
 		public bool UseIntegratedAuth{
 			get{ return _useIntegratedAuth;}
 			set{_useIntegratedAuth=value;}
+		}
+
+		public bool UseBinaryFormatter{
+			get{ return _useBinaryFormatter;}
+			set{_useBinaryFormatter=value;}
 		}
 
 		/// <summary>
@@ -247,9 +253,16 @@ namespace Cybertivity.Remote.InterfaceLib
 				if(_useIntegratedAuth) 
 					channelProperties.Add("useDefaultCredentials", _useIntegratedAuth);
 
-				HttpChannel chnl = new HttpChannel(channelProperties,
-					new SoapClientFormatterSinkProvider(),
-					new SoapServerFormatterSinkProvider());
+				IChannel chnl = null;
+				if(_useBinaryFormatter){
+					chnl = new HttpChannel(channelProperties,
+						new BinaryClientFormatterSinkProvider(),
+						new BinaryServerFormatterSinkProvider());
+				}else{
+					chnl = new HttpChannel(channelProperties,
+						new SoapClientFormatterSinkProvider(),
+						new SoapServerFormatterSinkProvider());
+				}
 
 				ChannelServices.RegisterChannel(chnl);
 				/*RemotingConfiguration.RegisterActivatedClientType(
