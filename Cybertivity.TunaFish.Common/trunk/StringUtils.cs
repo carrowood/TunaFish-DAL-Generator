@@ -167,7 +167,8 @@ namespace Cybertivity.DAL.Generator.Common {
 			string newS = s.Trim();
 			newS = StringUtils.RemoveStringAndCapNextChar(newS,"_");			
 			newS = StringUtils.RemoveStringAndCapNextChar(newS,".");			
-			newS = StringUtils.RemoveStringAndCapNextChar(newS," ");
+			newS = StringUtils.RemoveStringAndCapNextChar(newS," ");			
+			newS = StringUtils.RemoveStringAndCapNextChar(newS,"-");
 
 			//remove brackets i.e. - [table name]
 			newS = RemoveSurroundingString(newS,"[");

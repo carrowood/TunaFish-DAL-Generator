@@ -26,6 +26,7 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 		private static bool _useCaching = true;
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
+		private static bool _readOnly = false;
 
 
 
@@ -52,6 +53,13 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 			}else{
 				_useCaching = useCaching;
 			}
+			if(_table is Sql2kTableInfo){
+				Sql2kTableInfo sqltable = (Sql2kTableInfo) _table;
+				if(sqltable.Type==TableType.View){
+					_readOnly = true;
+				}
+			}
+
 			_sb = new StringBuilder();
 			BuildContents();
 			WriteContentsToFile();

@@ -29,6 +29,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
 		private static string _storedProcText = string.Empty;
+		private static bool _readOnly = false;
 
 
 
@@ -59,6 +60,13 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			}else{
 				_useCaching = useCaching;
 			}
+			if(_table is Sql2kTableInfo){
+				Sql2kTableInfo sqltable = (Sql2kTableInfo) _table;
+				if(sqltable.Type==TableType.View){
+					_readOnly = true;
+				}
+			}
+
 			_sb = new StringBuilder();
 			BuildContents();
 			WriteContentsToFile(fileName);
@@ -84,7 +92,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 				while(enumUniqueKeys.MoveNext()){
 					IDBUniqueKey k = (IDBUniqueKey) enumUniqueKeys.Value;
 
-					if(k!=null){
+					if(k!=null & !_readOnly){
 						if(k.Type != UniqueKeyTypeEnum.Unpecified){
 							string name = StringUtils.DBTableNameToTitleCase(k.Name);
 							string keyNameFromColumns = string.Empty;
@@ -136,21 +144,26 @@ namespace Cybertivity.DAL.Generator.CodeGen
 				}
 			}
 
-			_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_insert   ******/\r\n");
-			_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_insert]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
-			_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_insert]\r\n");
-			_sb.Append("GO\r\n");
-			_sb.Append("\r\n");
+			if( !_readOnly){
 
-			_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_update   ******/\r\n");
-			_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_update]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
-			_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_update]\r\n");
-			_sb.Append("GO\r\n");
-			_sb.Append("\r\n");
+				_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_insert   ******/\r\n");
+				_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_insert]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
+				_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_insert]\r\n");
+				_sb.Append("GO\r\n");
+				_sb.Append("\r\n");
+
+				_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_update   ******/\r\n");
+				_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_update]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
+				_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_update]\r\n");
+				_sb.Append("GO\r\n");
+				_sb.Append("\r\n");
+			}
 		}
 
 		private static void BuildDeleteByQueries(DateTime now){
-			if(_primaryKey != null){
+			ArrayList completed = new ArrayList();
+
+			if(_primaryKey != null  & !_readOnly){
 				IDictionaryEnumerator enumUniqueKeys = _uniqueKeys.GetEnumerator();
 				while(enumUniqueKeys.MoveNext()){
 					IDBUniqueKey k = (IDBUniqueKey) enumUniqueKeys.Value;
@@ -167,70 +180,74 @@ namespace Cybertivity.DAL.Generator.CodeGen
 								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
 								keyNameFromColumns = keyNameFromColumns + StringUtils.DBTableNameToTitleCase(c.Name);
 							}
-							_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("SET ANSI_NULLS OFF \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("\r\n");
+							if(!completed.Contains(keyNameFromColumns)){
+								_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("SET ANSI_NULLS OFF \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("\r\n");
 
-							_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "  ******/\r\n");
-							_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
-							_sb.Append("Description:\r\n");
-							_sb.Append("	Deletes a row from the " + _table.TableName + " table with the \r\n");
-							_sb.Append("	matching parameter(s)\r\n");
-							_sb.Append("	Used by the "+_nameSpace+"\r\n");
-							_sb.Append("	.NET class library.\r\n");
-							_sb.Append("Created:\r\n");
-							_sb.Append("	" + now.ToShortDateString() + " " + now.ToShortTimeString() + "\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("DO NOT EDIT.  THIS PROCEDURE WAS CREATED BY A \r\n");
-							_sb.Append("TOOL.  YOUR EDITS MAY BE LOST!\r\n");
-							_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
-							_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "] \r\n");
-							_sb.Append("\r\n");
+								_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "  ******/\r\n");
+								_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
+								_sb.Append("Description:\r\n");
+								_sb.Append("	Deletes a row from the " + _table.TableName + " table with the \r\n");
+								_sb.Append("	matching parameter(s)\r\n");
+								_sb.Append("	Used by the "+_nameSpace+"\r\n");
+								_sb.Append("	.NET class library.\r\n");
+								_sb.Append("Created:\r\n");
+								_sb.Append("	" + now.ToShortDateString() + " " + now.ToShortTimeString() + "\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("DO NOT EDIT.  THIS PROCEDURE WAS CREATED BY A \r\n");
+								_sb.Append("TOOL.  YOUR EDITS MAY BE LOST!\r\n");
+								_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
+								_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "] \r\n");
+								_sb.Append("\r\n");
 
-							int counter = 0;
-							enumKeyColumns.Reset();
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(counter>0) _sb.Append(",\r\n	");
-								_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper());
-								if(c.SqlDataType.ToString().ToUpper() == "CHAR"  || c.SqlDataType.ToString().ToUpper() == "VARCHAR" ) {
-									_sb.Append("("+ c.MaxLength +")" + "\r\n");
-								}else{
-									_sb.Append("\r\n");
+								int counter = 0;
+								enumKeyColumns.Reset();
+								while(enumKeyColumns.MoveNext()){
+									IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
+									if(counter>0) _sb.Append(",\r\n	");
+									_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper());
+									if(c.SqlDataType.ToString().ToUpper() == "CHAR"  || c.SqlDataType.ToString().ToUpper() == "VARCHAR" ) {
+										_sb.Append("("+ c.MaxLength +")" + "\r\n");
+									}else{
+										_sb.Append("\r\n");
+									}
+									counter++;
 								}
-								counter++;
-							}
-							_sb.Append("\r\n");
+								_sb.Append("\r\n");
 
-							_sb.Append("\r\n");
-							_sb.Append("AS\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("DELETE FROM [DBO].[" + _table.TableName + "] "+AddLockingHintForDelete()+"\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("AS\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("DELETE FROM [DBO].[" + _table.TableName + "] "+AddLockingHintForDelete()+"\r\n");
 
-							//_sb.Append("WHERE [rowguid] = @RowGUID\r\n");
-							enumKeyColumns.Reset();
-							counter = 0;
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(counter==0){
-									_sb.Append("WHERE [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
-								}else{
-									_sb.Append("	AND [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
+								//_sb.Append("WHERE [rowguid] = @RowGUID\r\n");
+								enumKeyColumns.Reset();
+								counter = 0;
+								while(enumKeyColumns.MoveNext()){
+									IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
+									if(counter==0){
+										_sb.Append("WHERE [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
+									}else{
+										_sb.Append("	AND [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
+									}
+									counter++;
 								}
-								counter++;
-							}
 
-							_sb.Append("GO\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("SET ANSI_NULLS ON \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("\r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("SET ANSI_NULLS ON \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("\r\n");
+
+								completed.Add(keyNameFromColumns);
+							}
 						}
 					}
 				}
@@ -238,6 +255,8 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		}
 
 		private static void BuildGetByQueries(DateTime now){
+			ArrayList completed = new ArrayList();
+			
 			if(_primaryKey != null){
 				IDictionaryEnumerator enumUniqueKeys = _uniqueKeys.GetEnumerator();
 				while(enumUniqueKeys.MoveNext()){
@@ -247,6 +266,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 						if(k.Type != UniqueKeyTypeEnum.Unpecified){
 							string name = StringUtils.DBTableNameToTitleCase(k.Name);
 							string keyNameFromColumns = string.Empty;
+							
 							IDictionaryEnumerator enumKeyColumns = k.Columns.GetEnumerator();
 
 							//first, get the key name
@@ -255,71 +275,75 @@ namespace Cybertivity.DAL.Generator.CodeGen
 								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
 								keyNameFromColumns = keyNameFromColumns + StringUtils.DBTableNameToTitleCase(c.Name);
 							}
-							_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("SET ANSI_NULLS OFF \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("\r\n");
+							if(!completed.Contains(keyNameFromColumns)){
+								_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("SET ANSI_NULLS OFF \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("\r\n");
 
-							_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "   ******/\r\n");
-							_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
-							_sb.Append("Description:\r\n");
-							_sb.Append("	Returns a row from the " + _table.TableName + " table with the \r\n");
-							_sb.Append("	matching parameter(s)\r\n");
-							_sb.Append("	Used by the "+_nameSpace+"\r\n");
-							_sb.Append("	.NET class library.\r\n");
-							_sb.Append("Created:\r\n");
-							_sb.Append("	" + now.ToShortDateString() + " " + now.ToShortTimeString() + "\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("DO NOT EDIT.  THIS PROCEDURE WAS CREATED BY A \r\n");
-							_sb.Append("TOOL.  YOUR EDITS MAY BE LOST!\r\n");
-							_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
-							_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "] \r\n");
-							_sb.Append("\r\n");
+								_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "   ******/\r\n");
+								_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
+								_sb.Append("Description:\r\n");
+								_sb.Append("	Returns a row from the " + _table.TableName + " table with the \r\n");
+								_sb.Append("	matching parameter(s)\r\n");
+								_sb.Append("	Used by the "+_nameSpace+"\r\n");
+								_sb.Append("	.NET class library.\r\n");
+								_sb.Append("Created:\r\n");
+								_sb.Append("	" + now.ToShortDateString() + " " + now.ToShortTimeString() + "\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("DO NOT EDIT.  THIS PROCEDURE WAS CREATED BY A \r\n");
+								_sb.Append("TOOL.  YOUR EDITS MAY BE LOST!\r\n");
+								_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
+								_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "] \r\n");
+								_sb.Append("\r\n");
 
-							int counter = 0;
-							enumKeyColumns.Reset();
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(counter>0) _sb.Append(",\r\n	");
-								_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper());
-								if(c.SqlDataType.ToString().ToUpper() == "CHAR"  || c.SqlDataType.ToString().ToUpper() == "VARCHAR" ) {
-									_sb.Append("("+ c.MaxLength +")" + "\r\n");
-								}else{
-									_sb.Append("\r\n");
+								int counter = 0;
+								enumKeyColumns.Reset();
+								while(enumKeyColumns.MoveNext()){
+									IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
+									if(counter>0) _sb.Append(",\r\n	");
+									_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper());
+									if(c.SqlDataType.ToString().ToUpper() == "CHAR"  || c.SqlDataType.ToString().ToUpper() == "VARCHAR" ) {
+										_sb.Append("("+ c.MaxLength +")" + "\r\n");
+									}else{
+										_sb.Append("\r\n");
+									}
+									counter++;
 								}
-								counter++;
-							}
-							_sb.Append("\r\n");
+								_sb.Append("\r\n");
 
-							_sb.Append("\r\n");
-							_sb.Append("AS\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("SELECT * \r\n");
-							_sb.Append("FROM [DBO].[" + _table.TableName + "] "+AddLockingHintForSelect()+"\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("AS\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("SELECT * \r\n");
+								_sb.Append("FROM [DBO].[" + _table.TableName + "] "+AddLockingHintForSelect()+"\r\n");
 
-							//_sb.Append("WHERE [rowguid] = @RowGUID\r\n");
-							enumKeyColumns.Reset();
-							counter = 0;
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(counter==0){
-									_sb.Append("WHERE [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
-								}else{
-									_sb.Append("	AND [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
+								//_sb.Append("WHERE [rowguid] = @RowGUID\r\n");
+								enumKeyColumns.Reset();
+								counter = 0;
+								while(enumKeyColumns.MoveNext()){
+									IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
+									if(counter==0){
+										_sb.Append("WHERE [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
+									}else{
+										_sb.Append("	AND [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
+									}
+									counter++;
 								}
-								counter++;
-							}
 
-							_sb.Append("GO\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("SET ANSI_NULLS ON \r\n");
-							_sb.Append("GO\r\n");
-							_sb.Append("\r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("\r\n");
+								_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("SET ANSI_NULLS ON \r\n");
+								_sb.Append("GO\r\n");
+								_sb.Append("\r\n");
+
+								completed.Add(keyNameFromColumns);
+							}
 						}
 					}
 				}
@@ -392,6 +416,9 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		}
 
 		private static void BuildInsertQueries(DateTime now){
+
+			if(_readOnly) return;
+
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 
 			_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
@@ -538,7 +565,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 						}
 						localSb.Append("IF @"+StringUtils.DBTableNameToTitleCase(c.Name)+" IS NOT NULL\r\n");
 						localSb.Append("	BEGIN\r\n");
-						localSb.Append("		UPDATE " + _table.TableName + " "+AddLockingHintForUpdate()+"\r\n");
+						localSb.Append("		UPDATE [" + _table.TableName + "] "+AddLockingHintForUpdate()+"\r\n");
 						localSb.Append("		SET [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
 
 						//If the pk is an identity then use the @ident param. If the pk is a single column pk, 
@@ -644,7 +671,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 
 		private static void BuildUpdateQueries(DateTime now){
 			//if there is no primary, we can not do an update automatically
-			if( !( _primaryKey==null)){
+			if( _primaryKey!=null & !_readOnly){
 				IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 
 				_sb.Append("SET QUOTED_IDENTIFIER OFF \r\n");
@@ -753,6 +780,8 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			_sb.Append("/******                                     ******/\r\n");
 			_sb.Append("\r\n");
 
+			int headerSize = _sb.Length;
+
 			BuildDropQueries();
 
 			BuildDeleteByQueries(now);
@@ -763,7 +792,13 @@ namespace Cybertivity.DAL.Generator.CodeGen
 
 			BuildUpdateQueries(now);
 			
-			_sb.Append("\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n");
+			if(_sb.Length == headerSize){
+				//nothing was done; don't write empty header
+				_sb.Remove(0,headerSize);
+				_sb.Append("-- Nothing to do for table: "  + _tableName +"\r\n\r\n");
+			}else{
+				_sb.Append("\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n");
+			}
 
 		}
 

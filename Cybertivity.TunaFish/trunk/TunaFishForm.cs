@@ -1102,6 +1102,7 @@ namespace Cybertivity.DAL.Generator {
 			_grid.RowHeadersVisible = false;  //remove that first grey column
 			setGridTableStyle();
 
+			_dataView.Sort=COLUMN_FIELDNAME_TABLE;
 			this._grid.ResumeLayout();
 
 			//only enable the "select All x" checkboxes if we have data in the grid
@@ -1642,7 +1643,7 @@ namespace Cybertivity.DAL.Generator {
 				Sql2kTableInfo tableInfo = tableInfoCol[tableName];
 
 				int typeIntValue = (int) row[COLUMN_FIELDNAME_TABLETYPE];
-				tableInfo.Type = (TableType) typeIntValue;
+				if(tableInfo!=null) tableInfo.Type = (TableType) typeIntValue;
 			}
 		}
 		public void AppendResultsText(string s){
@@ -1985,9 +1986,11 @@ namespace Cybertivity.DAL.Generator {
 
 		private string GetFinalStoredProcText(){
 			DateTime now = DateTime.Now;
-			if(_storedProcNameDate.Length>0) _storedProcNameDate = now.ToString("yyMMdd_");
-			if(_storedProcNameTime.Length>0) _storedProcNameTime = now.ToString("HHmm_");
-			string rtnString = lblSQLNameExampleValue.Text = "dl_" 
+			_storedProcNameDate = string.Empty;
+			_storedProcNameTime = string.Empty;
+			if(chkSQLDate.Checked) _storedProcNameDate = now.ToString("yyMMdd_");
+			if(chkSQLTime.Checked) _storedProcNameTime = now.ToString("HHmm_");
+			string rtnString = "dl_" 
 				+ _storedProcNameDate
 				+ _storedProcNameTime 
 				+ _storedProcNameCustom;

@@ -29,6 +29,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
 		private static string _storedProcText = string.Empty;
+		private static bool _readOnly = false;
 
 
 
@@ -57,6 +58,13 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			}else{
 				_useCaching = useCaching;
 			}
+			if(_table is Sql2kTableInfo){
+				Sql2kTableInfo sqltable = (Sql2kTableInfo) _table;
+				if(sqltable.Type==TableType.View){
+					_readOnly = true;
+				}
+			}
+
 			_sb = new StringBuilder();
 			BuildContents();
 			WriteContentsToFile();
@@ -73,7 +81,8 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		}
 
 		private static void BuildCommitMethod(){
-			if(_primaryKey != null){
+			
+			if(_primaryKey != null & !_readOnly){
 				IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 
 				_sb.Append("		/// <summary>\r\n");
@@ -754,7 +763,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		}
 
 		private static void BuildDeleteByMethods(){
-			if(_primaryKey != null){
+			if(_primaryKey != null & !_readOnly){
 				ArrayList keyNames = new ArrayList(_uniqueKeys.Count);
 				IDictionaryEnumerator enumUniqueKeys = _uniqueKeys.GetEnumerator();
 				while(enumUniqueKeys.MoveNext()){
