@@ -97,10 +97,6 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "Cybertivity.DataLib.snk"
-                    BuildAction = "Content"
-                />
-                <File
                     RelPath = "LibLog.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
