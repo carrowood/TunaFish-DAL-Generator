@@ -1,0 +1,21 @@
+
+CacheLib
+-- can we make the cached objects references instead of 
+	copies?  ..no, i dont we should
+-- Add metrics! per cache and total?
+
+TunaFish / Output
+-- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
+-- do not include SET properties for computed columns in DataClass or Base
+
+
+NOTES:
+- Tables must not have > 1 identity column
+- Only limited db functionality is available for tables without a primary key
+- A multi-column primary key must not contain any columns with default values
+- Changing the value of any of the pk columns for a class effectively changes 
+which pk you are looking at,  Calling commit will update the record matching 
+the primary key value(s), even if it was populated with the contents of another 
+record.
+- A table with defaults for every column will not have a correct SQL insert 
+stored proc, unless it also has a guid column.
