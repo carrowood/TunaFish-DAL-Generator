@@ -666,24 +666,30 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 			spParams[28] =  _data.CellPhone.IsNull ? (object) "SqlString.Null" : (object) _data.CellPhone.Value;
 
 			string cmd;
+			bool success = false;
 
 			if(_bPopulatedFromDB){
 				cmd = "dl_Address_update";
-			}else{
-				cmd = "dl_Address_insert";			
-			}
-
-			DataSet data = _dataLayer.RemoteServers.ExecuteDataset(
-				_cacheName,cmd,spParams
-			);
-
-			bool success = false;
-
-			if(data.Tables.Count>0){
-				if(data.Tables[0].Rows.Count>0){
-					PopulateFromDataSet(data);
+				int rowsAffected = _dataLayer.RemoteServers.ExecuteNonQuery(
+					_cacheName,cmd,spParams
+					);
+				if(rowsAffected>0){
 					_bPopulatedFromDB = true;
 					success = true;
+				}				
+			}else{
+				cmd = "dl_Address_insert";	
+		
+				DataSet data = _dataLayer.RemoteServers.ExecuteDataset(
+					_cacheName,cmd,spParams
+					);
+
+				if(data.Tables.Count>0){
+					if(data.Tables[0].Rows.Count>0){
+						PopulateFromDataSet(data);
+						_bPopulatedFromDB = true;
+						success = true;
+					}
 				}
 			}
 
