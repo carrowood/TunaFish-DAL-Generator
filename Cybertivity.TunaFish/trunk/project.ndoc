@@ -3,8 +3,8 @@
         <assembly location=".\bin\Release\Cybertivity.DAL.Generator.exe" documentation=".\bin\Release\Cybertivity.DAL.Generator.xml" />
     </assemblies>
     <namespaces>
-        <namespace name="Cybertivity.CacheLib"></namespace>
-        <namespace name="Cybertivity.CacheLib.Utilities"></namespace>
+        <namespace name="Cybertivity.DAL.Generator"></namespace>
+        <namespace name="Cybertivity.DAL.Generator.Utilities"></namespace>
     </namespaces>
     <documenters>
         <documenter name="JavaDoc">
