@@ -40,7 +40,7 @@
 				GenerateCollectionClasses(_outdir + _nameSpace  + "\\DBObjects\\");
 				GenerateDataLayerClass(_outdir + _nameSpace + "\\");
 				GenerateDataLayerExceptionClass(_outdir + _nameSpace + "\\");
-				GenerateDBObjectCacheClass(_outdir + _nameSpace + "\\");
+				//GenerateDBObjectCacheClass(_outdir + _nameSpace + "\\");
 				GenerateTestClasses(_outdir + "Tests");
 				GenerateSql(_outdir + _nameSpace + "\\SQL");
 			}
@@ -111,10 +111,10 @@
 				}
 			}
 
-			private void GenerateDBObjectCacheClass(string outdir){
-				DBObjectCacheWriter.Generate(outdir, _nameSpace, _dbName, _useCaching);
+			//private void GenerateDBObjectCacheClass(string outdir){
+				//DBObjectCacheWriter.Generate(outdir, _nameSpace, _dbName, _useCaching);
 
-			}
+			//}
 
 			private void GenerateDataLayerExceptionClass(string outdir){
 				DataLayerExceptionWriter.Generate(outdir, _nameSpace, _dbName, _useCaching);
