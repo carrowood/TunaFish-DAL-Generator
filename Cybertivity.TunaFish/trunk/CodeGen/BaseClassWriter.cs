@@ -832,7 +832,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
 								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								_sb.Append("			spParams["+columnCount+"] =  this._data." 
+								_sb.Append("			spParams["+columnCount+"] =  this." 
 									+ StringUtils.DBTableNameToTitleCase(c.Name) + ";\r\n");
 								columnCount++;
 							}
