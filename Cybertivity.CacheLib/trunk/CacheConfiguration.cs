@@ -14,7 +14,7 @@ namespace Cybertivity.CacheLib {
 	/// check the config file.  This allows the developer to disallow the user configuration
 	/// of the caches.  It is defaulted to "false"
 	/// </summary>
-	//TODO: Add a hashmap of classes that the developer explixitly allows the user to configure
+	//TODO: Add a hashmap of classes that the developer explicitly allows the user to configure
 	public class CacheConfiguration : ICachedObject {
 		#region Local Members
 		private static ObjectCache _localCache = new ObjectCache();
@@ -247,11 +247,6 @@ namespace Cybertivity.CacheLib {
 		}
 
 		#endregion ICachedObject Impl
-
-
-
-
-
 
 
 	}
