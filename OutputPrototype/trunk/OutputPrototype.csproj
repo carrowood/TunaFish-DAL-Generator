@@ -112,11 +112,6 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "DBObjectCache.cs"
-                    SubType = "Code"
-                    BuildAction = "Compile"
-                />
-                <File
                     RelPath = "DBObjects\Address.cs"
                     SubType = "Code"
                     BuildAction = "Compile"

@@ -9,11 +9,12 @@
 
 
 using System;
+using System.Collections;
 using System.Data;
 using System.Data.SqlClient;
 using System.Data.SqlTypes;
-using System.Reflection;
-using System.Runtime.CompilerServices;
+
+using Cybertivity.CacheLib;
 using Teletrack.Common.DataLayer.DBObjects.BaseClasses;
 using Teletrack.Common.DataLayer.DBObjects;
 
@@ -24,9 +25,14 @@ namespace Teletrack.Common.DataLayer {
 		private static String _exClass = System.Reflection.MethodInfo.GetCurrentMethod().DeclaringType.ToString();
 		private static string _connString = string.Empty;
 		private static bool _connStringAlreadyRead = false;
+		private static bool _metricsInitialized = false;
 		#endregion Local Members
 
 		#region Constructors
+
+		static DataLayer(){
+			InitCacheMetrics();
+		}
 
 		/// <summary>
 		/// Use this constructor if your Connection String is defined in
@@ -64,6 +70,35 @@ namespace Teletrack.Common.DataLayer {
 		#endregion Constructors
 
 		#region Methods
+
+		/// <summary>
+		/// Initializes the statistics/metrics for the caches. This automatically called when
+		/// the first DBOjectCache is created. To prevent users from being able to cofigure the 
+		/// metrics in the config file, the developer needs to call this with a value of "FALSE"
+		/// very early in the application, before any DataLayer base or user classes are created.
+		/// </summary>
+		/// <param name="enableUserMetricsConfig">If true, rhis will allow users to determine which
+		/// counters exist in the config file.</param>
+		public static void InitCacheMetrics(bool enableUserMetricsConfig){
+			if (_metricsInitialized) return;
+			ArrayList list = new ArrayList();
+
+			list.Add("AddressBase");
+			list.Add("BankruptcyBase");
+
+			CounterManager.InitializeCounters(list,enableUserMetricsConfig);
+
+			_metricsInitialized = true;
+		}
+
+		/// <summary>
+		/// Initializes the statistics/metrics for the caches.  This automatically called when
+		/// the first DBOjectCache is created. This will allow users to determine which
+		/// counters exist in the config file.
+		/// </summary>
+		public static void InitCacheMetrics(){
+			InitCacheMetrics(true);
+		}
 
 		private static void ReadConnStringFromConfigFile(){
 			try{
