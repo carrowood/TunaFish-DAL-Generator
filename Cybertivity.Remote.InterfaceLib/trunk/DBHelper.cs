@@ -94,6 +94,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 					if(s=="SqlBinary.Null") o = SqlBinary.Null;
 					if(s=="SqlDateTime.Null") o = SqlDateTime.Null;
 					if(s=="SqlInt64.Null") o = SqlInt64.Null;  
+					if(s=="SqlBoolean.Null") o = SqlBoolean.Null; 
 
 				}
 				newParams[i] = o;
