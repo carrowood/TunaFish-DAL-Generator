@@ -44,9 +44,9 @@ namespace Cybertivity.CacheLib.Test {
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			MockCachedObject mock2 = new MockCachedObject("maxEntriesTest2");
 			MockCachedObject mock3 = new MockCachedObject("maxEntriesTest3");
-			myCache.cache(mock1.Name,mock1);
-			myCache.cache(mock2.Name,mock2);
-			myCache.cache(mock3.Name,mock3);
+			myCache.Cache(mock1.Name,mock1);
+			myCache.Cache(mock2.Name,mock2);
+			myCache.Cache(mock3.Name,mock3);
 			Assertion.Assert("maxEntries not being respected when in Standard mode!", myCache.Count<=2);
 			Assertion.Assert("maxEntries did not equal 2!  It was: " + myCache.Count, myCache.Count==2);
 		}
@@ -57,9 +57,9 @@ namespace Cybertivity.CacheLib.Test {
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			MockCachedObject mock2 = new MockCachedObject("maxEntriesTest2");
 			MockCachedObject mock3 = new MockCachedObject("maxEntriesTest3");
-			myCache.cache(mock1.Name,mock1);
-			myCache.cache(mock2.Name,mock2);
-			myCache.cache(mock3.Name,mock3);
+			myCache.Cache(mock1.Name,mock1);
+			myCache.Cache(mock2.Name,mock2);
+			myCache.Cache(mock3.Name,mock3);
 			Assertion.Assert("maxEntries not being respected when in Popular mode!", myCache.Count<=2);
 		}
 
@@ -67,9 +67,9 @@ namespace Cybertivity.CacheLib.Test {
 		public void alreadyInCacheTest(){
 			ObjectCache myCache = new ObjectCache(1,2,false);
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
-			myCache.cache(mock1.Name,mock1);
-			int returnCode = myCache.cache(mock1.Name,mock1);
-			Assertion.Assert("maxEntries not being respected!", returnCode.Equals(ObjectCache.ALREADY_IN_CACHE));
+			myCache.Cache(mock1.Name,mock1);
+			CacheResultCode returnCode = myCache.Cache(mock1.Name,mock1);
+			Assertion.Assert("maxEntries not being respected!", returnCode.Equals(CacheResultCode.ALREADY_IN_CACHE));
 		}
 
 		/// <summary>
@@ -83,13 +83,13 @@ namespace Cybertivity.CacheLib.Test {
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			MockCachedObject mock2 = new MockCachedObject("maxEntriesTest2");
 			MockCachedObject mock3 = new MockCachedObject("maxEntriesTest3");
-			myCache.cache(mock1.Name,mock1);
-			myCache.cache(mock2.Name,mock2);
-			object obj = myCache.queryCache(mock1.Name);
-			obj = myCache.queryCache(mock1.Name);
-			obj = myCache.queryCache(mock2.Name);
-			int successCode = myCache.cache(mock3.Name,mock3);
-			Assertion.Assert("A less popular object was incorrectly added to the cache!", successCode==ObjectCache.ADDED_TO_CACHE_FAIL);
+			myCache.Cache(mock1.Name,mock1);
+			myCache.Cache(mock2.Name,mock2);
+			object obj = myCache.QueryCache(mock1.Name);
+			obj = myCache.QueryCache(mock1.Name);
+			obj = myCache.QueryCache(mock2.Name);
+			CacheResultCode successCode = myCache.Cache(mock3.Name,mock3);
+			Assertion.Assert("A less popular object was incorrectly added to the cache!", successCode==CacheResultCode.ADDED_TO_CACHE_FAIL);
 		}
 
 		[Test]
@@ -98,18 +98,18 @@ namespace Cybertivity.CacheLib.Test {
 			MockCachedObject mock1 = new MockCachedObject("addingPopularObjectTest1");
 			MockCachedObject mock2 = new MockCachedObject("addingPopularObjectTest2");
 			MockCachedObject mock3 = new MockCachedObject("addingPopularObjectTest3");
-			myCache.cache(mock1.Name,mock1);
-			myCache.cache(mock2.Name,mock2);
-			object obj1 = myCache.queryCache(mock1.Name);
-			object obj2 = myCache.queryCache(mock2.Name);
-			object obj3 = myCache.queryCache(mock3.Name);
-			object obj4 = myCache.queryCache(mock3.Name);
+			myCache.Cache(mock1.Name,mock1);
+			myCache.Cache(mock2.Name,mock2);
+			object obj1 = myCache.QueryCache(mock1.Name);
+			object obj2 = myCache.QueryCache(mock2.Name);
+			object obj3 = myCache.QueryCache(mock3.Name);
+			object obj4 = myCache.QueryCache(mock3.Name);
 			if(obj1==null){
 				Trace.WriteLine("addingPopularObjectTest: obj1 WAS NULL");
 			}
-			object obj5 = myCache.queryCache(mock3.Name);
-			int successCode = myCache.cache(mock3.Name,mock3);
-			Assertion.Assert("A more popular object failed to be added to the cache!", successCode==ObjectCache.ADDED_TO_CACHE_OK);
+			object obj5 = myCache.QueryCache(mock3.Name);
+			CacheResultCode successCode = myCache.Cache(mock3.Name,mock3);
+			Assertion.Assert("A more popular object failed to be added to the cache!", successCode==CacheResultCode.ADDED_TO_CACHE_OK);
 		}
 
 		[Test]
@@ -118,13 +118,13 @@ namespace Cybertivity.CacheLib.Test {
 			MockCachedObject mock1 = new MockCachedObject("addingPopularObjectTest1");
 			MockCachedObject mock2 = new MockCachedObject("addingPopularObjectTest2");
 			MockCachedObject mock3 = new MockCachedObject("addingPopularObjectTest3");
-			myCache.cache(mock1.Name,mock1);
-			myCache.cache(mock2.Name,mock2);
-			object obj1 = myCache.queryCache(mock1.Name);
-			object obj2 = myCache.queryCache(mock2.Name);
-			object obj3 = myCache.queryCache(mock2.Name);
-			myCache.removeFromCache(mock2.Name);
-			object obj4 = myCache.queryCache(mock2.Name);
+			myCache.Cache(mock1.Name,mock1);
+			myCache.Cache(mock2.Name,mock2);
+			object obj1 = myCache.QueryCache(mock1.Name);
+			object obj2 = myCache.QueryCache(mock2.Name);
+			object obj3 = myCache.QueryCache(mock2.Name);
+			myCache.RemoveFromCache(mock2.Name);
+			object obj4 = myCache.QueryCache(mock2.Name);
 			Assertion.Assert("An object failed to be removed from the cache!", obj4==null);
 		}
 
@@ -133,20 +133,20 @@ namespace Cybertivity.CacheLib.Test {
 			ObjectCache myCache = new ObjectCache(1,2,false);
 			myCache.Enabled = false;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
-			int returnCode = myCache.cache(mock1.Name,mock1);
-			Assertion.Assert("Cached occured while disabled!!", returnCode.Equals(ObjectCache.ADDED_TO_CACHE_FAIL));
+			CacheResultCode returnCode = myCache.Cache(mock1.Name,mock1);
+			Assertion.Assert("Cached occured while disabled!!", returnCode.Equals(CacheResultCode.ADDED_TO_CACHE_FAIL));
 		}
 
 		[Test]
 		public void queryingFromDisabledCacheTest(){
 			ObjectCache myCache = new ObjectCache(1,2,false);			
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
-			myCache.cache(mock1.Name,mock1);
+			myCache.Cache(mock1.Name,mock1);
 			myCache.Enabled = false;
-			object obj = myCache.queryCache(mock1.Name);
+			object obj = myCache.QueryCache(mock1.Name);
 			Assertion.Assert("Cache query occured while disabled!!", obj == null);
 			myCache.Enabled = true;
-			obj = myCache.queryCache(mock1.Name);
+			obj = myCache.QueryCache(mock1.Name);
 			Assertion.Assert("Cache query failed after being re-enabled!!", obj != null);
 		}
 
@@ -154,9 +154,9 @@ namespace Cybertivity.CacheLib.Test {
 		public void flushTest(){
 			ObjectCache myCache = new ObjectCache(1,2,false);
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
-			myCache.cache(mock1.Name,mock1);
-			myCache.flush();
-			object obj = myCache.queryCache(mock1.Name);
+			myCache.Cache(mock1.Name,mock1);
+			myCache.Flush();
+			object obj = myCache.QueryCache(mock1.Name);
 			Assertion.Assert("Flush failed!", obj==null);
 		}
 
@@ -169,10 +169,10 @@ namespace Cybertivity.CacheLib.Test {
 		public void staleTest() {
 			ObjectCache myCache = new ObjectCache(1,5,true);
 			MockCachedObject mock = new MockCachedObject("staleTest");
-			myCache.cache(mock.Name,mock);
+			myCache.Cache(mock.Name,mock);
 			Trace.WriteLine("Falling asleep for a 1 minute to test stale objects...");
 			Thread.Sleep(60100); //a little more than a minute
-			object obj = myCache.queryCache(mock.Name);
+			object obj = myCache.QueryCache(mock.Name);
 			Assertion.Assert("Stale object was not removed!", obj==null);
 		}
 
@@ -197,7 +197,7 @@ namespace Cybertivity.CacheLib.Test {
 		/// Returns "Teletrack.Common.DataLayer.BaseClasses.AddressData"
 		/// </summary>
 		/// <returns></returns>
-		public string getCacheObjectType(){
+		public string GetCacheObjectType(){
 			return this.GetType().ToString();
 		}
 
@@ -205,14 +205,14 @@ namespace Cybertivity.CacheLib.Test {
 		/// Returns the name of the class for whom it is storing config information
 		/// </summary>
 		/// <returns></returns>
-		public object getCacheKey(){
+		public object GetCacheKey(){
 			return Convert.ToString(_name) ;
 		}
 
 		#endregion ICachedObject Impl
 
 //		public static MockCachedObject getCached(string name){
-//			object obj = myCache.queryCache(name);
+//			object obj = myCache.QueryCache(name);
 //			if(obj==null){
 //				return new MockCachedObject(name);
 //			}else{
