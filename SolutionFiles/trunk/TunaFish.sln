@@ -30,17 +30,17 @@ EndProject
 Global
 	GlobalSection(SourceCodeControl) = preSolution
 		SccNumberOfProjects = 8
-		SccProjectName0 = \u0022$/TunaFish\u0022,\u0020BAAAAAAA
+		SccProjectName0 = \u0022$/DotNet/TunaFish\u0022,\u0020UUKAAAAA
 		SccLocalPath0 = .
 		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
 		CanCheckoutShared = false
 		SolutionUniqueID = {7C02D5B2-1A0F-4F84-BCB1-A06B8F76BB7C}
 		SccProjectUniqueName1 = Cybertivity.TunaFish\\Cybertivity.TunaFish.csproj
-		SccProjectName1 = \u0022$/TunaFish/Cybertivity.TunaFish\u0022,\u0020KAAAAAAA
+		SccProjectName1 = \u0022$/DotNet/TunaFish/Cybertivity.TunaFish\u0022,\u0020QWKAAAAA
 		SccLocalPath1 = Cybertivity.TunaFish
 		CanCheckoutShared = false
 		SccProjectUniqueName2 = Cybertivity.DataLib\\Cybertivity.Data.csproj
-		SccProjectName2 = \u0022$/TunaFish/Cybertivity.DataLib\u0022,\u0020IAAAAAAA
+		SccProjectName2 = \u0022$/DotNet/TunaFish/Cybertivity.DataLib\u0022,\u0020QVKAAAAA
 		SccLocalPath2 = Cybertivity.DataLib
 		CanCheckoutShared = false
 		SccProjectUniqueName3 = Cybertivity.TunaFish.Common\\Cybertivity.TunaFish.Common.csproj
