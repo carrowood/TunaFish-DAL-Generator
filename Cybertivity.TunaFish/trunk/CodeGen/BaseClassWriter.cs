@@ -679,8 +679,18 @@ namespace Cybertivity.TunaFish.CodeGen
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 			while(enumColumns.MoveNext()){
 				IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
+
+				bool isComputed = false;
+				if(c is Sql2kColumnInfo){
+					Sql2kColumnInfo sql2kc = (Sql2kColumnInfo)c;
+					isComputed = sql2kc.IsComputed;
+				}
 				_sb.Append("		/// <summary>\r\n");
-				_sb.Append("		/// Gets or sets a value representing the database column \"\r\n");
+				if(isComputed){					
+					_sb.Append("		/// Gets a value representing this computed column \"\r\n");
+				}else{
+					_sb.Append("		/// Gets or sets a value representing the database column \"\r\n");
+				}
 				_sb.Append("		/// " + c.Name + "\" in the " + _table.TableName + " table.\r\n");
 				_sb.Append("		/// </summary>\r\n");
 				if(c.DataType.Name=="SqlString"){
@@ -691,14 +701,17 @@ namespace Cybertivity.TunaFish.CodeGen
 					_sb.Append("				else\r\n");
 					_sb.Append("					return this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ".Value;\r\n");
 					_sb.Append("			}\r\n");
-					_sb.Append("			set {\r\n");
-					_sb.Append("				if (value == null)\r\n");
-					_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = SqlString.Null;\r\n");
-					_sb.Append("				else\r\n");
-					_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new SqlString(value);\r\n");
-					_sb.Append("			}\r\n");
+					if(!isComputed){
+						_sb.Append("			set {\r\n");
+						_sb.Append("				if (value == null)\r\n");
+						_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = SqlString.Null;\r\n");
+						_sb.Append("				else\r\n");
+						_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new SqlString(value);\r\n");
+						_sb.Append("			}\r\n");
+					}
 					_sb.Append("		}\r\n");
 					_sb.Append("\r\n");
+					
 
 					_sb.Append("\r\n");
 				
@@ -711,9 +724,11 @@ namespace Cybertivity.TunaFish.CodeGen
 					_sb.Append("				return this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ".Value;\r\n");
 					//_sb.Append("				\r\n");
 					_sb.Append("			}\r\n");
-					_sb.Append("			set {\r\n");
-					_sb.Append("				this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new SqlGuid(value);\r\n");
-					_sb.Append("			}\r\n");
+					if(!isComputed){
+						_sb.Append("			set {\r\n");
+						_sb.Append("				this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new SqlGuid(value);\r\n");
+						_sb.Append("			}\r\n");
+					}
 					_sb.Append("		}\r\n");
 					_sb.Append("\r\n");
 				}else if(c.DataType.Name=="SqlDateTime"){
@@ -724,19 +739,21 @@ namespace Cybertivity.TunaFish.CodeGen
 					//_sb.Append("				else\r\n");
 					_sb.Append("				return this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ".Value;\r\n");
 					_sb.Append("			}\r\n");
-					_sb.Append("			set {\r\n");
-					_sb.Append("				if(value.Ticks < SqlDateTime.MinValue.TimeTicks || value.Ticks < SqlDateTime.MaxValue.TimeTicks){\r\n");
-					_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = SqlDateTime.Null;\r\n");
-					_sb.Append("				}else{\r\n");
-					_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new SqlDateTime(value);\r\n");
-					_sb.Append("				}\r\n");
-					_sb.Append("			}\r\n");
+					if(!isComputed){
+						_sb.Append("			set {\r\n");
+						_sb.Append("				if(value.Ticks < SqlDateTime.MinValue.TimeTicks || value.Ticks < SqlDateTime.MaxValue.TimeTicks){\r\n");
+						_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = SqlDateTime.Null;\r\n");
+						_sb.Append("				}else{\r\n");
+						_sb.Append("					this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new SqlDateTime(value);\r\n");
+						_sb.Append("				}\r\n");
+						_sb.Append("			}\r\n");
+					}
 					_sb.Append("		}\r\n");
 					_sb.Append("\r\n");
 				}else if(c.DataType.Name=="SqlInt16" || c.DataType.Name=="SqlInt32" || c.DataType.Name=="SqlInt64"
-							|| c.DataType.Name=="SqlByte" || c.DataType.Name=="SqlDecimal" || c.DataType.Name=="SqlMoney"
-							|| c.DataType.Name=="SqlSingle" || c.DataType.Name=="SqlDouble"  || c.DataType.Name=="SqlBinary" 
-							 || c.DataType.Name=="SqlBoolean" ){
+					|| c.DataType.Name=="SqlByte" || c.DataType.Name=="SqlDecimal" || c.DataType.Name=="SqlMoney"
+					|| c.DataType.Name=="SqlSingle" || c.DataType.Name=="SqlDouble"  || c.DataType.Name=="SqlBinary" 
+					|| c.DataType.Name=="SqlBoolean" ){
 					_sb.Append("		public "+CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name)+" " + StringUtils.DBTableNameToTitleCase(c.Name) + " {\r\n");
 					_sb.Append("			get {\r\n");
 					//_sb.Append("				if(this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ".IsNull){\r\n");
@@ -745,10 +762,12 @@ namespace Cybertivity.TunaFish.CodeGen
 					_sb.Append("					return this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ".Value;\r\n");
 					//_sb.Append("				}\r\n");
 					_sb.Append("			}\r\n");
-					_sb.Append("			set {\r\n");
-					//_sb.Append("				//if(! _bPopulatedFromDB)					\r\n");
-					_sb.Append("				this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new " + c.DataType.Name + "(value);\r\n");
-					_sb.Append("			}\r\n");
+					if(!isComputed){
+						_sb.Append("			set {\r\n");
+						//_sb.Append("				//if(! _bPopulatedFromDB)					\r\n");
+						_sb.Append("				this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + " = new " + c.DataType.Name + "(value);\r\n");
+						_sb.Append("			}\r\n");
+					}
 					_sb.Append("		}\r\n");
 					_sb.Append("\r\n");
 				}
