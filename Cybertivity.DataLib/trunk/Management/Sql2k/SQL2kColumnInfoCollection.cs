@@ -17,75 +17,44 @@ namespace Cybertivity.Data.Management.Sql2k
 		internal Sql2kColumnInfoCollection(string TableName, SqlConnection Connection)
 			: base()
 		{
-			SqlDataReader rdr = SimpleSqlTools.TextQueryDataReader
-				("SELECT COLUMN_NAME, ORDINAL_POSITION, DATA_TYPE, " +
-				"IS_NULLABLE, COLUMN_DEFAULT, CHARACTER_MAXIMUM_LENGTH " +
-				"FROM INFORMATION_SCHEMA.COLUMNS " +
-				"WHERE TABLE_NAME = '" + TableName + "' " +
-				"ORDER BY ORDINAL_POSITION ",
-				Connection);
-
-			if (rdr == null)
-				return;
-
-			try
-			{
-				while (rdr.Read())
-				{
-					string colName = (string)rdr["COLUMN_NAME"];
-					Int16 colOrdinal = (Int16)rdr["ORDINAL_POSITION"];
-					Type colDataType = SimpleSqlTools.DataType((string)rdr["DATA_TYPE"]);
-					SqlDbType colSqlType = SimpleSqlTools.SqlType((string)rdr["DATA_TYPE"]);
-					bool colNullable = (string)rdr["IS_NULLABLE"] == "YES" ? true : false;
-					object colDefault = rdr["COLUMN_DEFAULT"];
-					int colMaxLength = -1;
-					if (!rdr.IsDBNull(5)){
-						colMaxLength = (Int32)rdr["CHARACTER_MAXIMUM_LENGTH"];
-					}
-
-					base.Add(colName,
-						new Sql2kColumnInfo(
-							colName,
-							colOrdinal,
-							colDataType,
-							colSqlType,
-							colNullable,
-							colDefault,
-							colMaxLength));
-				}
-			}
-			finally
-			{
-				rdr.Close();
-				SetIdentityBits(TableName, Connection);
-				SetComputedBits(TableName, Connection);
-			}
+			GetColumnInfo(TableName, Connection, null);
 		}
 
 		internal Sql2kColumnInfoCollection
 			(string TableName, string[] Columns, SqlConnection Connection)
 			: base()
 		{
-			string colNames = "'" + string.Join("','", Columns) + "'";
+			GetColumnInfo(TableName, Connection, Columns);
+		}
 
+		private void GetColumnInfo(string TableName, SqlConnection Connection, string[] Columns){
+			string colNames = string.Empty;
+
+			string query = "SELECT 	COLUMN_NAME, ORDINAL_POSITION, DATA_TYPE, IS_NULLABLE, "
+				+ "COLUMN_DEFAULT, CHARACTER_MAXIMUM_LENGTH , " 
+				+ "COLUMNPROPERTY( OBJECT_ID('" + TableName + "'), column_name,'IsIdentity') as 'IsIdentity',"
+				+ "COLUMNPROPERTY( OBJECT_ID('" + TableName + "'), column_name,'IsComputed') as 'IsComputed',"
+				+ "COLUMNPROPERTY( OBJECT_ID('" + TableName + "'), column_name,'IsRowGuidCol') as 'IsRowGuidCol'"
+				+ "FROM INFORMATION_SCHEMA.COLUMNS " 
+				+ "WHERE TABLE_NAME = '" + TableName + "' " ;
+
+			if(Columns!=null){
+				colNames = "'" + string.Join("','", Columns) + "'";
+				query += "AND COLUMN_NAME IN (" + colNames + ") ";
+			}
+				
+				query += "ORDER BY ORDINAL_POSITION ";
+	
 			SqlDataReader rdr = SimpleSqlTools.TextQueryDataReader
-				("SELECT COLUMN_NAME, ORDINAL_POSITION, DATA_TYPE, " +
-				"IS_NULLABLE, COLUMN_DEFAULT, CHARACTER_MAXIMUM_LENGTH " +
-				"FROM INFORMATION_SCHEMA.COLUMNS " +
-				"WHERE TABLE_NAME = '" + TableName + "' " +
-				"AND COLUMN_NAME IN (" + colNames + ") " +
-				"ORDER BY ORDINAL_POSITION ",
-				Connection);
+				(query,	Connection);
 
 			if (rdr == null)
 				return;
 
-			try
-			{
+			try {
 				Int16 colOrdinal = 0;
 
-				while (rdr.Read())
-				{
+				while (rdr.Read()) {
 					string colName = (string)rdr["COLUMN_NAME"];
 					colOrdinal++;
 					Type colDataType = SimpleSqlTools.DataType((string)rdr["DATA_TYPE"]);
@@ -96,76 +65,31 @@ namespace Cybertivity.Data.Management.Sql2k
 					if (!rdr.IsDBNull(5)){
 						colMaxLength = (Int32)rdr["CHARACTER_MAXIMUM_LENGTH"];
 					}
+					
+					bool bIsIdentity = (string)rdr["IsIdentity"] == "1" ? true : false;
+					bool bIsComputed = (string)rdr["IsComputed"] == "1" ? true : false;
+					bool bIsRowGuidCol = (string)rdr["IsRowGuidCol"] == "1" ? true : false;
 
-					base.Add(colName,
-						new Sql2kColumnInfo(
+					Sql2kColumnInfo c = new Sql2kColumnInfo(
 						colName,
 						colOrdinal,
 						colDataType,
 						colSqlType,
 						colNullable,
 						colDefault,
-						colMaxLength));
-				}
-			}
-			finally
-			{
-				rdr.Close();
-				SetIdentityBits(TableName, Connection);
-				SetComputedBits(TableName, Connection);
-			}
-		}
+						colMaxLength,
+						bIsIdentity);
 
-		private void SetIdentityBits(string TableName, SqlConnection Connection){
-			SqlDataReader rdr = SimpleSqlTools.TextQueryDataReader
-				("sp_columns "  + TableName ,
-				Connection);
+					base.Add(colName,c);
 
-			if (rdr == null)
-				return;
-
-			try {
-
-				while (rdr.Read()) {
-					string colName = (string)rdr["COLUMN_NAME"];
-					Sql2kColumnInfo c = (Sql2kColumnInfo) base[colName];
-					if(c!=null){
-						string TypeName = (string)rdr["TYPE_NAME"];
-						if(TypeName.EndsWith(" identity")){
-							c.SetIdentity(true);
-						}
-					}
+					c.IsComputed = bIsComputed;
+					c.IsRowGuidCol = bIsRowGuidCol;
 				}
 			}
 			finally {
 				rdr.Close();
 			}
 		}
-
-		private void SetComputedBits(string TableName, SqlConnection Connection){
-			DBColumnInfoCollectionEnumerator e = base.GetEnumerator();
-			while(e.MoveNext()){
-				Sql2kColumnInfo c = (Sql2kColumnInfo) e.Value;
-				SqlDataReader rdr = SimpleSqlTools.TextQueryDataReader
-					("SELECT COLUMNPROPERTY( OBJECT_ID('"+TableName+"'),'"+c.Name+"','IsComputed') " ,
-					Connection);
-				if (rdr == null) {
-					continue;
-				}
-				try {
-					if (rdr.Read()){
-						Int32 iIsComputedColumn = (Int32) rdr[0];
-						bool bIsComputedColumn = Convert.ToBoolean(iIsComputedColumn);
-						c.IsComputed = bIsComputedColumn;
-					}
-				}catch(Exception ex) {
-					System.Diagnostics.Trace.WriteLine(ex.Message);
-				}finally {
-					rdr.Close();
-				}
-			}
-		}
-
 
 		public new virtual Sql2kColumnInfo this[String key]
 		{get {return (Sql2kColumnInfo)base[key];}}

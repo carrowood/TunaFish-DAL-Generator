@@ -23,6 +23,7 @@ namespace Cybertivity.Data.Management.Sql2k
 		protected int _maxLength = -1;
 		protected bool _IsIdentity = false;
 		protected bool _IsComputed = false;
+		protected bool _IsRowGuidCol = false;
 
 		internal Sql2kColumnInfo
 			(string ColumnName,
@@ -110,6 +111,11 @@ namespace Cybertivity.Data.Management.Sql2k
 		public bool IsComputed {
 			get{return _IsComputed;}
 			set{_IsComputed=value;}
+		}
+
+		public bool IsRowGuidCol {
+			get{return _IsRowGuidCol;}
+			set{_IsRowGuidCol=value;}
 		}
 
 		internal protected void  SetIdentity(bool bIdentity){ _IsIdentity = bIdentity;}
