@@ -43,7 +43,7 @@ namespace BareServer1
 
 				ListDictionary channelProperties = new ListDictionary();
 
-				channelProperties.Add("port", 1234);
+				channelProperties.Add("port", _port);
 				channelProperties.Add("timeout",_timeoutMs);
 
 				HttpChannel chnl = new HttpChannel(channelProperties,
