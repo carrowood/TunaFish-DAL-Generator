@@ -70,7 +70,7 @@
         "Entry"
         {
         "MsmKey" = "8:_6AE29226B24BF245F329B939C76D973D"
-        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
+        "OwnerKey" = "8:_F3FF5879ECBB4170A76C8FA5A1B4142F"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -82,7 +82,7 @@
         "Entry"
         {
         "MsmKey" = "8:_6AE29226B24BF245F329B939C76D973D"
-        "OwnerKey" = "8:_F3FF5879ECBB4170A76C8FA5A1B4142F"
+        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -287,7 +287,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.0.39723, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.0.40269, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_0835C12F02F03F1E436D17A7428EBB64"
@@ -349,7 +349,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.39723, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.40268, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_6AE29226B24BF245F329B939C76D973D"
@@ -380,7 +380,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.0.1562.39723, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.0.1562.40269, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_7C058D7514E164FC4540EE1E9AFFE6B0"
@@ -411,7 +411,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.0.1562.39723, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.0.1562.40269, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_9F6D781ED98EA10604451244BF2F0285"
@@ -465,39 +465,6 @@
             "Property" = "8:ProgramMenuFolder"
                 "Folders"
                 {
-                    "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_9711F723A21846AEBADA1651ADE0A2B8"
-                    {
-                    "Name" = "8:[Manufacturer]"
-                    "AlwaysCreate" = "11:FALSE"
-                    "Condition" = "8:"
-                    "Transitive" = "11:FALSE"
-                    "Property" = "8:_DFDCB9CAEFAA43378705FF0BFE0D2922"
-                        "Folders"
-                        {
-                            "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_82FAB9F217A540A2A4CA687F024C17D7"
-                            {
-                            "Name" = "8:[ProductName]"
-                            "AlwaysCreate" = "11:FALSE"
-                            "Condition" = "8:"
-                            "Transitive" = "11:FALSE"
-                            "Property" = "8:_E8916892B2044E889BA94CEE9DD7E203"
-                                "Folders"
-                                {
-                                    "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_7B632D55BD4A45819B76BDFDEB48CA78"
-                                    {
-                                    "Name" = "8:[Version]"
-                                    "AlwaysCreate" = "11:FALSE"
-                                    "Condition" = "8:"
-                                    "Transitive" = "11:FALSE"
-                                    "Property" = "8:_EFAEECDA60544C8095A925CEFC7DC2EA"
-                                        "Folders"
-                                        {
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
             }
             "{78BAF5CE-F2E5-45BE-83BC-DB6AF387E941}:_ECCC4A87CE26415CB65674D0728AE33D"
@@ -526,13 +493,13 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:DataLayer Generation Utility"
-        "ProductCode" = "8:{1C2F9ADC-E768-4679-A631-7D13F303CD45}"
-        "PackageCode" = "8:{B4537E13-B199-4A75-A558-2E82700B6B89}"
+        "ProductCode" = "8:{127E21FF-ACAE-4224-92F0-2FA1C63625D5}"
+        "PackageCode" = "8:{40191623-4045-4923-9A13-29CE06A6E31C}"
         "UpgradeCode" = "8:{B1B6C956-378F-4EBC-8962-FDB96ACEE403}"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:FALSE"
-        "ProductVersion" = "8:0.5"
+        "ProductVersion" = "8:0.4"
         "Manufacturer" = "8:Cybertivity"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -641,20 +608,6 @@
         }
         "Shortcut"
         {
-            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_66D76FA0181A41D181849415B917032F"
-            {
-            "Name" = "8:Datalayer Generation Utility"
-            "Arguments" = "8:"
-            "Description" = "8:"
-            "ShowCmd" = "3:1"
-            "IconIndex" = "3:0"
-            "Transitive" = "11:FALSE"
-            "Target" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
-            "Folder" = "8:_7B632D55BD4A45819B76BDFDEB48CA78"
-            "WorkingFolder" = "8:_7B9ABCEB425A4CA6BAAA9C0AE0804452"
-            "Icon" = "8:"
-            "Feature" = "8:"
-            }
         }
         "UserInterface"
         {
