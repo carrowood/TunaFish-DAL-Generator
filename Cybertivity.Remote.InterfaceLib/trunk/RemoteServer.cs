@@ -3,11 +3,13 @@ using System.Collections;
 using System.Data;
 using System.Diagnostics;
 using System.Data.SqlClient;
+using System.Net;
 using System.Runtime.Remoting;
 using System.Runtime.Remoting.Channels;
 using System.Runtime.Remoting.Channels.Http;
 using System.Runtime.Remoting.Channels.Tcp;
 using System.Collections.Specialized;
+using System.Security.Principal;
 
 namespace Cybertivity.Remote.InterfaceLib
 {
@@ -21,6 +23,7 @@ namespace Cybertivity.Remote.InterfaceLib
 		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
 		private string _URL;
 		private bool _useBinaryFormatter = false;
+		private bool _useTCPChannel = false;
 		private float _weight;
 		private bool _useIntegratedAuth = false;
 		private ulong _useCount = 0;
@@ -117,6 +120,11 @@ namespace Cybertivity.Remote.InterfaceLib
 		public bool UseBinaryFormatter{
 			get{ return _useBinaryFormatter;}
 			set{_useBinaryFormatter=value;}
+		}
+
+		public bool UseTCPChannel{
+			get{ return _useTCPChannel;}
+			set{_useTCPChannel=value;}
 		}
 
 		/// <summary>
@@ -246,23 +254,33 @@ namespace Cybertivity.Remote.InterfaceLib
 			if(!Online) return null;
 
 			if(! _isChannelRegistered){
-				ListDictionary channelProperties = new ListDictionary();
-
-				channelProperties.Add("port", 0);
-				channelProperties.Add("timeout",_timeoutMs);
-				if(_useIntegratedAuth) 
-					channelProperties.Add("useDefaultCredentials", _useIntegratedAuth);
 
 				IChannel chnl = null;
-				if(_useBinaryFormatter){
-					chnl = new HttpChannel(channelProperties,
-						new BinaryClientFormatterSinkProvider(),
-						new BinaryServerFormatterSinkProvider());
-				}else{
-					chnl = new HttpChannel(channelProperties,
-						new SoapClientFormatterSinkProvider(),
-						new SoapServerFormatterSinkProvider());
+				IClientChannelSinkProvider clietSink = null;
+				IServerChannelSinkProvider serverSink = null;
+
+				ListDictionary channelProperties = new ListDictionary();
+				channelProperties.Add("port", 0);//client does not listen
+				channelProperties.Add("timeout",_timeoutMs);
+				if(_useIntegratedAuth) {
+					channelProperties.Add("useDefaultCredentials", _useIntegratedAuth);
+					channelProperties["credentials"] = CredentialCache.DefaultCredentials;
 				}
+
+				if(_useBinaryFormatter){
+					clietSink = new BinaryClientFormatterSinkProvider();
+					serverSink = new BinaryServerFormatterSinkProvider();
+				}else{
+					clietSink = new SoapClientFormatterSinkProvider();
+					serverSink = new SoapServerFormatterSinkProvider();
+				}
+
+				if(_useTCPChannel){
+					chnl = new TcpChannel(channelProperties, clietSink, serverSink);
+				}else{
+					chnl = new HttpChannel(channelProperties, clietSink, serverSink);
+				}
+
 
 				ChannelServices.RegisterChannel(chnl);
 				/*RemotingConfiguration.RegisterActivatedClientType(
@@ -273,11 +291,15 @@ namespace Cybertivity.Remote.InterfaceLib
 			}
 			/*DBHelper remoteDBHelper = new DBHelper();*/
 
-			_log.Debug("Retrieving remote object: Timeout=" + _timeoutMs 
+			_log.Info("Retrieving remote object...");
+			_log.Debug("Timeout=" + _timeoutMs 
 				+ "; UseIntegratedAuth=" + _useIntegratedAuth
 				+ "; URL=" + _URL
-				+ "; BinaryFormatter=" + _useBinaryFormatter
+				+ "; BinaryFormatter=" + _useBinaryFormatter 
+				+ "; TCPChannel=" + _useTCPChannel 
 				);
+			_log.Debug("ConsoleIdentity: " + WindowsIdentity.GetCurrent().Name);
+
 
 			IDBHelper remoteDBHelper = (IDBHelper) Activator.GetObject(
 				typeof(IDBHelper),_URL);

@@ -18,9 +18,11 @@ namespace Cybertivity.Remote.InterfaceLib {
 		private static string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
 		private static CacheManager _cacheManager = CacheManager.GetInstance();
 		private static bool _isConfigured = false;
+		private int InstanceHash;
 		#endregion Local Members
 
 		public DBHelper(){
+			InstanceHash = this.GetHashCode();
 			if(!_isConfigured){
 				//for running under IIS
 				log4net.Config.DOMConfigurator.Configure();
@@ -28,18 +30,19 @@ namespace Cybertivity.Remote.InterfaceLib {
 			}
 
 			CacheConfig.EnableUserCacheConfiguration=true;  //we are on the server side so this is ok
-			_log.Info("Created new DBHelper");
+			_log.Info("Created new DBHelper: " + InstanceHash.ToString());
 		}
 
 		public DataSet ExecuteDataset(string cacheName, string spName, object[] spParams){
+
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
-			_log.Debug("ExecuteDataset (with cache): " + key);
+			_log.Debug(InstanceHash.ToString() + ": ExecuteDataset (with cache): " + key);
 
 			//check cache
-			DataSet data = RetrieveFromCache(cacheName, spName, spParams);
+			DataSet data = RetrieveFromCache(key, cacheName);
 			if (data!=null){
-				_log.Debug("CacheHit: " + key);
+				_log.Debug(InstanceHash.ToString() + ": CacheHit");
 			}else{
 				data = SqlHelper.ExecuteDataset(_connString,  spName, spParams);
 
@@ -48,7 +51,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 					_cacheManager.Cache(cacheName, new CachedDataSet(spName, spParams, data));
 				}
 			}
-
+			_log.Debug(InstanceHash.ToString() + ": Finished; Returning results");
 			return data;
 
 		}
@@ -56,7 +59,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		public DataSet ExecuteDataset(string spName, object[] spParams){
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
-			_log.Debug("ExecuteDataset: " + key);
+			_log.Debug(InstanceHash.ToString() + ": ExecuteDataset: " + key);
 			return SqlHelper.ExecuteDataset(_connString,  spName, spParams);
 
 		}
@@ -64,7 +67,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		public int ExecuteNonQuery(string spName, object[] spParams){
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
-			_log.Debug("ExecuteNonQuery: " + key);
+			_log.Debug(InstanceHash.ToString() + ": ExecuteDataset: " + key);
 			return SqlHelper.ExecuteNonQuery(_connString,  spName, spParams);
 
 		}
@@ -72,7 +75,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		public object ExecuteScalar(string spName, object[] spParams){
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
-			_log.Debug("ExecuteScalar: " + key);
+			_log.Debug(InstanceHash.ToString() + ": ExecuteDataset: " + key);
 			return SqlHelper.ExecuteScalar(_connString,  spName, spParams);
 
 		}		
@@ -109,10 +112,10 @@ namespace Cybertivity.Remote.InterfaceLib {
 			return newParams;
 		}
 
-		private DataSet RetrieveFromCache(string cacheName, string spName, object[] spParams) {
+		private DataSet RetrieveFromCache(string key, string cacheName) {
 			DataSet data = null;
 			if(_cacheManager.GetCacheConfig(cacheName).Enabled){
-				string key = CachedDataSet.BuildKey(spName, spParams);
+				_log.Debug(InstanceHash.ToString() + ": Checking Cache: " + cacheName);
 				ICachedObject cached = _cacheManager.QueryCache(cacheName, key);
 				bool success = cached != null;
 				if(success) {
@@ -124,7 +127,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 
 
 		public void Dispose(){
-			_log.Debug("Disposing DBHelper...");
+			_log.Debug(InstanceHash.ToString() + ": Disposing DBHelper...");
 		}
 	}
 }
