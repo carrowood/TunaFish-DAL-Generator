@@ -35,8 +35,8 @@ namespace BareServer1
 				ReadConfig();
 				
 				//DO NOT USE THESE 2 LINES! Mem leak!
-				//string fileName = System.Reflection.Assembly.GetExecutingAssembly().Location + ".config";
-				//RemotingConfiguration.Configure(fileName);
+				string fileName = System.Reflection.Assembly.GetExecutingAssembly().Location + ".config";
+				RemotingConfiguration.Configure(fileName);
 
 				ListDictionary channelProperties = new ListDictionary();
 
