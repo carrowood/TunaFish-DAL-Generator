@@ -113,7 +113,7 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "BankruptcyTest.cs"
+                    RelPath = "ConnectionManager.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
