@@ -25,6 +25,7 @@ namespace BareServer1
 		private static ulong _timeoutMs = 60000;
 		private static int _port = 1234;
 		private static string _connString = string.Empty;
+		private static string _useRemoteErrorsSettingsFromConfig = string.Empty;
 		#endregion Local Members
 
 		[STAThread]
@@ -34,9 +35,11 @@ namespace BareServer1
 
 				ReadConfig();
 				
-				//DO NOT USE THESE 2 LINES! Mem leak!
-				string fileName = System.Reflection.Assembly.GetExecutingAssembly().Location + ".config";
-				RemotingConfiguration.Configure(fileName);
+				if(_useRemoteErrorsSettingsFromConfig=="1"){
+					//WARNING: These 2 lines may cause a memory leak!
+					string fileName = System.Reflection.Assembly.GetExecutingAssembly().Location + ".config";
+					RemotingConfiguration.Configure(fileName);
+				}
 
 				ListDictionary channelProperties = new ListDictionary();
 
@@ -67,6 +70,7 @@ namespace BareServer1
 		}
 
 		private static void ReadConfig(){
+			_useRemoteErrorsSettingsFromConfig = System.Configuration.ConfigurationSettings.AppSettings.Get("UseRemoteErrorsSettingsFromConfig");
 			string timeoutMs = System.Configuration.ConfigurationSettings.AppSettings.Get("TimeOut");
 			string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
 			string port = System.Configuration.ConfigurationSettings.AppSettings.Get("Port");
