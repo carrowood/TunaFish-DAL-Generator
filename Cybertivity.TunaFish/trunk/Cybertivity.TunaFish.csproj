@@ -97,6 +97,11 @@
                     Project = "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
                     Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
                 />
+                <Reference
+                    Name = "Cybertivity.TunaFish.Project"
+                    AssemblyName = "Cybertivity.TunaFish.Project"
+                    HintPath = "_deps\Cybertivity.TunaFish.Project.dll"
+                />
             </References>
         </Build>
         <Files>
@@ -115,13 +120,13 @@
                     BuildAction = "Content"
                 />
                 <File
-                    RelPath = "DirectoryDialog.cs"
-                    SubType = "Code"
+                    RelPath = "PersistWindowState.cs"
+                    SubType = "Component"
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "PersistWindowState.cs"
-                    SubType = "Component"
+                    RelPath = "SQL2kTableOptions.cs"
+                    SubType = "Code"
                     BuildAction = "Compile"
                 />
                 <File
@@ -149,9 +154,8 @@
                     DependentUpon = "TunaFishForm.cs"
                     BuildAction = "EmbeddedResource"
                 />
-                <Folder RelPath = "_CollectionDefinitions\" />
                 <File
-                    RelPath = "_deps\log4net.dll"
+                    RelPath = "_deps\Cybertivity.TunaFish.Project.dll"
                     BuildAction = "Content"
                 />
                 <File

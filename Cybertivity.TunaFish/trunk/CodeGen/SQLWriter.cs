@@ -209,7 +209,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("\r\n");
 							_sb.Append("AS\r\n");
 							_sb.Append("\r\n");
-							_sb.Append("DELETE FROM [DBO].[" + _table.TableName + "] WITH (ROWLOCK)\r\n");
+							_sb.Append("DELETE FROM [DBO].[" + _table.TableName + "] "+AddLockingHintForDelete()+"\r\n");
 
 							//_sb.Append("WHERE [rowguid] = @RowGUID\r\n");
 							enumKeyColumns.Reset();
@@ -298,7 +298,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("AS\r\n");
 							_sb.Append("\r\n");
 							_sb.Append("SELECT * \r\n");
-							_sb.Append("FROM [DBO].[" + _table.TableName + "] WITH (NOLOCK)\r\n");
+							_sb.Append("FROM [DBO].[" + _table.TableName + "] "+AddLockingHintForSelect()+"\r\n");
 
 							//_sb.Append("WHERE [rowguid] = @RowGUID\r\n");
 							enumKeyColumns.Reset();
@@ -468,7 +468,7 @@ namespace Cybertivity.TunaFish.CodeGen
 			}
 			
 
-			_sb.Append("INSERT INTO [dbo].[" + _table.TableName  + "]\r\n");
+			_sb.Append("INSERT INTO [dbo].[" + _table.TableName  + "] "+AddLockingHintForInsert()+" \r\n");
 			_sb.Append("(\r\n");
 
 			//if not identity, or if not nullable with def value
@@ -534,7 +534,7 @@ namespace Cybertivity.TunaFish.CodeGen
 					if(! c.IsIdentity & ( bHasDefaultValue & !c.IsNullable) & (GetPkColumnNames() != c.Name) ){					
 						localSb.Append("IF @"+StringUtils.DBTableNameToTitleCase(c.Name)+" IS NOT NULL\r\n");
 						localSb.Append("	BEGIN\r\n");
-						localSb.Append("		UPDATE " + _table.TableName + "\r\n");
+						localSb.Append("		UPDATE " + _table.TableName + " "+AddLockingHintForUpdate()+"\r\n");
 						localSb.Append("		SET [" + c.Name + "] = @"+StringUtils.DBTableNameToTitleCase(c.Name)+"\r\n");
 
 						//If the pk is an identity then use the @ident param. If the pk is a single column pk, 
@@ -688,7 +688,7 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("\r\n");
 				_sb.Append("AS\r\n");
 				_sb.Append("\r\n");
-				_sb.Append("UPDATE [dbo].[" + _table.TableName + "] \r\n");
+				_sb.Append("UPDATE [dbo].[" + _table.TableName + "] "+AddLockingHintForUpdate()+"\r\n");
 				_sb.Append("\r\n");
 				_sb.Append("	SET \r\n");
 
@@ -760,6 +760,54 @@ namespace Cybertivity.TunaFish.CodeGen
 			
 			_sb.Append("\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n");
 
+		}
+
+		private static string AddLockingHintForSelect(){
+			string rtn = string.Empty;
+			if(_tableOptions is SQL2kTableOptions){
+				SQL2kTableOptions sto = (SQL2kTableOptions) _tableOptions;
+				if(sto.LockingHintsForSelect != Sql2kLockingHintsForSelect.Unspecified){
+					string hint = Enum.GetName(typeof(Sql2kLockingHintsForSelect),sto.LockingHintsForSelect);				
+					rtn = " WITH(" + hint.ToUpper() + ") ";
+				}
+			}
+			return rtn;
+		}
+
+		private static string AddLockingHintForInsert(){
+			string rtn = string.Empty;
+			if(_tableOptions is SQL2kTableOptions){
+				SQL2kTableOptions sto = (SQL2kTableOptions) _tableOptions;
+				if(sto.LockingHintsForInsert != Sql2kLockingHintsForNonSelect.Unspecified){
+					string hint = Enum.GetName(typeof(Sql2kLockingHintsForNonSelect),sto.LockingHintsForInsert);				
+					rtn = " WITH(" + hint.ToUpper() + ") ";
+				}
+			}
+			return rtn;
+		}
+
+		private static string AddLockingHintForUpdate(){
+			string rtn = string.Empty;
+			if(_tableOptions is SQL2kTableOptions){
+				SQL2kTableOptions sto = (SQL2kTableOptions) _tableOptions;
+				if(sto.LockingHintsForUpdate != Sql2kLockingHintsForNonSelect.Unspecified){
+					string hint = Enum.GetName(typeof(Sql2kLockingHintsForNonSelect),sto.LockingHintsForUpdate);				
+					rtn = " WITH(" + hint.ToUpper() + ") ";
+				}
+			}
+			return rtn;
+		}
+
+		private static string AddLockingHintForDelete(){
+			string rtn = string.Empty;
+			if(_tableOptions is SQL2kTableOptions){
+				SQL2kTableOptions sto = (SQL2kTableOptions) _tableOptions;
+				if(sto.LockingHintsForDelete != Sql2kLockingHintsForNonSelect.Unspecified){
+					string hint = Enum.GetName(typeof(Sql2kLockingHintsForNonSelect),sto.LockingHintsForDelete);				
+					rtn = " WITH(" + hint.ToUpper() + ") ";
+				}
+			}
+			return rtn;
 		}
 	}
 }

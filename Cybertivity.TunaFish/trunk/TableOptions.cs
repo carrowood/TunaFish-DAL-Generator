@@ -5,7 +5,8 @@ namespace Cybertivity.TunaFish
 	/// <summary>
 	/// An internal class used to represent a table by its name and all
 	/// of the options that have been assigned for that table
-	/// </summary>
+	/// </summary
+	[Serializable]
 	internal class TableOptions
 	{
 		private string _name = null;
