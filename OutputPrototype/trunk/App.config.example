@@ -38,18 +38,26 @@
 	
 	<Metrics>
 		<!--
-			NOTE: This section is ignored if the develop passes in "false" as the enableUserMetricsConfig
-			parameter to the DataLayer.InitializeCounters method.  If it is, the developer should remove
-			this entire section to avoid confusion.
+			NOTE: This section is ignored if the develop passes in "false" as 
+			the enableUserMetricsConfig	parameter to the DataLayer.InitializeCounters 
+			method.  If it is, the developer should remove this entire section 
+			to avoid confusion.
 			
-			NOTE: This section is only read at startup.  Changes will not take effect until the next startup.
+			NOTE: This section is only read at startup.  Changes will not take effect 
+			until the next startup.
 			
 			NOTE: Enabling many counters will cause slow startup times.
 			
-			This section determines which counters are registered with windows to keep track of metrics.  One can use
-			Windows Performance Monitor (Start>Run>perfmon) to view these counters, or a more advanced
-			solution such as MS Operations Manager or HP's Tivoli. Here is an example that disables 
-			all counters and then enables certain tables.
+			***WARNING***: Enabling metrics on many classes has been suspected to 
+			hose WMI and cause the application to hang when making WMI calls.  
+			It is recommended that you only enable them on a few classes (5-10) when
+			you need the metrics on for cache tuning.
+			
+			This section determines which counters are registered with windows to 
+			keep track of metrics.  One can use	Windows Performance 
+			Monitor (Start>Run>perfmon) to view these counters, or a more advanced
+			solution such as MS Operations Manager or HP's Tivoli. Here is an example 
+			that disables all counters and then enables certain tables.
 			
 			<add key="EnabledByDefault" value="0" />
 			<add key="Address" value="1" />
@@ -57,11 +65,12 @@
 			<add key="Bankruptcy" value="1" />
 			
 			EnabledByDefault:
-			This key determines whether a metric will exist for all cache types if it does not find an explicite instruction.
+			This key determines whether a metric will exist for all cache types if 
+			it does not find an explicite instruction.
 			
 			(ClassName):
-			A key can be entered for each table where you want the default value set in "EnabledByDefault"
-			to be overridden.	
+			A key can be entered for each table where you want the default value set 
+			in "EnabledByDefault" to be overridden.	
 		-->
 		<add key="EnabledByDefault" value="0" />
 	</Metrics>
