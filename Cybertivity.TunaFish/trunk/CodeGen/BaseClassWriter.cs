@@ -142,10 +142,10 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("				if(data.Tables[0].Rows.Count>0){\r\n");
 				_sb.Append("					PopulateFromDataSet(data);\r\n");
 				_sb.Append("					_bPopulatedFromDB = true;\r\n");
-				_sb.Append("					success = true;\r\n\r\n");
-				_sb.Append("					return success;\r\n");
+				_sb.Append("					success = true;\r\n");
 				_sb.Append("				}\r\n");
-				_sb.Append("			}\r\n");
+				_sb.Append("			}\r\n\r\n");
+				_sb.Append("			return success;\r\n\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
 
@@ -330,6 +330,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("			if(dataSet.Tables.Count<1) return false;\r\n");
 							_sb.Append("\r\n");
 							_sb.Append("			PopulateFromDataSet(dataSet);\r\n");
+							_sb.Append("			_bPopulatedFromDB = true;\r\n");
 							_sb.Append("			return true;\r\n");
 							_sb.Append("		}\r\n");
 							_sb.Append("\r\n");
@@ -403,6 +404,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("					if (rows==1) {\r\n");
 							_sb.Append("						PopulateFromDataSet(ds);\r\n");
 							_sb.Append("\r\n");
+							_sb.Append("						_bPopulatedFromDB = true;\r\n");
 							_sb.Append("						bSuccess = true;\r\n");
 							_sb.Append("\r\n");
 							_sb.Append("						//make sure Commit does an update instead of insert\r\n");
@@ -728,8 +730,8 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("			}\r\n\r\n");
 			}
 			_sb.Append("\r\n");
-			_sb.Append("			_bPopulatedFromDB = true;\r\n");
-			_sb.Append("\r\n");
+			//_sb.Append("			_bPopulatedFromDB = true;\r\n");
+			//_sb.Append("\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 
