@@ -17,7 +17,7 @@ namespace Cybertivity.CacheLib {
 	//TODO: Add a hashmap of classes that the developer explicitly allows the user to configure
 	public class CacheConfiguration : ICachedObject {
 		#region Local Members
-		private static ObjectCache _localCache = new ObjectCache();
+		private static ObjectCache _localCache = new ObjectCache(typeof(CacheConfiguration));
 		private static bool _enableUserConfiguration = false;
 		private static bool _cacheInitialized = false;
 		private string _cachedObjectName = null;
@@ -230,13 +230,6 @@ namespace Cybertivity.CacheLib {
 		#endregion Properties
 
 		#region ICachedObject Impl
-		/// <summary>
-		/// Returns "Cybertivity.CacheLib.CacheConfiguration"
-		/// </summary>
-		/// <returns></returns>
-		public string GetCacheObjectType(){
-			return this.GetType().ToString();
-		}
 
 		/// <summary>
 		/// Returns the name of the class for whom it is storing config information
