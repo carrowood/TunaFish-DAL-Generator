@@ -414,6 +414,7 @@ namespace Cybertivity.Remote.InterfaceLib
 		}
 
 		private void ReloadSettings(){
+			if (! _allowUserConfiguration) return;
 			lock(this){
 				RemoteServers cs = (RemoteServers) ReadRemoteServers();
 				if(cs!=null){
