@@ -1457,9 +1457,9 @@ namespace Cybertivity.TunaFish {
 			if(_settings==null) _settings = new Settings(_currentDBServer,_currentDBName);
 			_grid.SuspendLayout();
 
-			chkAllBases.Checked = false;
-			chkAllCollections.Checked = false;
-			chkAllExtended.Checked = false;
+			bool allUserClassesChecked = true;
+			bool allBaseClassesChecked = true;
+			bool allCollectionClassesChecked = true;
 
 			IEnumerator e = _settings.TableSettings.GetEnumerator();
 			long lFound = 0;
@@ -1473,10 +1473,18 @@ namespace Cybertivity.TunaFish {
 						lFound +=1;
 						DataRow rw = _dataTable.Rows[i];
 
+						bool userClassesChecked = (bool) tableSettings["GenUser"];
+						bool baseClassesChecked = (bool) tableSettings["GenBase"];
+						bool collectionClassesChecked = (bool) tableSettings["GenCol"];
+
+						allBaseClassesChecked = allBaseClassesChecked & baseClassesChecked;
+						allUserClassesChecked = allUserClassesChecked & userClassesChecked;
+						allCollectionClassesChecked = allCollectionClassesChecked & collectionClassesChecked;
+
 						rw[_dataTable.Columns[COLUMN_INDEX_CLASS]] = (string) tableSettings["ClassName"];
-						rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = (bool) tableSettings["GenCol"];
-						rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = (bool) tableSettings["GenBase"];
-						rw[_dataTable.Columns[COLUMN_INDEX_USER]] = (bool) tableSettings["GenUser"];
+						rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = collectionClassesChecked;
+						rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = baseClassesChecked;
+						rw[_dataTable.Columns[COLUMN_INDEX_USER]] = userClassesChecked;
 						if(_dbType == DBType.SQL2K){
 							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT]]  = 
 								FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect) tableSettings["LHintSelect"]);
@@ -1489,6 +1497,16 @@ namespace Cybertivity.TunaFish {
 						}
 					}
 				}
+			}
+
+			if(lFound==_settings.TableSettings.Count){
+				chkAllBases.Checked = allBaseClassesChecked;
+				chkAllCollections.Checked = allCollectionClassesChecked;
+				chkAllExtended.Checked = allUserClassesChecked;
+			}else{
+				chkAllBases.Checked = false;
+				chkAllCollections.Checked = false;
+				chkAllExtended.Checked = false;
 			}
 
 			_grid.ResumeLayout();
@@ -1904,37 +1922,6 @@ namespace Cybertivity.TunaFish {
 			MarkSettingsDirty();
 		}
 
-
-		#region Handler for catching edits to the class name in the grid
-		private void HandleClassNameChanges(object sender, EventArgs e) {
-			MarkSettingsDirty();
-		}
-		#endregion Handler for catching edits to the class name in the grid
-
-		#region Handler for catching the bool changes in grid
-		//see 5.45 at http://www.syncfusion.com/FAQ/WinForms/FAQ_c44c.asp#q758q
-
-		private void HandleBoolChanges(object sender, BoolValueChangedEventArgs e) {
-			//string s = string.Format("Bool Changes: row {0}, col {1}   value {2}", e.Row, e.Column, e.BoolValue);
-			//Console.WriteLine(s);
-			if(e.Column == COLUMN_INDEX_COLLECTION & e.BoolValue){
-				_grid[e.Row, COLUMN_INDEX_USER] = true;
-				_grid[e.Row, COLUMN_INDEX_BASE] = true;
-			}
-			if(e.Column == COLUMN_INDEX_USER & e.BoolValue){
-				_grid[e.Row, COLUMN_INDEX_BASE] = true;
-			}
-			if(e.Column == COLUMN_INDEX_BASE & ! e.BoolValue){
-				_grid[e.Row, COLUMN_INDEX_USER] = false;
-				_grid[e.Row, COLUMN_INDEX_COLLECTION] = false;
-			}
-			if(e.Column == COLUMN_INDEX_USER & ! e.BoolValue){
-				_grid[e.Row, COLUMN_INDEX_COLLECTION] = false;
-			}
-			MarkSettingsDirty();
-		}
-		#endregion
-
 		private void chkSQLCustomText_CheckedChanged(object sender, System.EventArgs e) {
 			txtSQLNameExample.Enabled = chkSQLCustomText.Checked;
 			if(chkSQLCustomText.Checked){
@@ -2090,7 +2077,9 @@ namespace Cybertivity.TunaFish {
 
 		private void mnuFileSaveAs_Click(object sender, System.EventArgs e) {
 			if(_settings!=null){
-				saveFileDialog1.InitialDirectory = new FileInfo(_settings.FilePath).DirectoryName;
+				if(_settings.FilePath!=string.Empty){
+					saveFileDialog1.InitialDirectory = new FileInfo(_settings.FilePath).DirectoryName;
+				}
 			}
 			_settings = BuildSettingsFromGrid();
 			saveFileDialog1.Filter = "DataLayer Project Files (*.dlp)|*.dlp";
@@ -2113,21 +2102,41 @@ namespace Cybertivity.TunaFish {
 		}
 
 		private void mnuFileExit_Click(object sender, System.EventArgs e) {
-			WarnIfNotSaved();
-			Application.Exit();
+			if(ConfirmExit()){
+				Application.Exit();
+			}
 		}
 
 		private void WarnIfNotSaved(){
 			if(_bSettingsDirty){
-				string msg = "Do you want to save your changes before exiting?";
+				string msg = "Do you want to save your changes?";
 				DialogResult res = MessageBox.Show(this, msg, "Save Project?", MessageBoxButtons.YesNo);
 				if(res==DialogResult.Yes) SaveFile();
 			}
 		}
 
+		private bool ConfirmExit(){
+			if(_bSettingsDirty){
+				string msg = "Do you want to save your changes before exiting?";
+				DialogResult res = MessageBox.Show(this, msg, "Save Project and Exit?", MessageBoxButtons.YesNoCancel);
+				if(res==DialogResult.Yes) {
+					SaveFile();
+					return true;
+				}else if(res==DialogResult.No) {
+					return true;
+				}else if(res==DialogResult.Cancel) {
+					return false;
+				}else{
+					return false; //should never get here
+				}
+			}else{
+				return true; 
+			}
+		}
+
 
 		private void TunaFishForm_Closing(object sender, System.ComponentModel.CancelEventArgs e) {
-			WarnIfNotSaved();
+			if(! ConfirmExit()) e.Cancel = true;
 		}
 
 		private void SaveFile(string filePath){
@@ -2172,7 +2181,44 @@ namespace Cybertivity.TunaFish {
 				rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]] = delete;
 			}
 		}
-	}
+
+		#region Handler for catching edits to the class name in the grid
+		private void HandleClassNameChanges(object sender, EventArgs e) {
+			MarkSettingsDirty();
+		}
+		#endregion Handler for catching edits to the class name in the grid
+
+		#region Handler for catching the bool changes in grid
+		//see 5.45 at http://www.syncfusion.com/FAQ/WinForms/FAQ_c44c.asp#q758q
+
+		private void HandleBoolChanges(object sender, BoolValueChangedEventArgs e) {
+			//string s = string.Format("Bool Changes: row {0}, col {1}   value {2}", e.Row, e.Column, e.BoolValue);
+			//Console.WriteLine(s);
+			if(e.Column == COLUMN_INDEX_COLLECTION & e.BoolValue){
+				_grid[e.Row, COLUMN_INDEX_USER] = true;
+				_grid[e.Row, COLUMN_INDEX_BASE] = true;
+			}
+			if(e.Column == COLUMN_INDEX_USER & e.BoolValue){
+				_grid[e.Row, COLUMN_INDEX_BASE] = true;
+			}
+			if(e.Column == COLUMN_INDEX_BASE & ! e.BoolValue){
+				_grid[e.Row, COLUMN_INDEX_USER] = false;
+				_grid[e.Row, COLUMN_INDEX_COLLECTION] = false;
+				//chkAllBases.Checked = false;
+			}
+			if(e.Column == COLUMN_INDEX_USER & ! e.BoolValue){
+				_grid[e.Row, COLUMN_INDEX_COLLECTION] = false;
+				//chkAllExtended.Checked = false;
+			}
+			if(e.Column == COLUMN_INDEX_COLLECTION & ! e.BoolValue){
+				//chkAllCollections.Checked = false;
+			}
+
+			MarkSettingsDirty();
+		}
+		#endregion
+	
+	}//End of Class
 
 	#region Adding the new event for BoolValueChanged
 	//see 5.45 at http://www.syncfusion.com/FAQ/WinForms/FAQ_c44c.asp#q758q
@@ -2369,4 +2415,5 @@ namespace Cybertivity.TunaFish {
 		}
 	}
 	#endregion Custom Column - DataGridComboBoxColumn
-}
+
+} //End of Namespace

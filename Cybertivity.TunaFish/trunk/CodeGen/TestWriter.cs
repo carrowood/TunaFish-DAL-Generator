@@ -893,7 +893,14 @@ namespace Cybertivity.TunaFish.CodeGen {
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 			while(enumColumns.MoveNext()){
 				IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
-				if(! c.IsIdentity){
+
+				bool isComputed = false;
+				if(c is Sql2kColumnInfo){
+					Sql2kColumnInfo sql2kc = (Sql2kColumnInfo)c;
+					isComputed = sql2kc.IsComputed;
+				}
+
+				if(! c.IsIdentity  && ! isComputed){
 					string sColtype = CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name).ToLower();
 					if(sColtype=="string"){
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = intString;\r\n");
