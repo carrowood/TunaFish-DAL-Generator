@@ -1186,7 +1186,7 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("			/// </summary>\r\n");
 			_sb.Append("			/// <returns></returns>\r\n");
 			_sb.Append("			public string GetCacheObjectType(){\r\n");
-			_sb.Append("				return this.GetType().ToString();\r\n");
+			_sb.Append("				return this.GetType().ToString().Substring(0,GetType().ToString().Length-4);\r\n");
 			_sb.Append("			}\r\n");
 			_sb.Append("\r\n");
 			
