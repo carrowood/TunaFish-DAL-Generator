@@ -313,9 +313,9 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:Cybertivity DAL RemoteServer"
+        "ProductName" = "8:DAL RemoteServer"
         "ProductCode" = "8:{FEA5E3C1-0E63-430F-8F7E-4D81DEFB24CF}"
-        "PackageCode" = "8:{63E0F14C-A2AC-4666-949F-9AD5FE3601BA}"
+        "PackageCode" = "8:{6E546A31-9547-4B0D-833A-6CD4EE24A7DE}"
         "UpgradeCode" = "8:{A4EC8D09-79E9-4F2E-85BA-AC13C6EC933B}"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:FALSE"
