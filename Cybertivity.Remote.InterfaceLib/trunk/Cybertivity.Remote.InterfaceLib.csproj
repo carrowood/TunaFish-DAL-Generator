@@ -152,6 +152,10 @@
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
+                <File
+                    RelPath = "web.config"
+                    BuildAction = "None"
+                />
             </Include>
         </Files>
     </CSHARP>
