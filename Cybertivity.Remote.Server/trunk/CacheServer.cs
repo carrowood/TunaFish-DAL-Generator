@@ -35,6 +35,8 @@ namespace BareServer1
 		static void Main(string[] args)
 		{
 			try{
+				AppDomain currentDomain = AppDomain.CurrentDomain;
+				currentDomain.AssemblyLoad += new AssemblyLoadEventHandler(MyAssemblyLoadEventHandler);
 
 				ReadConfig();
 
@@ -67,6 +69,15 @@ namespace BareServer1
 			}finally{
 				Console.WriteLine("Process aborted; Press Enter to exit...");
 				Console.ReadLine();
+			}
+		}
+
+		static void MyAssemblyLoadEventHandler(object sender, AssemblyLoadEventArgs args) {
+			try{
+				string name = args.LoadedAssembly.FullName;
+				_log.Debug("ASSEMBLY LOADED: " + name);
+			}catch{
+				_log.Debug("ASSEMBLY LOADED: (Information unavailable due to an error.)");
 			}
 		}
 
