@@ -58,6 +58,6 @@ using System.Runtime.CompilerServices;
 //[assembly: AssemblyKeyFile(@"..\..\Cybertivity.DAL.snk")]
 //[assembly: AssemblyKeyName("")]
 [assembly: AssemblyDelaySign(false)]
-[assembly: AssemblyKeyFile(@"..\..\SolutionFiles\trunk\Cybertivity.DAL.snk")]
+[assembly: AssemblyKeyFile(@"..\..\..\..\SolutionFiles\trunk\Cybertivity.DAL.snk")]
 [assembly: AssemblyKeyName("")]
 

@@ -194,7 +194,7 @@
         {
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_1B8147708F03490B9595F510A4A40548"
             {
-            "SourcePath" = "8:..\\Cybertivity.CacheLib\\bin\\Release\\Cybertivity.CacheLib.chm"
+            "SourcePath" = "8:..\\..\\Cybertivity.CacheLib\\trunk\\bin\\Release\\Cybertivity.CacheLib.chm"
             "TargetName" = "8:Cybertivity.CacheLib.chm"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
@@ -214,7 +214,7 @@
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_5A68B4A0F1644C84B2607DE9A43EB554"
             {
-            "SourcePath" = "8:..\\Cybertivity.CacheLib\\bin\\Release\\Cybertivity.CacheLib.HxS"
+            "SourcePath" = "8:..\\..\\Cybertivity.CacheLib\\trunk\\bin\\Release\\Cybertivity.CacheLib.HxS"
             "TargetName" = "8:Cybertivity.CacheLib.HxS"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
@@ -234,7 +234,7 @@
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_5B5BAA36C7E045BFBAFA85C67301E0CD"
             {
-            "SourcePath" = "8:..\\OutputPrototype\\EXAMPLE.App.config"
+            "SourcePath" = "8:..\\..\\OutputPrototype\\trunk\\EXAMPLE.App.config"
             "TargetName" = "8:EXAMPLE.App.config"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
@@ -254,7 +254,7 @@
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_672A152137BC4219BF5A3709DD89319F"
             {
-            "SourcePath" = "8:..\\Cybertivity.Remote.InterfaceLib\\bin\\Release\\Cybertivity.Remote.InterfaceLib.HxS"
+            "SourcePath" = "8:..\\..\\Cybertivity.Remote.InterfaceLib\\trunk\\bin\\Release\\Cybertivity.Remote.InterfaceLib.HxS"
             "TargetName" = "8:Cybertivity.Remote.InterfaceLib.HxS"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
@@ -274,7 +274,7 @@
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_6E7B2AA3BD574C90B665F1A9D0D03850"
             {
-            "SourcePath" = "8:..\\DevelopersGuide.html"
+            "SourcePath" = "8:..\\..\\SolutionFiles\\trunk\\DevelopersGuide.html"
             "TargetName" = "8:DevelopersGuide.html"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
@@ -294,7 +294,7 @@
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_A7B3ED800BBF437C8F7312ED8C73104E"
             {
-            "SourcePath" = "8:..\\DALOverview.html"
+            "SourcePath" = "8:..\\..\\SolutionFiles\\trunk\\DALOverview.html"
             "TargetName" = "8:DALOverview.html"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
@@ -314,7 +314,7 @@
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_BFC7F438FD244048BDB7DE2776D647FD"
             {
-            "SourcePath" = "8:..\\Cybertivity.Remote.InterfaceLib\\bin\\Release\\Cybertivity.Remote.InterfaceLib.chm"
+            "SourcePath" = "8:..\\..\\Cybertivity.Remote.InterfaceLib\\trunk\\bin\\Release\\Cybertivity.Remote.InterfaceLib.chm"
             "TargetName" = "8:Cybertivity.Remote.InterfaceLib.chm"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
