@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 
-namespace Cybertivity.TunaFish
+namespace Cybertivity.DAL.Generator
 {
 	/// <summary>
 	///		Represents a strongly-typed collection of key-and-value pairs that are

@@ -3,12 +3,12 @@ using System.Collections;
 using System.Text;
 using System.IO;
 
-using Cybertivity.TunaFish.Common;
+using Cybertivity.DAL.Generator.Common;
 using Cybertivity.Data.Management;
 using Cybertivity.Data.Management.Common;
 using Cybertivity.Data.Management.Sql2k;
 
-namespace Cybertivity.TunaFish.CodeGen
+namespace Cybertivity.DAL.Generator.CodeGen
 {
 	/// <summary>
 	/// Summary description for DataLayerWriter.

@@ -16,11 +16,12 @@ using Cybertivity;
 using Cybertivity.Data;
 using Cybertivity.Data.Management.Common;
 using Cybertivity.Data.Management.Sql2k;
-using Cybertivity.TunaFish.DBSupport;
-using Cybertivity.TunaFish.Common;
-using Cybertivity.TunaFish.CodeGen;
+using Cybertivity.DAL.Generator.DBSupport;
+using Cybertivity.DAL.Generator.Common;
+using Cybertivity.DAL.Generator.Project;
+using Cybertivity.DAL.Generator.CodeGen;
 
-namespace Cybertivity.TunaFish {
+namespace Cybertivity.DAL.Generator {
 	/// <summary>
 	/// 
 	/// </summary>
@@ -268,6 +269,7 @@ namespace Cybertivity.TunaFish {
 		private void InitializeComponent() {
 			this.components = new System.ComponentModel.Container();
 			this.ttTunaFishForm = new System.Windows.Forms.ToolTip(this.components);
+			this.btnSQL2kLockingHints = new System.Windows.Forms.Button();
 			this.mnuGrid = new System.Windows.Forms.ContextMenu();
 			this.mnuGridBaseOn = new System.Windows.Forms.MenuItem();
 			this.mnuGridUserOn = new System.Windows.Forms.MenuItem();
@@ -339,7 +341,6 @@ namespace Cybertivity.TunaFish {
 			this.mnuHelpAbout = new System.Windows.Forms.MenuItem();
 			this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
 			this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-			this.btnSQL2kLockingHints = new System.Windows.Forms.Button();
 			this.tbctlServerTypes.SuspendLayout();
 			this.tabSql2k.SuspendLayout();
 			this.pnlSql2kTablesViews.SuspendLayout();
@@ -360,6 +361,17 @@ namespace Cybertivity.TunaFish {
 			this.panel1.SuspendLayout();
 			this.pnlMain.SuspendLayout();
 			this.SuspendLayout();
+			// 
+			// btnSQL2kLockingHints
+			// 
+			this.btnSQL2kLockingHints.Location = new System.Drawing.Point(8, 208);
+			this.btnSQL2kLockingHints.Name = "btnSQL2kLockingHints";
+			this.btnSQL2kLockingHints.Size = new System.Drawing.Size(120, 23);
+			this.btnSQL2kLockingHints.TabIndex = 10;
+			this.btnSQL2kLockingHints.Text = "Copy Locking Hints";
+			this.ttTunaFishForm.SetToolTip(this.btnSQL2kLockingHints, "This will set the locking hints for all tables the same as the first table in the" +
+				" grid.");
+			this.btnSQL2kLockingHints.Click += new System.EventHandler(this.btnSQL2kLockingHints_Click);
 			// 
 			// mnuGrid
 			// 
@@ -414,7 +426,7 @@ namespace Cybertivity.TunaFish {
 			this.tbctlServerTypes.Location = new System.Drawing.Point(4, 4);
 			this.tbctlServerTypes.Name = "tbctlServerTypes";
 			this.tbctlServerTypes.SelectedIndex = 0;
-			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 337);
+			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 358);
 			this.tbctlServerTypes.TabIndex = 1;
 			// 
 			// tabSql2k
@@ -429,7 +441,7 @@ namespace Cybertivity.TunaFish {
 			this.tabSql2k.Controls.Add(this.cmbSql2kDatabase);
 			this.tabSql2k.Location = new System.Drawing.Point(4, 22);
 			this.tabSql2k.Name = "tabSql2k";
-			this.tabSql2k.Size = new System.Drawing.Size(216, 311);
+			this.tabSql2k.Size = new System.Drawing.Size(216, 332);
 			this.tabSql2k.TabIndex = 0;
 			this.tabSql2k.Text = "Sql2k";
 			// 
@@ -585,7 +597,6 @@ namespace Cybertivity.TunaFish {
 			this.cmbSql2kServer.Size = new System.Drawing.Size(180, 21);
 			this.cmbSql2kServer.Sorted = true;
 			this.cmbSql2kServer.TabIndex = 0;
-			this.cmbSql2kServer.Text = "(local)";
 			this.cmbSql2kServer.SelectedIndexChanged += new System.EventHandler(this.cmbSql2kServer_SelectedIndexChanged);
 			// 
 			// lblSql2kDatabase
@@ -650,7 +661,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsLeft.DockPadding.Top = 4;
 			this.pnlDatabaseOptionsLeft.Location = new System.Drawing.Point(0, 0);
 			this.pnlDatabaseOptionsLeft.Name = "pnlDatabaseOptionsLeft";
-			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 345);
+			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 366);
 			this.pnlDatabaseOptionsLeft.TabIndex = 2;
 			// 
 			// pnlDatabaseGeneral
@@ -659,7 +670,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseGeneral.Controls.Add(this.chkAllExtended);
 			this.pnlDatabaseGeneral.Controls.Add(this.chkAllBases);
 			this.pnlDatabaseGeneral.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.pnlDatabaseGeneral.Location = new System.Drawing.Point(4, 261);
+			this.pnlDatabaseGeneral.Location = new System.Drawing.Point(4, 282);
 			this.pnlDatabaseGeneral.Name = "pnlDatabaseGeneral";
 			this.pnlDatabaseGeneral.Size = new System.Drawing.Size(224, 80);
 			this.pnlDatabaseGeneral.TabIndex = 2;
@@ -671,7 +682,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsRight.DockPadding.All = 4;
 			this.pnlDatabaseOptionsRight.Location = new System.Drawing.Point(228, 0);
 			this.pnlDatabaseOptionsRight.Name = "pnlDatabaseOptionsRight";
-			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(388, 345);
+			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(388, 366);
 			this.pnlDatabaseOptionsRight.TabIndex = 3;
 			// 
 			// _grid
@@ -683,7 +694,7 @@ namespace Cybertivity.TunaFish {
 			this._grid.Location = new System.Drawing.Point(4, 4);
 			this._grid.Name = "_grid";
 			this._grid.RowHeadersVisible = false;
-			this._grid.Size = new System.Drawing.Size(380, 337);
+			this._grid.Size = new System.Drawing.Size(380, 358);
 			this._grid.TabIndex = 0;
 			// 
 			// pnlDatabaseOptions
@@ -693,7 +704,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptions.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlDatabaseOptions.Location = new System.Drawing.Point(0, 0);
 			this.pnlDatabaseOptions.Name = "pnlDatabaseOptions";
-			this.pnlDatabaseOptions.Size = new System.Drawing.Size(616, 345);
+			this.pnlDatabaseOptions.Size = new System.Drawing.Size(616, 366);
 			this.pnlDatabaseOptions.TabIndex = 4;
 			// 
 			// tbctlMain
@@ -706,7 +717,7 @@ namespace Cybertivity.TunaFish {
 			this.tbctlMain.Location = new System.Drawing.Point(0, 0);
 			this.tbctlMain.Name = "tbctlMain";
 			this.tbctlMain.SelectedIndex = 0;
-			this.tbctlMain.Size = new System.Drawing.Size(624, 378);
+			this.tbctlMain.Size = new System.Drawing.Size(624, 399);
 			this.tbctlMain.TabIndex = 5;
 			// 
 			// tabDatabaseOptions
@@ -714,7 +725,7 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions.Controls.Add(this.pnlDatabaseOptions);
 			this.tabDatabaseOptions.Location = new System.Drawing.Point(4, 29);
 			this.tabDatabaseOptions.Name = "tabDatabaseOptions";
-			this.tabDatabaseOptions.Size = new System.Drawing.Size(616, 345);
+			this.tabDatabaseOptions.Size = new System.Drawing.Size(616, 366);
 			this.tabDatabaseOptions.TabIndex = 0;
 			this.tabDatabaseOptions.Text = "Database";
 			// 
@@ -723,7 +734,7 @@ namespace Cybertivity.TunaFish {
 			this.tabCodeOptions.Controls.Add(this.pnlCodeOptions);
 			this.tabCodeOptions.Location = new System.Drawing.Point(4, 29);
 			this.tabCodeOptions.Name = "tabCodeOptions";
-			this.tabCodeOptions.Size = new System.Drawing.Size(624, 361);
+			this.tabCodeOptions.Size = new System.Drawing.Size(616, 366);
 			this.tabCodeOptions.TabIndex = 1;
 			this.tabCodeOptions.Text = "Coding Options";
 			// 
@@ -735,7 +746,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlCodeOptions.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlCodeOptions.Location = new System.Drawing.Point(0, 0);
 			this.pnlCodeOptions.Name = "pnlCodeOptions";
-			this.pnlCodeOptions.Size = new System.Drawing.Size(624, 361);
+			this.pnlCodeOptions.Size = new System.Drawing.Size(616, 366);
 			this.pnlCodeOptions.TabIndex = 0;
 			// 
 			// grpSQLOptions
@@ -834,7 +845,7 @@ namespace Cybertivity.TunaFish {
 			this.tabOutput.Controls.Add(this.pnlOutput);
 			this.tabOutput.Location = new System.Drawing.Point(4, 29);
 			this.tabOutput.Name = "tabOutput";
-			this.tabOutput.Size = new System.Drawing.Size(624, 361);
+			this.tabOutput.Size = new System.Drawing.Size(616, 366);
 			this.tabOutput.TabIndex = 3;
 			this.tabOutput.Text = "Output";
 			// 
@@ -845,7 +856,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlOutput.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlOutput.Location = new System.Drawing.Point(0, 0);
 			this.pnlOutput.Name = "pnlOutput";
-			this.pnlOutput.Size = new System.Drawing.Size(624, 361);
+			this.pnlOutput.Size = new System.Drawing.Size(616, 366);
 			this.pnlOutput.TabIndex = 4;
 			// 
 			// txtOutputResults
@@ -856,7 +867,7 @@ namespace Cybertivity.TunaFish {
 			this.txtOutputResults.Name = "txtOutputResults";
 			this.txtOutputResults.ReadOnly = true;
 			this.txtOutputResults.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-			this.txtOutputResults.Size = new System.Drawing.Size(448, 361);
+			this.txtOutputResults.Size = new System.Drawing.Size(440, 366);
 			this.txtOutputResults.TabIndex = 5;
 			this.txtOutputResults.Text = "";
 			// 
@@ -868,7 +879,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlOutputControls.Dock = System.Windows.Forms.DockStyle.Left;
 			this.pnlOutputControls.Location = new System.Drawing.Point(0, 0);
 			this.pnlOutputControls.Name = "pnlOutputControls";
-			this.pnlOutputControls.Size = new System.Drawing.Size(176, 361);
+			this.pnlOutputControls.Size = new System.Drawing.Size(176, 366);
 			this.pnlOutputControls.TabIndex = 4;
 			// 
 			// btnGenerateCode
@@ -920,7 +931,7 @@ namespace Cybertivity.TunaFish {
 			// 
 			// sbMain
 			// 
-			this.sbMain.Location = new System.Drawing.Point(0, 378);
+			this.sbMain.Location = new System.Drawing.Point(0, 399);
 			this.sbMain.Name = "sbMain";
 			this.sbMain.Size = new System.Drawing.Size(624, 22);
 			this.sbMain.TabIndex = 6;
@@ -931,7 +942,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlMain.Location = new System.Drawing.Point(0, 0);
 			this.pnlMain.Name = "pnlMain";
-			this.pnlMain.Size = new System.Drawing.Size(624, 378);
+			this.pnlMain.Size = new System.Drawing.Size(624, 399);
 			this.pnlMain.TabIndex = 7;
 			// 
 			// mainMenu1
@@ -1003,21 +1014,10 @@ namespace Cybertivity.TunaFish {
 			this.mnuHelpAbout.Index = 0;
 			this.mnuHelpAbout.Text = "&About";
 			// 
-			// btnSQL2kLockingHints
-			// 
-			this.btnSQL2kLockingHints.Location = new System.Drawing.Point(8, 208);
-			this.btnSQL2kLockingHints.Name = "btnSQL2kLockingHints";
-			this.btnSQL2kLockingHints.Size = new System.Drawing.Size(120, 23);
-			this.btnSQL2kLockingHints.TabIndex = 10;
-			this.btnSQL2kLockingHints.Text = "Copy Locking Hints";
-			this.ttTunaFishForm.SetToolTip(this.btnSQL2kLockingHints, "This will set the locking hints for all tables the same as the first table in the" +
-				" grid.");
-			this.btnSQL2kLockingHints.Click += new System.EventHandler(this.btnSQL2kLockingHints_Click);
-			// 
 			// TunaFishForm
 			// 
 			this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
-			this.ClientSize = new System.Drawing.Size(624, 400);
+			this.ClientSize = new System.Drawing.Size(624, 421);
 			this.Controls.Add(this.pnlMain);
 			this.Controls.Add(this.sbMain);
 			this.Menu = this.mainMenu1;
@@ -1026,6 +1026,7 @@ namespace Cybertivity.TunaFish {
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "TunaFish [New]";
 			this.Closing += new System.ComponentModel.CancelEventHandler(this.TunaFishForm_Closing);
+			this.Closed += new System.EventHandler(this.TunaFishForm_Closed);
 			this.tbctlServerTypes.ResumeLayout(false);
 			this.tabSql2k.ResumeLayout(false);
 			this.pnlSql2kTablesViews.ResumeLayout(false);

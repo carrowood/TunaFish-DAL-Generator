@@ -8,7 +8,7 @@ using Microsoft.Win32;
 
 using Cybertivity.Data.Management.Sql2k;
 
-namespace Cybertivity.TunaFish.DBSupport
+namespace Cybertivity.DAL.Generator.DBSupport
 {
 	/// <summary>
 	/// A utility class with routines for working with a SQL Server 2000
@@ -85,7 +85,9 @@ namespace Cybertivity.TunaFish.DBSupport
 
 			//int index = 0;
 
-			foreach (string valName in hSql2kKey.GetSubKeyNames())
+			string[] subKeyNames = hSql2kKey.GetSubKeyNames();
+
+			foreach (string valName in subKeyNames)
 			{
 				//try
 				//{

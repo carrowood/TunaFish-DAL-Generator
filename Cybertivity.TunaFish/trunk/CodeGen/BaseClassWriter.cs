@@ -3,12 +3,12 @@ using System.Collections;
 using System.Text;
 using System.IO;
 
-using Cybertivity.TunaFish.Common;
+using Cybertivity.DAL.Generator.Common;
 using Cybertivity.Data.Management;
 using Cybertivity.Data.Management.Common;
 using Cybertivity.Data.Management.Sql2k;
 
-namespace Cybertivity.TunaFish.CodeGen
+namespace Cybertivity.DAL.Generator.CodeGen
 {
 	/// <summary>
 	/// Summary description for BaseClassWriter.
@@ -124,31 +124,35 @@ namespace Cybertivity.TunaFish.CodeGen
 
 				_sb.Append("\r\n");
 				_sb.Append("			string cmd;\r\n");
+				_sb.Append("			bool success = false;\r\n");
 				_sb.Append("\r\n");
 				_sb.Append("			if(_bPopulatedFromDB){\r\n");
 				_sb.Append("				cmd = \"" + _storedProcText + _tableOptions.ClassName + "_update\";\r\n");
-				_sb.Append("			}else{\r\n");
-				_sb.Append("				cmd = \"" + _storedProcText + _tableOptions.ClassName + "_insert\";			\r\n");
-				_sb.Append("			}\r\n");
-				_sb.Append("\r\n");
-
-				_sb.Append("			DataSet data = _dataLayer.RemoteServers.ExecuteDataset(\r\n");
-				_sb.Append("				_cacheName,cmd,spParams\r\n");
-				_sb.Append("			);\r\n\r\n");
-
-				_sb.Append("			bool success = false;\r\n\r\n");
-
-				_sb.Append("			if(data.Tables.Count>0){\r\n");
-				_sb.Append("				if(data.Tables[0].Rows.Count>0){\r\n");
-				_sb.Append("					PopulateFromDataSet(data);\r\n");
+				_sb.Append("				int rowsAffected = _dataLayer.RemoteServers.ExecuteNonQuery(\r\n");
+				_sb.Append("						_cacheName,cmd,spParams\r\n");
+				_sb.Append("					);\r\n");
+				_sb.Append("				if(rowsAffected>0){\r\n");
 				_sb.Append("					_bPopulatedFromDB = true;\r\n");
 				_sb.Append("					success = true;\r\n");
 				_sb.Append("				}\r\n");
-				_sb.Append("			}\r\n\r\n");
+				_sb.Append("			}else{\r\n");
+				_sb.Append("				cmd = \"" + _storedProcText + _tableOptions.ClassName + "_insert\";			\r\n");
+				_sb.Append("				DataSet data = _dataLayer.RemoteServers.ExecuteDataset(\r\n");
+				_sb.Append("					_cacheName,cmd,spParams\r\n");
+				_sb.Append("					);\r\n");
+				_sb.Append("				if(data.Tables.Count>0){\r\n");
+				_sb.Append("					if(data.Tables[0].Rows.Count>0){\r\n");
+				_sb.Append("						PopulateFromDataSet(data);\r\n");
+				_sb.Append("						_bPopulatedFromDB = true;\r\n");
+				_sb.Append("						success = true;\r\n");
+				_sb.Append("					}\r\n");
+				_sb.Append("				}\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("\r\n");
+
 				_sb.Append("			return success;\r\n\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
-
 
 				_sb.Append("		private Boolean CommitWithLocalDBConnection() {\r\n");
 				_sb.Append("			bool bRecordReturned = false;\r\n");

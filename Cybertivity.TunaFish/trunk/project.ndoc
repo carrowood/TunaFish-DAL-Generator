@@ -1,6 +1,6 @@
 <project SchemaVersion="1.3">
     <assemblies>
-        <assembly location=".\bin\Release\Cybertivity.TunaFish.exe" documentation=".\bin\Release\Cybertivity.TunaFish.xml" />
+        <assembly location=".\bin\Release\Cybertivity.DAL.Generator.exe" documentation=".\bin\Release\Cybertivity.DAL.Generator.xml" />
     </assemblies>
     <namespaces>
         <namespace name="Cybertivity.CacheLib"></namespace>
@@ -137,7 +137,7 @@
         </documenter>
         <documenter name="MSDN">
             <property name="OutputDirectory" value=".\" />
-            <property name="HtmlHelpName" value="Cybertivity.TunaFish" />
+            <property name="HtmlHelpName" value="Cybertivity.DAL.Generator" />
             <property name="IncludeFavorites" value="True" />
             <property name="Title" value="The Cybertivity DataLayer Generator" />
             <property name="DefaultTOC" value="" />
@@ -190,7 +190,7 @@
         </documenter>
         <documenter name="VS.NET 2003">
             <property name="OutputDirectory" value=".\" />
-            <property name="HtmlHelpName" value="Cybertivity.TunaFish" />
+            <property name="HtmlHelpName" value="Cybertivity.DAL.Generator" />
             <property name="Title" value="The Cybertivity DataLayer Generator" />
             <property name="IncludeHierarchy" value="False" />
             <property name="RegisterTitleWithNamespace" value="False" />

@@ -6,12 +6,12 @@ using System.Runtime.CompilerServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 //
-[assembly: AssemblyTitle("Cybertivity TunaFish")]
-[assembly: AssemblyDescription("TunaFish database utilities")]
+[assembly: AssemblyTitle("DAL Generator")]
+[assembly: AssemblyDescription("Data Access Layer Generator")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Cybertivity")]
-[assembly: AssemblyProduct("TunaFish")]
-[assembly: AssemblyCopyright("Copyright 2003, Cybertivity, LLC")]
+[assembly: AssemblyProduct("DAL Generator")]
+[assembly: AssemblyCopyright("Copyright 2003-2004, Cybertivity, LLC")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]		
 
@@ -27,7 +27,7 @@ using System.Runtime.CompilerServices;
 // by using the '*' as shown below:
 
 //[assembly: AssemblyVersion("0.1.0.*")]
-[assembly: AssemblyVersion("0.4.*")]
+[assembly: AssemblyVersion("0.5.*")]
 
 //
 // In order to sign your assembly you must specify a key to use. Refer to the 
@@ -55,9 +55,9 @@ using System.Runtime.CompilerServices;
 //       documentation for more information on this.
 //
 //[assembly: AssemblyDelaySign(false)]
-//[assembly: AssemblyKeyFile(@"..\..\Cybertivity.TunaFish.snk")]
+//[assembly: AssemblyKeyFile(@"..\..\Cybertivity.DAL.snk")]
 //[assembly: AssemblyKeyName("")]
 [assembly: AssemblyDelaySign(false)]
-[assembly: AssemblyKeyFile(@"..\..\..\Cybertivity.TunaFish.snk")]
+[assembly: AssemblyKeyFile(@"..\..\..\Cybertivity.DAL.snk")]
 [assembly: AssemblyKeyName("")]
 

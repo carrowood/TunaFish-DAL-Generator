@@ -6,7 +6,7 @@ using System.Windows.Forms;
 using System.Data;
 using Microsoft.Win32;
 
-namespace Cybertivity.TunaFish {
+namespace Cybertivity.DAL.Generator {
 	public class PersistWindowState : System.ComponentModel.Component {
 		// event info that allows form to persist extra window state data
 		public delegate void WindowStateDelegate(object sender, RegistryKey key);

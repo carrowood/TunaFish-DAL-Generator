@@ -7,7 +7,7 @@
   </global>
   <trigger>
     <filelist>
-      <file dir="${configdir}\bin\Release\" name="Cybertivity.TunaFish.exe" />
+      <file dir="${configdir}\bin\Release\" name="Cybertivity.DAL.Generator.exe" />
     </filelist>
   </trigger>
   <output>

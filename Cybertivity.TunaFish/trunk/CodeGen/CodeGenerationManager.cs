@@ -3,11 +3,11 @@
 	using System.IO;
 	using System.Collections;
 	using Cybertivity.Data.Management.Common;
-	using Cybertivity.TunaFish.CodeGen;
-	using Cybertivity.TunaFish;
+	using Cybertivity.DAL.Generator.CodeGen;
+	using Cybertivity.DAL.Generator;
 
 
-	namespace Cybertivity.TunaFish.CodeGen{
+	namespace Cybertivity.DAL.Generator.CodeGen{
 
 		internal class CodeGenerationManager{
 			private string _nameSpace = string.Empty;

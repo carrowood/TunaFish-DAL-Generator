@@ -1,7 +1,7 @@
 using System;
 using Cybertivity.Data.Management.Sql2k;
 
-namespace Cybertivity.TunaFish
+namespace Cybertivity.DAL.Generator
 {
 	/// <summary>
 	/// Summary description for SQL2kTableOptions.

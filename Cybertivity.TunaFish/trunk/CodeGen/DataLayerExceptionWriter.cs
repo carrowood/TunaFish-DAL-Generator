@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using System.IO;
 
-namespace Cybertivity.TunaFish.CodeGen
+namespace Cybertivity.DAL.Generator.CodeGen
 {
 	/// <summary>
 	/// Summary description for DataLayerExceptionWriter.

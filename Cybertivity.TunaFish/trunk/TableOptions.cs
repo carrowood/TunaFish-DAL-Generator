@@ -1,6 +1,6 @@
 using System;
 
-namespace Cybertivity.TunaFish
+namespace Cybertivity.DAL.Generator
 {
 	/// <summary>
 	/// An internal class used to represent a table by its name and all
