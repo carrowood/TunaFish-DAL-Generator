@@ -39,25 +39,25 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_9099178A9A284C0BA1E880A587465F52"
+        "MsmKey" = "8:_ABBF21D8B9BC4FACBA10FC7CA3A2518A"
         "OwnerKey" = "8:_2E56BED78540028253ABBAAC8E6B2648"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_9099178A9A284C0BA1E880A587465F52"
+        "MsmKey" = "8:_ABBF21D8B9BC4FACBA10FC7CA3A2518A"
         "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_9099178A9A284C0BA1E880A587465F52"
+        "MsmKey" = "8:_ABBF21D8B9BC4FACBA10FC7CA3A2518A"
         "OwnerKey" = "8:_D4096B5F48970CC5356E2D782DD4393F"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_9099178A9A284C0BA1E880A587465F52"
+        "MsmKey" = "8:_ABBF21D8B9BC4FACBA10FC7CA3A2518A"
         "OwnerKey" = "8:_F1E629DB1CB05ECBFF73D0914EAFCCF8"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -179,7 +179,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.0.1579.29712, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.0.1584.17973, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_D4096B5F48970CC5356E2D782DD4393F"
@@ -210,7 +210,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.29678, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.17969, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_F1E629DB1CB05ECBFF73D0914EAFCCF8"
@@ -264,6 +264,28 @@
             "Property" = "8:ProgramMenuFolder"
                 "Folders"
                 {
+                    "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_04B4FD50197542E38B394ED6CC3F1A4E"
+                    {
+                    "Name" = "8:Cybertivity"
+                    "AlwaysCreate" = "11:FALSE"
+                    "Condition" = "8:"
+                    "Transitive" = "11:FALSE"
+                    "Property" = "8:_B8C7F83BA7744EBDA21F987BB917EBA7"
+                        "Folders"
+                        {
+                            "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_A9389EA5DE4F4A7AA4BDE4E76F1A9BDA"
+                            {
+                            "Name" = "8:DAL Remote Server"
+                            "AlwaysCreate" = "11:FALSE"
+                            "Condition" = "8:"
+                            "Transitive" = "11:FALSE"
+                            "Property" = "8:_297CBD667A1049BD9968F4045792CB2A"
+                                "Folders"
+                                {
+                                }
+                            }
+                        }
+                    }
                 }
             }
             "{78BAF5CE-F2E5-45BE-83BC-DB6AF387E941}:_F3938C10F440416DB76D9713332D5DB8"
@@ -291,22 +313,22 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:RemoteServer"
+        "ProductName" = "8:Cybertivity DAL RemoteServer"
         "ProductCode" = "8:{FEA5E3C1-0E63-430F-8F7E-4D81DEFB24CF}"
-        "PackageCode" = "8:{08684DF4-7FAD-498D-90CE-BE9E90CB2A73}"
+        "PackageCode" = "8:{FC3AA791-BC42-4F1D-83D1-04526AA44001}"
         "UpgradeCode" = "8:{A4EC8D09-79E9-4F2E-85BA-AC13C6EC933B}"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "ProductVersion" = "8:1.0.0"
-        "Manufacturer" = "8:Home"
+        "Manufacturer" = "8:Cybertivity"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
         "Title" = "8:Cybertivity's DAL Remote Server"
         "Subject" = "8:"
         "ARPCONTACT" = "8:Chris K Arrowood"
         "Keywords" = "8:"
-        "ARPCOMMENTS" = "8:"
+        "ARPCOMMENTS" = "8:Cybertivity's DAL Remote Server"
         "ARPURLINFOABOUT" = "8:"
         "ARPPRODUCTICON" = "8:"
         "ARPIconIndex" = "3:0"
@@ -407,6 +429,20 @@
         }
         "Shortcut"
         {
+            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_C1327BBAED604BB9A6E9580457EB7880"
+            {
+            "Name" = "8:Start DAL RemoteServer"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
+            "Folder" = "8:_A9389EA5DE4F4A7AA4BDE4E76F1A9BDA"
+            "WorkingFolder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
+            "Icon" = "8:"
+            "Feature" = "8:"
+            }
         }
         "UserInterface"
         {
@@ -790,7 +826,7 @@
         }
         "MergeModule"
         {
-            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_9099178A9A284C0BA1E880A587465F52"
+            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_ABBF21D8B9BC4FACBA10FC7CA3A2518A"
             {
             "UseDynamicProperties" = "11:TRUE"
             "IsDependency" = "11:TRUE"
