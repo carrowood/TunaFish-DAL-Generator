@@ -57,6 +57,6 @@ using System.Runtime.CompilerServices;
 //[assembly: AssemblyKeyFile(@"..\..\Cybertivity.TunaFish.snk")]
 //[assembly: AssemblyKeyName("")]
 [assembly: AssemblyDelaySign(false)]
-[assembly: AssemblyKeyFile("")]
+[assembly: AssemblyKeyFile(@"..\..\..\Cybertivity.TunaFish.snk")]
 [assembly: AssemblyKeyName("")]
 
