@@ -191,7 +191,12 @@ namespace Cybertivity.TunaFish.CodeGen
 							while(enumKeyColumns.MoveNext()){
 								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
 								if(counter>0) _sb.Append(",\r\n	");
-								_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper() + "\r\n");
+								_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper());
+								if(c.SqlDataType.ToString().ToUpper() == "CHAR"  || c.SqlDataType.ToString().ToUpper() == "VARCHAR" ) {
+									_sb.Append("("+ c.MaxLength +")" + "\r\n");
+								}else{
+									_sb.Append("\r\n");
+								}
 								counter++;
 							}
 							_sb.Append("\r\n");
@@ -273,7 +278,12 @@ namespace Cybertivity.TunaFish.CodeGen
 							while(enumKeyColumns.MoveNext()){
 								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
 								if(counter>0) _sb.Append(",\r\n	");
-								_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper() + "\r\n");
+								_sb.Append("	@"+StringUtils.DBTableNameToTitleCase(c.Name)+" " + c.SqlDataType.ToString().ToUpper());
+								if(c.SqlDataType.ToString().ToUpper() == "CHAR"  || c.SqlDataType.ToString().ToUpper() == "VARCHAR" ) {
+									_sb.Append("("+ c.MaxLength +")" + "\r\n");
+								}else{
+									_sb.Append("\r\n");
+								}
 								counter++;
 							}
 							_sb.Append("\r\n");
