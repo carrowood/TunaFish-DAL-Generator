@@ -6,13 +6,17 @@ to do
 - SQL: Create a create test-db script, only columns, for testing.
 - CREATE a test db script and make prototype use it.  (ie, a table w 1 pk, 
   no pk, uk-only, 2col-pk, 3colpk, 3colpk-w-comp-col, etc)
+- Regkeys, and key management app
+- OBSFUCATE output
 
 
 TunaFish / Output
 -- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
 -- do not include SET properties for computed columns in DataClass or Base
 -- Finish the test classes
--- Respect _useCaching in the base writeer
+-- Respect _useCaching in the base writer;  If false, it has no db options.
+-- use isDefualt setDefault (or Unspecified) to set a bool indicating whether to pass in param.  If
+   you call a get and this is true, throw exception?
 
 
 NOTES:
