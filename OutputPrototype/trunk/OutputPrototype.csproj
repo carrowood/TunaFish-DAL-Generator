@@ -93,10 +93,6 @@
         <Files>
             <Include>
                 <File
-                    RelPath = "App.config.example"
-                    BuildAction = "None"
-                />
-                <File
                     RelPath = "AssemblyInfo.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
@@ -110,6 +106,10 @@
                     RelPath = "DataLayerException.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "EXAMPLE.App.config"
+                    BuildAction = "None"
                 />
                 <File
                     RelPath = "DBObjects\Address.cs"
