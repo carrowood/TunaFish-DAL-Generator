@@ -1141,11 +1141,11 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("\r\n");
 				_sb.Append("\r\n");
 				_sb.Append("		/// <summary>\r\n");
-				_sb.Append("		/// Gets the Cacheobject to view metrics\r\n");
+				_sb.Append("		/// Gets the Cacheobject to view statistics\r\n");
 				_sb.Append("		/// </summary>\r\n");
-				_sb.Append("		public static CacheMetrics CacheMetrics{\r\n");
+				_sb.Append("		public static CacheStatistics CacheStatistics{\r\n");
 				_sb.Append("			get { \r\n");
-				_sb.Append("				return _cacheManager.GetMetrics(_cacheType);\r\n");
+				_sb.Append("				return _cacheManager.GetStatistics(_cacheType);\r\n");
 				_sb.Append("			}\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
