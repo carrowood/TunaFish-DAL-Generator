@@ -465,8 +465,8 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add3,7);
 			success = add3.Commit();
 			
-			Assertion.Assert("maxEntries not being respected when in Standard mode!", Address.CacheMetrics.Count<=2);
-			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.CacheMetrics.Count, Address.CacheMetrics.Count==2);
+			Assertion.Assert("maxEntries not being respected when in Standard mode!", Address.CacheStatistics.Count<=2);
+			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.CacheStatistics.Count, Address.CacheStatistics.Count==2);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
@@ -497,8 +497,8 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add3,7);
 			success = add3.Commit();
 
-			Assertion.Assert("maxEntries not being respected when in Popular mode!", Address.CacheMetrics.Count<=2);
-			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.CacheMetrics.Count, Address.CacheMetrics.Count==2);
+			Assertion.Assert("maxEntries not being respected when in Popular mode!", Address.CacheStatistics.Count<=2);
+			Assertion.Assert("maxEntries did not equal 2!  It was: " + Address.CacheStatistics.Count, Address.CacheStatistics.Count==2);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
@@ -593,7 +593,7 @@ namespace Teletrack.Common.DataLayer{
 			object o = Address.QueryCache(add3.AddressId);
 
 			Assertion.Assert("A more popular object failed to be added to the cache!", o!=null);
-			Assertion.Assert(" Egad! There should be exactly 2 items in the cache!", Address.CacheMetrics.Count==2);
+			Assertion.Assert(" Egad! There should be exactly 2 items in the cache!", Address.CacheStatistics.Count==2);
 
 			add1.DeleteByAddressId();
 			add2.DeleteByAddressId();
