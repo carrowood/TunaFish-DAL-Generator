@@ -140,7 +140,13 @@ namespace Cybertivity.DAL.Generator.Common {
 			}
 			return s;
 		}	
-
+		
+		/// <summary>
+		/// Removes a trailing section of a string
+		/// </summary>
+		/// <param name="s">The original string that we want modified</param>
+		/// <param name="strToRemove">The part we want to remove from the end</param>
+		/// <returns>The original string without the trailing string</returns>
 		public static string RemoveTrailingString(string s, string strToRemove){
 			if(s==null || s.Length<1 ) return s;
 			if(s.EndsWith(strToRemove)){
@@ -149,6 +155,12 @@ namespace Cybertivity.DAL.Generator.Common {
 			return s;
 		}	
 
+		/// <summary>
+		/// Takes a string representing a database table name nd makes it title case.
+		/// Some symbols will be removed (square brackets, periods, etc)
+		/// </summary>
+		/// <param name="s">The table name</param>
+		/// <returns>The table name in title case</returns>
 		public static string DBTableNameToTitleCase(String s){
 			s = StringUtils.RemoveSquareBrackets(s);
 			if (s==null || s==string.Empty ) return s;
@@ -157,7 +169,7 @@ namespace Cybertivity.DAL.Generator.Common {
 			newS = StringUtils.RemoveStringAndCapNextChar(newS,".");			
 			newS = StringUtils.RemoveStringAndCapNextChar(newS," ");
 
-			///remove brackets i.e. - [table name]
+			//remove brackets i.e. - [table name]
 			newS = RemoveSurroundingString(newS,"[");
 			newS = RemoveSurroundingString(newS,"]");
 
