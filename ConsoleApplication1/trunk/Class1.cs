@@ -55,6 +55,7 @@ namespace ConsoleApplication1
 				string _connString = "server=127.0.0.1;database=Teletrack;integrated security=SSPI;";
 				DataLayer _dl = new DataLayer(_connString);
 
+				
 				//this will make sure caching, metrics, etc is set up before we start the timers.
 				Address add1 = _dl.Address();
 				PopulateMembers(add1,9);
