@@ -66,9 +66,9 @@ namespace Cybertivity.Data.Management.Sql2k
 						colMaxLength = (Int32)rdr["CHARACTER_MAXIMUM_LENGTH"];
 					}
 					
-					bool bIsIdentity = (string)rdr["IsIdentity"] == "1" ? true : false;
-					bool bIsComputed = (string)rdr["IsComputed"] == "1" ? true : false;
-					bool bIsRowGuidCol = (string)rdr["IsRowGuidCol"] == "1" ? true : false;
+					bool bIsIdentity = ((int)rdr["IsIdentity"]) == 1 ? true : false;
+					bool bIsComputed = ((int)rdr["IsComputed"]) == 1 ? true : false;
+					bool bIsRowGuidCol = ((int)rdr["IsRowGuidCol"]) == 1 ? true : false;
 
 					Sql2kColumnInfo c = new Sql2kColumnInfo(
 						colName,
