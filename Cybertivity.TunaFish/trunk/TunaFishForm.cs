@@ -693,7 +693,7 @@ namespace Cybertivity.TunaFish {
 			this.grpSQLOptions.Controls.Add(this.chkSQLDate);
 			this.grpSQLOptions.Location = new System.Drawing.Point(16, 56);
 			this.grpSQLOptions.Name = "grpSQLOptions";
-			this.grpSQLOptions.Size = new System.Drawing.Size(584, 112);
+			this.grpSQLOptions.Size = new System.Drawing.Size(584, 96);
 			this.grpSQLOptions.TabIndex = 2;
 			this.grpSQLOptions.TabStop = false;
 			this.grpSQLOptions.Text = "Stored Procedure Names";
@@ -701,7 +701,7 @@ namespace Cybertivity.TunaFish {
 			// lblSQLNameExampleValue
 			// 
 			this.lblSQLNameExampleValue.ForeColor = System.Drawing.SystemColors.ActiveCaption;
-			this.lblSQLNameExampleValue.Location = new System.Drawing.Point(192, 48);
+			this.lblSQLNameExampleValue.Location = new System.Drawing.Point(120, 72);
 			this.lblSQLNameExampleValue.Name = "lblSQLNameExampleValue";
 			this.lblSQLNameExampleValue.Size = new System.Drawing.Size(384, 16);
 			this.lblSQLNameExampleValue.TabIndex = 5;
@@ -709,15 +709,16 @@ namespace Cybertivity.TunaFish {
 			// 
 			// lblSQLNameExample
 			// 
-			this.lblSQLNameExample.Location = new System.Drawing.Point(192, 24);
+			this.lblSQLNameExample.Location = new System.Drawing.Point(24, 72);
 			this.lblSQLNameExample.Name = "lblSQLNameExample";
+			this.lblSQLNameExample.Size = new System.Drawing.Size(88, 16);
 			this.lblSQLNameExample.TabIndex = 4;
 			this.lblSQLNameExample.Text = "Example Name:";
 			// 
 			// txtSQLNameExample
 			// 
 			this.txtSQLNameExample.Enabled = false;
-			this.txtSQLNameExample.Location = new System.Drawing.Point(192, 72);
+			this.txtSQLNameExample.Location = new System.Drawing.Point(192, 40);
 			this.txtSQLNameExample.MaxLength = 20;
 			this.txtSQLNameExample.Name = "txtSQLNameExample";
 			this.txtSQLNameExample.Size = new System.Drawing.Size(216, 20);
@@ -727,7 +728,7 @@ namespace Cybertivity.TunaFish {
 			// 
 			// chkSQLCustomText
 			// 
-			this.chkSQLCustomText.Location = new System.Drawing.Point(24, 72);
+			this.chkSQLCustomText.Location = new System.Drawing.Point(24, 40);
 			this.chkSQLCustomText.Name = "chkSQLCustomText";
 			this.chkSQLCustomText.Size = new System.Drawing.Size(176, 24);
 			this.chkSQLCustomText.TabIndex = 2;
@@ -738,7 +739,7 @@ namespace Cybertivity.TunaFish {
 			// 
 			this.chkSQLTime.Checked = true;
 			this.chkSQLTime.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.chkSQLTime.Location = new System.Drawing.Point(24, 48);
+			this.chkSQLTime.Location = new System.Drawing.Point(192, 16);
 			this.chkSQLTime.Name = "chkSQLTime";
 			this.chkSQLTime.Size = new System.Drawing.Size(160, 24);
 			this.chkSQLTime.TabIndex = 1;
@@ -749,7 +750,7 @@ namespace Cybertivity.TunaFish {
 			// 
 			this.chkSQLDate.Checked = true;
 			this.chkSQLDate.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.chkSQLDate.Location = new System.Drawing.Point(24, 24);
+			this.chkSQLDate.Location = new System.Drawing.Point(24, 16);
 			this.chkSQLDate.Name = "chkSQLDate";
 			this.chkSQLDate.Size = new System.Drawing.Size(136, 24);
 			this.chkSQLDate.TabIndex = 0;
