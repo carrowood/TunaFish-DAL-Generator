@@ -18,6 +18,16 @@ namespace ConsoleApplication1
 		[STAThread]
 		static void Main(string[] args) {
 			try{
+				if ( PerformanceCounterCategory.Exists("ConsoleApplication1") ){
+					PerformanceCounterCategory.Delete("ConsoleApplication1");
+				}/*
+				if ( PerformanceCounterCategory.Exists("MachineDataLayerCache") ){
+					PerformanceCounterCategory.Delete("MachineDataLayerCache");
+				}
+				if ( PerformanceCounterCategory.Exists("DataLayerCache") ){
+					PerformanceCounterCategory.Delete("DataLayerCache");
+				}*/
+				
 				DataLayer.InitCacheMetrics(true);
 
 				CacheConfiguration.EnableUserCacheConfiguration = true;
@@ -25,12 +35,12 @@ namespace ConsoleApplication1
 				Address.MaxLifeOfUnusedCachedObjects = 10; 
 				Address.MaxItemsCached = 10;
 				Address.UsePopularCaching = false;
-
+/*
 				Bankruptcy.CacheEnabled = true;
 				Bankruptcy.MaxLifeOfUnusedCachedObjects = 10; 
 				Bankruptcy.MaxItemsCached = 10;
 				Bankruptcy.UsePopularCaching = false;
-
+*/
 				//string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
 				string _connString = "server=127.0.0.1;database=Chris;integrated security=SSPI;";
 				DataLayer _dl = new DataLayer(_connString);
@@ -56,6 +66,7 @@ namespace ConsoleApplication1
 					//if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
 
 					//test to see if counters reset when category is dropped/added
+					/*
 					if(DateTime.Now.Second>30){
 						Bankruptcy b = _dl.Bankruptcy();
 						PopulateMembers(b,1);
@@ -69,7 +80,7 @@ namespace ConsoleApplication1
 						Bankruptcy.QueryCache(b.BkrptcyId);
 						Bankruptcy.QueryCache(b.BkrptcyId);
 					}
-
+*/
 					Address.QueryCache(add1.AddressId);
 					Address.QueryCache(add2.AddressId);
 
@@ -156,7 +167,7 @@ namespace ConsoleApplication1
 			add1.Wkstate = intString;
 			add1.Zip = intString;
 		}
-
+/*
 		private static void PopulateMembers( Teletrack.Common.DataLayer.DBObjects.Bankruptcy  c1, int i){
 			string intString = Convert.ToString(i);
 			c1.StatusDate = DateTime.Now;
@@ -177,7 +188,7 @@ namespace ConsoleApplication1
 
 		}
 
-
+*/
 	}
 
 	public class MockCachedObject : ICachedObject{
