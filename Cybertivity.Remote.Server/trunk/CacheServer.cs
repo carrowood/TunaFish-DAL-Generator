@@ -26,12 +26,15 @@ namespace BareServer1
 		private static int _port = 1234;
 		private static string _connString = string.Empty;
 		private static string _useRemoteErrorsSettingsFromConfig = string.Empty;
+		private static string _formatterType = "binary";
 		#endregion Local Members
 
 		[STAThread]
 		static void Main(string[] args)
 		{
 			try{
+
+				string uri = string.Empty;
 
 				ReadConfig();
 				
@@ -46,14 +49,28 @@ namespace BareServer1
 				channelProperties.Add("port", _port);
 				channelProperties.Add("timeout",_timeoutMs);
 
-				HttpChannel chnl = new HttpChannel(channelProperties,
-					new SoapClientFormatterSinkProvider(),
-					new SoapServerFormatterSinkProvider());
+				HttpChannel chnl = null;
+				if(_formatterType.ToLower().Trim()=="binary"){
+					chnl = new HttpChannel(channelProperties,
+						new BinaryClientFormatterSinkProvider(),
+						new BinaryServerFormatterSinkProvider());
+					uri = "DBHelper.bin";
+				}else if(_formatterType.ToLower().Trim()=="soap"){
+					chnl = new HttpChannel(channelProperties,
+						new SoapClientFormatterSinkProvider(),
+						new SoapServerFormatterSinkProvider());
+					uri = "DBHelper.soap";
+				}else{ //soap
+					chnl = new HttpChannel(channelProperties,
+						new SoapClientFormatterSinkProvider(),
+						new SoapServerFormatterSinkProvider());
+					uri = "DBHelper.soap";
+				}
 
 				ChannelServices.RegisterChannel(chnl);
 				RemotingConfiguration.RegisterWellKnownServiceType(
 					typeof(Cybertivity.Remote.InterfaceLib.DBHelper),
-					"DBHelper.soap",
+					uri,
 					WellKnownObjectMode.SingleCall);
 
 
@@ -73,6 +90,7 @@ namespace BareServer1
 			_useRemoteErrorsSettingsFromConfig = System.Configuration.ConfigurationSettings.AppSettings.Get("UseRemoteErrorsSettingsFromConfig");
 			string timeoutMs = System.Configuration.ConfigurationSettings.AppSettings.Get("TimeOut");
 			string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
+			string _formatterType = System.Configuration.ConfigurationSettings.AppSettings.Get("FormatterType");
 			string port = System.Configuration.ConfigurationSettings.AppSettings.Get("Port");
 
 			if(timeoutMs!=null) _timeoutMs = Convert.ToUInt64(timeoutMs);
@@ -81,6 +99,7 @@ namespace BareServer1
 			_log.Info("ConnectionString=" + _connString);
 			_log.Info("TimeOut=" + _timeoutMs + " ms");
 			_log.Info("Port=" + _port);
+			_log.Info("FormatterType=" + _formatterType);
 		}
 	}
 }

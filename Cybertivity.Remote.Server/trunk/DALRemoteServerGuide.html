@@ -78,30 +78,44 @@
 									<DD>
 										This is optional and determines the timeout value in milliseconds for 
 										connections to and from the client using the generated DAL.&nbsp; The default 
-										value is 60000ms.&nbsp; A value of 0 indicates that the appication should 
-										wait&nbsp; indefinintely.&nbsp; This is not recommended.
+										value is 60000ms.&nbsp; A value of 0 indicates that the application should 
+										wait&nbsp; indefinintely.&nbsp; This is not recommended. .&nbsp; This value is 
+										ignored when running under IIS; instead it should be configured in the remoting 
+										section.<BR>
 										<BR>
-										<BR>
+									</DD>
+									<DT>appSettings:FormatterType
 										<DD>
-											<DT>appSettings:Port
-												<DD>
-													This is optional and determines which port the application listens on for 
-													incoming connections from the client.&nbsp; The default value is 1234.
-													<BR>
-													<BR>
-													<DT>appSettings:UseRemoteErrorsSettingsFromConfig
-														<DD>
-															Determines whether the custom errors value in the system.runtime.remoting 
-															section is respected.&nbsp;<BR>
-															<BR>
-															<FONT color="#ff0000">This should be "0" in production</FONT>&nbsp;to prevent 
-															memory leaks and to prevent sensitive error details from being returned to the 
-															client.&nbsp; If this is "1" then a standard "system.runtime.remoting" section 
-															should be defined containing ONLY the value for custom errors.&nbsp; See this 
-															link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
-																Microsoft's MSDN website</A>&nbsp;for details on the remoting section
+											This determines whether the data is transmitted as binary or soap (xml). Values 
+											should be either "binary" or "soap". Any other value will be treated as "soap". 
+											NOTE 1: The url will change based on this value. It will either be 
+											DBHelper.soap or DBHelper.bin. Make sure and change any clients URL 
+											appropriately.&nbsp; This value is ignored when running under IIS; instead it 
+											should be configured in the remoting section.
+											<BR>
+											<DD>
+												<DT>appSettings:Port
+													<DD>
+														This is optional and determines which port the application listens on for 
+														incoming connections from the client.&nbsp; The default value is 1234. .&nbsp; 
+														This value is ignored when running under IIS; instead it should be configured 
+														in the remoting section.
+														<BR>
+														<BR>
+														<DT>appSettings:UseRemoteErrorsSettingsFromConfig
 															<DD>
-															</DD>
+																This determines whether the custom errors value in the system.runtime.remoting 
+																section is respected.&nbsp;.&nbsp; This value is ignored when running under 
+																IIS.<BR>
+																<BR>
+																<FONT color="#ff0000">This should be "0" in production</FONT>&nbsp;to prevent 
+																memory leaks and to prevent sensitive error details from being returned to the 
+																client.&nbsp; If this is "1" then a standard "system.runtime.remoting" section 
+																should be defined containing ONLY the value for custom errors.&nbsp; See this 
+																link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
+																	Microsoft's MSDN website</A>&nbsp;for details on the remoting section
+																<DD>
+																</DD>
 					</DL>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; Also, the CacheDefaults section and the log4net 
 						sections should be configured.&nbsp; They are explained in the DAL 
@@ -113,10 +127,11 @@
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; You can also run a DAL Remote Server simply by dropping 
 						a few files in a properly configured IIS site and editing the configuration 
 						file.</P>
-					<P>&nbsp;&nbsp;&nbsp;&nbsp; One of the chief benefits of this is that you get all 
+					<P>
+						&nbsp;&nbsp;&nbsp;&nbsp; One of the chief benefits of this is that you get all 
 						of the security offered by IIS.&nbsp; You can restrict clients by IP address or 
 						even use Windows Integrated Authentication.&nbsp; The main downside is that 
-						there is no logging and no easy way to monitor traffic.</P>
+						there is no console to monitor traffic.</P>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; To set this up follow the following steps:</P>
 					<OL>
 						<LI>
@@ -144,7 +159,10 @@
 						and&nbsp;add any security restraints to the virtual directory after you have 
 						got it working.
 						<LI>
-							Edit the web.config file</LI></OL>
+						Edit the web.config file
+						<LI>
+							If you configured log4net to log to a file, make sure the ASP.Net user has 
+							write access to the appropriate folder.</LI></OL>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; The web.config file is very similar to the application 
 						config file used by the stand-alone DAL Remote Server application.&nbsp; The 
 						main difference is that the "system.runtime.remoting" section contains much 
