@@ -522,7 +522,7 @@ namespace Cybertivity.TunaFish.CodeGen
 
 
 			//	Update all columns that were not updated above; that is those with a default value
-			//and are not nullable.  
+			//and are not nullable.  Do not update it if it has the SQL2k isRowGuid property set
 			if( !( _primaryKey==null)){
 				
 				//if not identity, or if not nullable with def value
@@ -531,7 +531,11 @@ namespace Cybertivity.TunaFish.CodeGen
 					IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
 					bool bHasDefaultValue = (c.DefaultValue!=DBNull.Value);
 					StringBuilder localSb = new StringBuilder();
-					if(! c.IsIdentity & ( bHasDefaultValue & !c.IsNullable) & (GetPkColumnNames() != c.Name) ){					
+					if(! c.IsIdentity & ( bHasDefaultValue & !c.IsNullable) & (GetPkColumnNames() != c.Name) ){		
+						if(c is Sql2kColumnInfo){
+							Sql2kColumnInfo c2k = (Sql2kColumnInfo) c;
+							if(c2k.IsRowGuidCol) continue;
+						}
 						localSb.Append("IF @"+StringUtils.DBTableNameToTitleCase(c.Name)+" IS NOT NULL\r\n");
 						localSb.Append("	BEGIN\r\n");
 						localSb.Append("		UPDATE " + _table.TableName + " "+AddLockingHintForUpdate()+"\r\n");
@@ -702,6 +706,7 @@ namespace Cybertivity.TunaFish.CodeGen
 						if(c is Sql2kColumnInfo){
 							Sql2kColumnInfo c2k = (Sql2kColumnInfo) c;
 							if(c2k.IsComputed) continue;
+							if(c2k.IsRowGuidCol) continue;
 						}
 						if (counter>0) _sb.Append(",\r\n");
 						_sb.Append("	["+c.Name+"]  = @"+StringUtils.DBTableNameToTitleCase(c.Name));
