@@ -277,17 +277,6 @@ namespace Cybertivity.TunaFish.CodeGen {
 			GetPopulateByDatalayerHelper("c1","c2");
 
 			_sb.Append("				c1 = null;\r\n"); 
-
-/*
-			//_sb.Append("				c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
-			_sb.Append("				c2 = _dl." + _tableOptions.ClassName + " (");
-			i = 0;
-			enumKeyColumns.Reset();
-			while(enumKeyColumns.MoveNext()){
-				_sb.Append(",x"+i);
-				i++;
-			}
-			_sb.Append(");\r\n");*/
 			_sb.Append("\r\n");
 
 			enumColumns = _columns.GetEnumerator();
@@ -328,7 +317,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 						_sb.Append("				Assertion.Assert(\r\n");
 						_sb.Append("					\"Populate failed to set the correct value for " 
 							+ StringUtils.DBTableNameToTitleCase(c.Name) + "\", \r\n");
-						_sb.Append("					c2." + StringUtils.DBTableNameToTitleCase(c.Name) + " < DateTime.Now  && c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " >= DateTime.Now.Subtract(new TimeSpan(0,5,0))\r\n");
+						_sb.Append("					c2." + StringUtils.DBTableNameToTitleCase(c.Name) + " < DateTime.Now  && c2." + StringUtils.DBTableNameToTitleCase(c.Name) + " >= DateTime.Now.Subtract(new TimeSpan(0,5,0))\r\n");
 						_sb.Append("					);\r\n");
 					} else if(sColtype=="guid"){
 						_sb.Append("//Skipping Guid column\r\n");
@@ -442,121 +431,6 @@ namespace Cybertivity.TunaFish.CodeGen {
 
 		private static void TODO_DELETEME(){
 
-			
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Populates a new " + _tableName + " manually; then populats from the databse;\r\n");
-			_sb.Append("		/// Each field should have changed. \r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		[Test]\r\n");
-			_sb.Append("		public void CheckPopulatedValues2() {\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
-			_sb.Append("			PopulateMembers(c1,3);\r\n");
-			_sb.Append("			c1.Rowguid = new Guid(\"33333333333333333333333333333312\");\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			\r\n");
-			_sb.Append("			c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Commit reported a successful insert but the  " + _tableOptions.ClassName + " Id was not updated\", \r\n");
-			_sb.Append("				c1." + _tableOptions.ClassName + " Id != -1\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			Assertion.Assert(\"Commit reported a successful insert but the populated flag returns false\", c1.PopulatedFromDatabase==true);\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			c1 = null;\r\n");
-			_sb.Append("			c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for CellPhone\", \r\n");
-			_sb.Append("				c1.CellPhone.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for City\", \r\n");
-			_sb.Append("				c1.City.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for DateOfBirth\", \r\n");
-			_sb.Append("				c1.DateOfBirth.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			/*Assertion.Assert(\r\n");
-			_sb.Append("					\"Populate failed to set the correct value for Datetime\", \r\n");
-			_sb.Append("					c1.Datetime.Trim() == \"2\"\r\n");
-			_sb.Append("					);*/\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for DriverLicNum\", \r\n");
-			_sb.Append("				c1.DriverLicNum.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for DriverLicState\", \r\n");
-			_sb.Append("				c1.DriverLicState.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for FirstName\", \r\n");
-			_sb.Append("				c1.FirstName.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Generation\", \r\n");
-			_sb.Append("				c1.Generation.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Hmphone\", \r\n");
-			_sb.Append("				c1.Hmphone.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for LastName\", \r\n");
-			_sb.Append("				c1.LastName.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for MiddleName\", \r\n");
-			_sb.Append("				c1.MiddleName.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Occupation\", \r\n");
-			_sb.Append("				c1.OtherPhone.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Pager\", \r\n");
-			_sb.Append("				c1.Pager.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Rowguid\", \r\n");
-			_sb.Append("				c1.Rowguid.ToString().Trim() == \"12345678-9012-3456-7890-123456789012\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for SocialNum\", \r\n");
-			_sb.Append("				c1.SocialNum.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for State\", \r\n");
-			_sb.Append("				c1.State.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for StreetDirection\", \r\n");
-			_sb.Append("				c1.StreetDirection.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for StreetNumber\", \r\n");
-			_sb.Append("				c1.StreetNumber.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Suite\", \r\n");
-			_sb.Append("				c1.Suite.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for TransNum\", \r\n");
-			_sb.Append("				c1.TransNum.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			Assertion.Assert(\r\n");
-			_sb.Append("				\"Populate failed to set the correct value for Wkcity\", \r\n");
-			_sb.Append("				c1.Wkcity.Trim() == \"2\"\r\n");
-			_sb.Append("				);\r\n");
-			_sb.Append("			\r\n");
-			_sb.Append("			\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("	\r\n");
-			_sb.Append("\r\n");
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// populate prev, change, update, set null, populate, verify chsnges\r\n");
 			_sb.Append("		/// </summary>\r\n");
@@ -969,30 +843,32 @@ namespace Cybertivity.TunaFish.CodeGen {
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 			while(enumColumns.MoveNext()){
 				IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
-				string sColtype = CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name).ToLower();
-				if(sColtype=="string"){
-					_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = intString;\r\n");
-				}else if( (sColtype=="int16") ||
-					(sColtype=="int32") ||
-					(sColtype=="int64") ||
-					(sColtype=="byte") ){
-					_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Byte) i;\r\n");
-				} else if( (sColtype=="decimal") ||
-					(sColtype=="single") ||
-					(sColtype=="double") ){
-					_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Single) i;\r\n");
-				} else if(sColtype=="boolean"){
-					_sb.Append("			if(i%2==0){\r\n");
-					_sb.Append("				c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = true;\r\n");
-					_sb.Append("			}else{\r\n");
-					_sb.Append("					c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = false;\r\n");
-					_sb.Append("			}\r\n");
-				} else if(sColtype=="datetime"){
-					_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = DateTime.Now;\r\n");
-				} else if(sColtype=="guid"){
-					_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = Guid.NewGuid();\r\n");
-				} else {
-					_sb.Append("			//oops; Unknown type encountered in column " + StringUtils.DBTableNameToTitleCase(c.Name) + ": " + sColtype + "\r\n");
+				if(! c.IsIdentity){
+					string sColtype = CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name).ToLower();
+					if(sColtype=="string"){
+						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = intString;\r\n");
+					}else if( (sColtype=="int16") ||
+						(sColtype=="int32") ||
+						(sColtype=="int64") ||
+						(sColtype=="byte") ){
+						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Byte) i;\r\n");
+					} else if( (sColtype=="decimal") ||
+						(sColtype=="single") ||
+						(sColtype=="double") ){
+						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Single) i;\r\n");
+					} else if(sColtype=="boolean"){
+						_sb.Append("			if(i%2==0){\r\n");
+						_sb.Append("				c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = true;\r\n");
+						_sb.Append("			}else{\r\n");
+						_sb.Append("					c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = false;\r\n");
+						_sb.Append("			}\r\n");
+					} else if(sColtype=="datetime"){
+						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = DateTime.Now;\r\n");
+					} else if(sColtype=="guid"){
+						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = Guid.NewGuid();\r\n");
+					} else {
+						_sb.Append("			//oops; Unknown type encountered in column " + StringUtils.DBTableNameToTitleCase(c.Name) + ": " + sColtype + "\r\n");
+					}
 				}
 
 				/*

@@ -30,7 +30,7 @@
 				_nameSpace = _nameSpace + ".DataLayer";
 				createDirectory(_outdir, _nameSpace);
 				createDirectory(_outdir, _nameSpace);
-				//createDirectory(_outdir, "Tests");
+				createDirectory(_outdir, "Tests");
 				createDirectory(_outdir + "\\" + _nameSpace, "SQL");
 				createDirectory(_outdir + "\\" + _nameSpace + "\\DBObjects\\", "BaseClasses");
 				GenerateBaseClasses(_outdir + _nameSpace  + "\\DBObjects\\BaseClasses\\");
@@ -39,7 +39,7 @@
 				GenerateDataLayerClass(_outdir + _nameSpace + "\\");
 				GenerateDataLayerExceptionClass(_outdir + _nameSpace + "\\");
 				GenerateDBObjectCacheClass(_outdir + _nameSpace + "\\");
-				//GenerateTestClasses(_outdir + "Tests");
+				GenerateTestClasses(_outdir + "Tests");
 				GenerateSql(_outdir + _nameSpace + "\\SQL");
 			}
 
