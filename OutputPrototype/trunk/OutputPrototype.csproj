@@ -127,7 +127,22 @@
                     BuildAction = "Compile"
                 />
                 <File
+                    RelPath = "DBObjects\Bankruptcy.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\BankruptcyCollection.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
                     RelPath = "DBObjects\BaseClasses\AddressBase.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\BaseClasses\BankruptcyBase.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
