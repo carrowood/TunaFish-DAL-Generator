@@ -27,9 +27,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OutputPrototypeTest", "Outp
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApplication1", "ConsoleApplication1\ConsoleApplication1.csproj", "{8B94649E-0EE2-4BFF-94B9-AD48900AED43}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SourceCodeControl) = preSolution
-		SccNumberOfProjects = 8
+		SccNumberOfProjects = 9
 		SccProjectName0 = \u0022$/DotNet/TunaFish\u0022,\u0020UUKAAAAA
 		SccLocalPath0 = .
 		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
@@ -63,6 +67,10 @@ Global
 		SccLocalPath7 = .
 		CanCheckoutShared = false
 		SccProjectFilePathRelativizedFromConnection7 = OutputPrototypeTest\\
+		SccProjectUniqueName8 = ConsoleApplication1\\ConsoleApplication1.csproj
+		SccLocalPath8 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection8 = ConsoleApplication1\\
 	EndGlobalSection
 	GlobalSection(SolutionConfiguration) = preSolution
 		Debug = Debug
@@ -97,6 +105,10 @@ Global
 		{E6232D10-110E-443A-B010-BB8B163A149B}.Debug.Build.0 = Debug|.NET
 		{E6232D10-110E-443A-B010-BB8B163A149B}.Release.ActiveCfg = Release|.NET
 		{E6232D10-110E-443A-B010-BB8B163A149B}.Release.Build.0 = Release|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Debug.ActiveCfg = Debug|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Debug.Build.0 = Debug|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Release.ActiveCfg = Release|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Release.Build.0 = Release|.NET
 	EndGlobalSection
 	GlobalSection(SolutionItems) = postSolution
 		Cybertivity.TunaFish.snk = Cybertivity.TunaFish.snk
