@@ -384,7 +384,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("using NUnit.Framework;\r\n");
 			_sb.Append("using " + _nameSpace + ".DBObjects;\r\n");
 			_sb.Append("using " + _nameSpace + ";\r\n");
-			_sb.Append("using Cybertivity.CacheLib;\r\n");
+			//_sb.Append("using Cybertivity.CacheLib;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("namespace " + _nameSpace + "{\r\n");
 			_sb.Append("\r\n");
