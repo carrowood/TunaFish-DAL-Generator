@@ -88,24 +88,9 @@
                     HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.Windows.Forms.dll"
                 />
                 <Reference
-                    Name = "System.XML"
-                    AssemblyName = "System.Xml"
-                    HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.XML.dll"
-                />
-                <Reference
                     Name = "Cybertivity.Data"
                     Project = "{B8F7989F-4358-4A00-A170-494799F1924A}"
                     Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
-                />
-                <Reference
-                    Name = "Xceed.Grid"
-                    AssemblyName = "Xceed.Grid"
-                    HintPath = "..\..\..\..\Program Files\Xceed Components\Xceed Grid for .NET 1.1\Bin\v1.1.100.0\Xceed.Grid.dll"
-                />
-                <Reference
-                    Name = "log4net"
-                    AssemblyName = "log4net"
-                    HintPath = "_deps\log4net.dll"
                 />
                 <Reference
                     Name = "Cybertivity.TunaFish.Common"
@@ -131,11 +116,6 @@
                 />
                 <File
                     RelPath = "DirectoryDialog.cs"
-                    SubType = "Code"
-                    BuildAction = "Compile"
-                />
-                <File
-                    RelPath = "LibLog.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
