@@ -17,9 +17,16 @@ namespace Cybertivity.Remote.InterfaceLib {
 		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
 		private static string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
 		private static CacheManager _cacheManager = CacheManager.GetInstance();
+		private static bool _isConfigured = false;
 		#endregion Local Members
 
 		public DBHelper(){
+			if(!_isConfigured){
+				//for running under IIS
+				log4net.Config.DOMConfigurator.Configure();
+				_isConfigured = true;
+			}
+
 			CacheConfig.EnableUserCacheConfiguration=true;  //we are on the server side so this is ok
 			_log.Info("Created new DBHelper");
 		}
