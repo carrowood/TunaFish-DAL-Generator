@@ -33,6 +33,7 @@ namespace Cybertivity.CacheLib {
 		private CacheConfiguration(string cachedObjectName) {
 			if( ! _cacheInitialized){
 				//these settings are for the cache of "CacheConfiguration" objects
+				//which are defined in the app.config file.
 				//they have nothing to do with the above member variables
 				//TODO: Make these configurable in the config file too
 				_localCache.Enabled = true;

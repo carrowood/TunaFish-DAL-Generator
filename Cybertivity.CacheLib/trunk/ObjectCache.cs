@@ -590,10 +590,10 @@ namespace Cybertivity.CacheLib
 		}
 
 		/// <summary>
-		/// The maximum number of items to cache. Set to 0 for unlimited.  If unlimited, 
+		/// The maximum number of items to cache for this class. Set to 0 for unlimited.  If unlimited, 
 		/// then "Popular Caching" is disabled since it makes no sense.  Also, if you
 		/// are lowering this value and the queue is full, some items will be removed from 
-		/// the queue.  Which items are removed depends on the "usePopualrCaching" setting.
+		/// the queue.  Which items are removed depends on the "usePopularCaching" setting.
 		/// </summary>
 		public int MaxItems {
 			get {
