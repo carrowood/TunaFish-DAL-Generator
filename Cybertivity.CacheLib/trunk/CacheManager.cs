@@ -3,7 +3,12 @@ using System.Collections;
 
 namespace Cybertivity.CacheLib {
 	/// <summary>
-	/// This class maintains a collection of caches, one cache for each classtype.
+	/// This class maintains a collection of caches, one cache for each 
+	/// classtype.  It is not used in the CacheLib itself but is present 
+	/// for code using the CacheLib.
+	/// 
+	/// For metrics (WMI) to work, you must use this class and NOT use the
+	/// ObjectCache directly.
 	/// </summary>
 	public class CacheManager {
 		private static CacheManager instance = null;
@@ -20,12 +25,16 @@ namespace Cybertivity.CacheLib {
 		/// Singleton patteren; may not be thread safe!
 		/// </summary>
 		/// <returns>An instance of the CacheManager;  If one already exists it is returned instead of creating a new one.</returns>
-		public static CacheManager getCacheManager(){
+		public static CacheManager GetInstance(){
 			if(instance==null){
 				return new CacheManager();
 			}else{
 				return instance;
 			}
+		}
+
+		internal ObjectCache GetCache(ICachedObject cacheType){
+			return GetClassCache(cacheType);
 		}
 
 		/// <summary>
@@ -40,24 +49,51 @@ namespace Cybertivity.CacheLib {
 		///			ObjectCache.ADDED_TO_CACHE_FAILED
 		///			ObjectCache.ALREADY_IN_CACHE
 		///	</returns>
-		public int cache(ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
-			return objCache.cache(obj.getCacheKey(), obj);
+		public CacheResultCode Cache(ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
+			CacheResultCode result = objCache.Cache(obj.GetCacheKey(), obj);
+			if(result==CacheResultCode.ADDED_TO_CACHE_OK){
+				CounterManager.IncrementNumberCached(obj.GetType().Name.ToString());
+			}else if(result==CacheResultCode.ADDED_TO_CACHE_FAIL){
+				CounterManager.IncrementNumberRequestsDeclined(obj.GetType().Name.ToString());
+			}else if(result==CacheResultCode.ALREADY_IN_CACHE){
+				CounterManager.IncrementNumberUpdates(obj.GetType().Name.ToString());
+			}
+			return result;
+		}
+
+		public CacheResultCode Cache(object key, ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
+			CacheResultCode result = objCache.Cache(key, obj);
+			if(result==CacheResultCode.ADDED_TO_CACHE_OK){
+				CounterManager.IncrementNumberCached(obj.GetType().Name.ToString());
+			}else if(result==CacheResultCode.ADDED_TO_CACHE_FAIL){
+				CounterManager.IncrementNumberRequestsDeclined(obj.GetType().Name.ToString());
+			}else if(result==CacheResultCode.ALREADY_IN_CACHE){
+				CounterManager.IncrementNumberUpdates(obj.GetType().Name.ToString());
+			}
+			return result;
 		}
 
 		/// <summary>
 		/// Returns the appropriate cache for this ICachedObject.  If one does not exist
-		/// it is created (using the ICachedObject getCacheObjectType as a key in the collection of
+		/// it is created (using the ICachedObject GetObjectType as a key in the collection of
 		/// caches) and returned.
 		/// </summary>
 		/// <param name="obj"></param>
-		private ObjectCache getCache(ICachedObject obj){
-			ObjectCache objCache = (ObjectCache) caches[obj.getCacheObjectType()];
+		private ObjectCache GetClassCache(ICachedObject obj){
+			ObjectCache objCache = (ObjectCache) caches[obj.GetCacheObjectType()];
 			if(objCache==null){
 				objCache = new ObjectCache();
-				caches.Add(obj.getCacheObjectType(),objCache);
+				caches.Add(obj.GetCacheObjectType(),objCache);
+				CounterManager.IncrementTotalCacheInstances();
 			}
 			return objCache;
+		}
+
+		public CacheMetrics GetMetrics(ICachedObject obj){
+			ObjectCache objCache = (ObjectCache) caches[obj.GetCacheObjectType()];
+			return new CacheMetrics(objCache);
 		}
 
 		/// <summary>
@@ -65,9 +101,10 @@ namespace Cybertivity.CacheLib {
 		/// </summary>
 		/// <param name="resetQueryCounts">Whether to reset the number of queries per object</param>
 		/// <param name="resetNumCacheHits">Whether to reset the total number of hits to zero.</param>
-		public void flushCache(ICachedObject obj, bool resetQueryCounts, bool resetNumCacheHits){
-			ObjectCache objCache = getCache(obj);
-			objCache.flush(resetQueryCounts,resetNumCacheHits);
+		public void FlushCache(ICachedObject obj, bool resetQueryCounts, bool resetNumCacheHits){
+			ObjectCache objCache = GetClassCache(obj);
+			objCache.Flush(resetQueryCounts,resetNumCacheHits);
+			CounterManager.IncrementNumberFlushes(obj.GetType().Name.ToString());
 		}
 
 		/// <summary>
@@ -75,9 +112,10 @@ namespace Cybertivity.CacheLib {
 		/// from the appropriate cache.
 		/// The total number of hits is NOT reset.
 		/// </summary>
-		public void flushCache(ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
-			objCache.flush();
+		public void FlushCache(ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
+			objCache.Flush();
+			CounterManager.IncrementNumberFlushes(obj.GetType().Name.ToString());
 		}
 
 		/// <summary>
@@ -87,9 +125,20 @@ namespace Cybertivity.CacheLib {
 		/// <param name="scoredLoan"></param>
 		/// <param name="connectionString"></param>
 		/// <returns></returns>
-		public ICachedObject queryCache(ICachedObject obj, object key){
-			ObjectCache objCache = getCache(obj);
-			return (ICachedObject) objCache.queryCache(key);
+		public ICachedObject QueryCache(ICachedObject obj, object key){	
+			ObjectCache objCache = GetClassCache(obj);
+
+			if(objCache.Enabled) CounterManager.IncrementNumberQueries(obj.GetType().Name.ToString());
+			bool isHit = false;  
+			ICachedObject objReturned = (ICachedObject) objCache.QueryCache(key, out isHit);
+
+			if(isHit){
+				CounterManager.IncrementNumberHits(obj.GetType().Name.ToString());
+			}else{
+				CounterManager.IncrementNumberMisses(obj.GetType().Name.ToString());
+			}
+
+			return objReturned;
 		}
 
 		
@@ -99,9 +148,9 @@ namespace Cybertivity.CacheLib {
 		/// </summary>
 		/// <param name="int"></param>
 		/// <returns></returns>
-		public long findNumberOfCacheQueries(ICachedObject obj, object key){
-			ObjectCache objCache = getCache(obj);
-			return objCache.findNumberOfQueries(key);
+		public long FindNumberOfCacheQueries(ICachedObject obj, object key){
+			ObjectCache objCache = GetClassCache(obj);
+			return objCache.FindNumberOfQueries(key);
 		}
 
 
@@ -110,7 +159,7 @@ namespace Cybertivity.CacheLib {
 		/// class, i.e. - everything queried across all caches
 		/// </summary>
 		public long NumQueriesTotal(ICachedObject obj) {
-			ObjectCache objCache = getCache(obj);
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.NumQueriesTotal;
 		}
 
@@ -118,32 +167,38 @@ namespace Cybertivity.CacheLib {
 		/// Removes the ICachedObject specified by the key provided from the appropriate cache
 		/// </summary>
 		/// <param name="int"></param>
-		public void removeFromCache(ICachedObject obj, object key){
-			ObjectCache objCache = getCache(obj);
-			objCache.removeFromCache( key);
+		public void RemoveFromCache(ICachedObject obj, object key){
+			ObjectCache objCache = GetClassCache(obj);
+			CacheResultCode result = objCache.RemoveFromCache( key);
+			if(result==CacheResultCode.REMOVE_SUCCESS){
+				CounterManager.IncrementNumberRemovals(obj.GetType().Name.ToString());
+			}
 		}
 
 		/// <summary>
 		/// Removes this instance of an ICachedObject from the appropriate cache
 		/// </summary>
-		public void removeFromCache(ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
-			objCache.removeFromCache(obj.getCacheKey());
-		}
+		public void RemoveFromCache(ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
+			CacheResultCode result = objCache.RemoveFromCache(obj.GetCacheKey());
+			if(result==CacheResultCode.REMOVE_SUCCESS){
+				CounterManager.IncrementNumberRemovals(obj.GetType().Name.ToString());
+			}
+	}
 
 		/// <summary>
 		/// Returns the number of queries for a this instance of a ICachedObject.
 		/// </summary>
-		public long cacheTimesQueried(ICachedObject obj, object key) {
-			ObjectCache objCache = getCache(obj);
-			return objCache.findNumberOfQueries(key);
+		public long CacheTimesQueried(ICachedObject obj, object key) {
+			ObjectCache objCache = GetClassCache(obj);
+			return objCache.FindNumberOfQueries(key);
 		}
 
 		/// <summary>
 		/// Specifies whether or not caching is enabled for the appropriate cache
 		/// </summary>
-		public void setEnableCaching(ICachedObject obj, bool enabled)  {
-			ObjectCache objCache = getCache(obj);
+		public void SetEnabled(ICachedObject obj, bool enabled)  {
+			ObjectCache objCache = GetClassCache(obj);
 			objCache.Enabled = enabled;
 		}
 
@@ -153,8 +208,8 @@ namespace Cybertivity.CacheLib {
 		/// <param name="obj"></param>
 		/// <param name="enabled"></param>
 		/// <returns></returns>
-		public bool getEnableCaching(ICachedObject obj, bool enabled)  {
-			ObjectCache objCache = getCache(obj);
+		public bool GetEnabled(ICachedObject obj)  {
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.Enabled;
 		}
 
@@ -162,34 +217,53 @@ namespace Cybertivity.CacheLib {
 		//// The number of minutes an item will remain in the appropriate cache without 
 		//// any requests for it. 
 		/// </summary>
-		public int getCacheUnusedThreshold(ICachedObject obj) {
-			ObjectCache objCache = getCache(obj);
+		public int GetUnusedThreshold(ICachedObject obj) {
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.UnusedThreshold;
 		}
+
+		/// <summary>
+		//// The maximum number of minutes an item will remain in the appropriate cache 
+		//// regardless of all other factors. Set to 0 for unlimited.
+		/// </summary>
+		public int GetMaxLife(ICachedObject obj) {
+			ObjectCache objCache = GetClassCache(obj);
+			return objCache.MaxLife;
+		}
+
 
 		/// <summary>
 		//// The number of minutes an item will remain in the appropriate cache without 
 		//// any requests for it. Set to 0 for unlimited.
 		/// </summary>
-		public void setCacheUnusedThreshold(ICachedObject obj, int minutes) {
-			ObjectCache objCache = getCache(obj);
+		public void SetUnusedThreshold(ICachedObject obj, int minutes) {
+			ObjectCache objCache = GetClassCache(obj);
 			objCache.UnusedThreshold=minutes;
+		}
+
+		/// <summary>
+		//// The maximum number of minutes an item will remain in the appropriate cache 
+		//// regardless of all other factors. Set to 0 for unlimited.
+		/// </summary>
+		public void SetMaxLife(ICachedObject obj, int minutes) {
+			ObjectCache objCache = GetClassCache(obj);
+			objCache.MaxLife=minutes;
 		}
 
 		/// <summary>
 		/// Returns the number of instances of this class currently in the appropriate 
 		/// cache belonging to this class
 		/// </summary>
-		public long getCacheCount(ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
+		public long GetCount(ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.Count; 
 		}
 		
 		/// <summary>
 		/// Returns the number of instances of ALL classes currently in all caches
 		/// </summary>
-		public long getCacheCountAll(ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
+		public long GetCountAll(ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.CountTotal; 
 		}
 
@@ -198,8 +272,8 @@ namespace Cybertivity.CacheLib {
 		/// If false, then the items in the cache are simply the last n items queried
 		/// requested that were not cached.
 		/// </summary>
-		public bool getCacheUsePopularCaching(ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
+		public bool GetUsePopularCaching(ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.UsePopularCaching; 
 		}
 
@@ -208,16 +282,16 @@ namespace Cybertivity.CacheLib {
 		/// If false, then the items in the cache are simply the last n items queried
 		/// requested that were not cached.
 		/// </summary>
-		public void setCacheUsePopularCaching(ICachedObject obj, bool usePopularCaching){
-			ObjectCache objCache = getCache(obj);
+		public void SetUsePopularCaching(ICachedObject obj, bool usePopularCaching){
+			ObjectCache objCache = GetClassCache(obj);
 			objCache.UsePopularCaching = usePopularCaching; 
 		}
 
 		/// <summary>
 		/// The maximum number of items to cache. 0 is unlimited. 
 		/// </summary>
-		public int getCacheMaxItems (ICachedObject obj){
-			ObjectCache objCache = getCache(obj);
+		public int GetMaxItems (ICachedObject obj){
+			ObjectCache objCache = GetClassCache(obj);
 			return objCache.MaxItems; 
 		}
 
@@ -227,8 +301,8 @@ namespace Cybertivity.CacheLib {
 		/// are lowering this value and the queue is full, some items will be removed from 
 		/// the queue.  Which items are removed depends on the "usePopualrCaching" setting.
 		/// </summary>
-		public void setCacheMaxItems (ICachedObject obj, int maxItems){
-			ObjectCache objCache = getCache(obj);
+		public void SetMaxItems (ICachedObject obj, int maxItems){
+			ObjectCache objCache = GetClassCache(obj);
 			objCache.MaxItems = maxItems;
 		}
 	}

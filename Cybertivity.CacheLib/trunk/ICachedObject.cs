@@ -12,14 +12,14 @@ namespace Cybertivity.CacheLib
 		/// Returns the name of the class;  i.e. a Merchant class would return "merchant" (case insensitive)
 		/// </summary>
 		/// <returns></returns>
-		string getCacheObjectType();
+		string GetCacheObjectType();
 
 		/// <summary>
 		/// Returns a key to reference the cached item.  This MUST be unique for all objects of this type;
 		/// For example, a Customer class might return the CustomerID here.
 		/// </summary>
 		/// <returns></returns>
-		object getCacheKey();
+		object GetCacheKey();
 
 	}
 }

@@ -86,7 +86,7 @@ namespace Cybertivity.CacheLib {
 					}
 
 					//add to cache
-					_localCache.cache(_cachedObjectName,this);
+					_localCache.Cache(_cachedObjectName,this);
 				}
 			}catch(ConfigurationException ce){
 				throw new CacheLibException("Error while trying to read the \""+_cachedObjectName+"\" " +
@@ -122,7 +122,8 @@ namespace Cybertivity.CacheLib {
 
 		public static CacheConfiguration GetInstance(string cachedObjectName) {
 			//get from cache if it exists
-			CacheConfiguration cp = (CacheConfiguration) _localCache.queryCache(cachedObjectName);
+			bool isHit = false;
+			CacheConfiguration cp = (CacheConfiguration) _localCache.QueryCache(cachedObjectName, out isHit);
 			if(cp==null){
 				cp = new CacheConfiguration(cachedObjectName);
 			}
@@ -233,7 +234,7 @@ namespace Cybertivity.CacheLib {
 		/// Returns "Cybertivity.CacheLib.CacheConfiguration"
 		/// </summary>
 		/// <returns></returns>
-		public string getCacheObjectType(){
+		public string GetCacheObjectType(){
 			return this.GetType().ToString();
 		}
 
@@ -241,7 +242,7 @@ namespace Cybertivity.CacheLib {
 		/// Returns the name of the class for whom it is storing config information
 		/// </summary>
 		/// <returns></returns>
-		public object getCacheKey(){
+		public object GetCacheKey(){
 			return _cachedObjectName;
 		}
 

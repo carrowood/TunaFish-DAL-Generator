@@ -108,6 +108,16 @@
                     BuildAction = "Compile"
                 />
                 <File
+                    RelPath = "CacheMetrics.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CounterManager.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
                     RelPath = "ICachedObject.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
@@ -116,6 +126,10 @@
                     RelPath = "ObjectCache.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "todo.txt"
+                    BuildAction = "Content"
                 />
             </Include>
         </Files>

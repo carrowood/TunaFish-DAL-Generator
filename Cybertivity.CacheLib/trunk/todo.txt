@@ -1,2 +1,44 @@
--- can we make the cached objects references instead of copies?  ..no, i dont we should
+-- the cached objects are actually references to the object.  This reference prevents it from being GC'ed.  Does this open up other problems?
 -- Add metrics! per cache and total?
+-- keep track of size in cache in metrics
+
+Metrics
+--------
+Cache Total
+- Total cache instances xx
+- Total objects cached
+- total hits
+- total misses
+- total queries
+- total flushes
+- total removals
+- hits/min
+- misses/min
+- queries/min
+- removals/min
+- hit %
+
+
+(Class) Cache
+- Total objects cached
+- total hits
+- total misses
+- total queries
+- total removals
+- total flushes
+- hits/min
+- misses/min
+- queries/min
+- removals/min
+- hit %
+
+
+
+-- metrics EXPLAIN?
+
+-- metrics configuarable via XML?
+<MetricsConfig>
+	<add key="CacheTotalsEnabled" value="1" />
+	<add key="ClassCachesEnabled" value="0" />
+	<add key="AddressCacheMetricsEnabled" value="1" />
+</MetricsConfig>
