@@ -122,12 +122,20 @@
                     BuildAction = "Compile"
                 />
                 <File
+                    RelPath = "DALRemoteServerGuide.html"
+                    BuildAction = "Content"
+                />
+                <File
                     RelPath = "dotfuscate.xml"
                     BuildAction = "Content"
                 />
                 <File
                     RelPath = "project.ndoc"
                     BuildAction = "None"
+                />
+                <File
+                    RelPath = "web.config"
+                    BuildAction = "Content"
                 />
             </Include>
         </Files>
