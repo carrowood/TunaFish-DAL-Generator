@@ -738,7 +738,7 @@ namespace Teletrack.Common.DataLayer{
 		public void Collections() {
 			//AddressCollection col = new AddressCollection();
 
-			SqlCommand com = new SqlCommand("select top 10 * from address",_dl.Connection);
+			SqlCommand com = new SqlCommand("select top 10 * from address",new SqlConnection(_dl.ConnectionString));
 			AddressCollection col = AddressCollection.GetBySqlCommand(com, _dl);
 
 			Assertion.Assert("The collection failed to populate 10 rows.  Is the table empty?  Returned: " + col.Count, col.Count>0);
