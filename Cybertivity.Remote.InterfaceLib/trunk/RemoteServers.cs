@@ -429,7 +429,13 @@ namespace Cybertivity.Remote.InterfaceLib
 			}
 		}
 
+		/// <summary>
+		/// If AllowUserConfiguration is true then this reads the applications configuration file
+		/// for a section called Remote Servers and creates the specified remote servers
+		/// </summary>
+		/// <returns></returns>
 		public  object ReadRemoteServers(){
+			if (!_allowUserConfiguration) return;
 			XmlDocument doc = new XmlDocument();
 			doc.Load(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile);
 			XmlNodeList nodes  = doc.GetElementsByTagName("RemoteServers");
