@@ -33,8 +33,44 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
+        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
+        "OwnerKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
+        "OwnerKey" = "8:_B4B6E19486CF0809AFF91A32F4045027"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
+        "OwnerKey" = "8:_9CB964306B196EDB543A3E59A4D4AB33"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_9CB964306B196EDB543A3E59A4D4AB33"
+        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_9CB964306B196EDB543A3E59A4D4AB33"
+        "OwnerKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -51,14 +87,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_CF5C1FB9D5AE4E43B0A7353E057DDFB4"
-        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
+        "MsmKey" = "8:_B4B6E19486CF0809AFF91A32F4045027"
+        "OwnerKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_CF5C1FB9D5AE4E43B0A7353E057DDFB4"
-        "OwnerKey" = "8:_B4B6E19486CF0809AFF91A32F4045027"
+        "MsmKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
+        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
         "MsmSig" = "8:_UNDEFINED"
         }
     }
@@ -166,6 +202,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_9CB964306B196EDB543A3E59A4D4AB33"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.1.40468, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+                "ScatterAssemblies"
+                {
+                    "_9CB964306B196EDB543A3E59A4D4AB33"
+                    {
+                    "Name" = "8:Cybertivity.CacheLib.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:Cybertivity.CacheLib.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_B1DC41F90CB646409E90CB04C8A9B3F4"
             {
             "SourcePath" = "8:..\\..\\Cybertivity.Remote.Server\\trunk\\DALRemoteServerGuide.html"
@@ -200,6 +267,37 @@
                     }
                 }
             "SourcePath" = "8:log4net.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_F59D920BF1023C9708EDD43C2939C7D4"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.1.1845.40505, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+                "ScatterAssemblies"
+                {
+                    "_F59D920BF1023C9708EDD43C2939C7D4"
+                    {
+                    "Name" = "8:Cybertivity.Remote.InterfaceLib.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:Cybertivity.Remote.InterfaceLib.dll"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
@@ -306,10 +404,10 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:DAL RemoteServer"
         "ProductCode" = "8:{D5CF9EA5-4A34-4267-B95C-4D172142CD7C}"
-        "PackageCode" = "8:{5C2A1128-445A-4D27-9C1A-6751F22BAAA0}"
+        "PackageCode" = "8:{F9C5F332-93CB-40EC-8DE2-0E19DC19FD12}"
         "UpgradeCode" = "8:{A4EC8D09-79E9-4F2E-85BA-AC13C6EC933B}"
         "RestartWWWService" = "11:FALSE"
-        "RemovePreviousVersions" = "11:FALSE"
+        "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "ProductVersion" = "8:1.1.1"
         "Manufacturer" = "8:Cybertivity"
@@ -859,7 +957,7 @@
         }
         "MergeModule"
         {
-            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_CF5C1FB9D5AE4E43B0A7353E057DDFB4"
+            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_74687F15E13942D9B89D2465A5517FD9"
             {
             "UseDynamicProperties" = "11:TRUE"
             "IsDependency" = "11:TRUE"
