@@ -102,6 +102,11 @@
                     AssemblyName = "Cybertivity.TunaFish.Project"
                     HintPath = "_deps\Cybertivity.TunaFish.Project.dll"
                 />
+                <Reference
+                    Name = "Cybertivity.CacheLib"
+                    Project = "{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}"
+                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
+                />
             </References>
         </Build>
         <Files>
