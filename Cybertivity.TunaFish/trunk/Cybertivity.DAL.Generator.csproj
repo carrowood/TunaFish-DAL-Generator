@@ -4,9 +4,6 @@
         ProductVersion = "7.10.3077"
         SchemaVersion = "2.0"
         ProjectGuid = "{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}"
-        SccProjectName = '"$/DotNet/TunaFish/Cybertivity.TunaFish", QWKAAAAA'
-        SccLocalPath = "."
-        SccProvider = "MSSCCI:Microsoft Visual SourceSafe"
     >
         <Build>
             <Settings
@@ -20,7 +17,7 @@
                 DelaySign = "false"
                 OutputType = "WinExe"
                 PreBuildEvent = ""
-                PostBuildEvent = 'if not "$(ConfigurationName)"=="Release" goto :Debug&#xd;&#xa;&#xd;&#xa;rem *** Build Docs from XML ***&#xd;&#xa;NDocConsole -documenter="VS.NET 2003" -project=$(ProjectDir)project.ndoc&#xd;&#xa;NDocConsole -documenter=MSDN -project=$(ProjectDir)project.ndoc&#xd;&#xa;&#xd;&#xa;rem *** Disable Strong-Name validation for the output ***&#xd;&#xa;sn -Vr "$(TargetPath)"&#xd;&#xa;&#xd;&#xa;rem *** Dotfuscate the output ***&#xd;&#xa;"$(DevEnvDir)..\..\PreEmptive Solutions\Dotfuscator Community Edition\dotfuscator" /q "$(ProjectDir)dotfuscate.xml"&#xd;&#xa;&#xd;&#xa;rem *** XCopy the dotfuscated file over the original output ***&#xd;&#xa;xcopy "$(ProjectDir)obj\Release\obsfucated\$(TargetFileName)" "$(TargetDir)" /Y&#xd;&#xa;&#xd;&#xa;rem *** Re-enable Strong-Name validation for the output ***&#xd;&#xa;sn -Vu "$(TargetPath)"&#xd;&#xa;&#xd;&#xa;rem *** Re-sign (sign) the dotfuscated file using the strong-name key***&#xd;&#xa;sn -R "$(TargetPath)" "$(ProjectDir)..\Cybertivity.DAL.snk"&#xd;&#xa;&#xd;&#xa;goto :finish&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;:Debug&#xd;&#xa;if not "$(ConfigurationName)"=="Debug" goto :finish&#xd;&#xa;REM  ** Nothing to do **&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;:finish&#xd;&#xa;&#xd;&#xa;'
+                PostBuildEvent = 'if not "$(ConfigurationName)"=="Release" goto :Debug&#xd;&#xa;&#xd;&#xa;rem *** Build Docs from XML ***&#xd;&#xa;NDocConsole -documenter="VS.NET 2003" -project=$(ProjectDir)project.ndoc&#xd;&#xa;NDocConsole -documenter=MSDN -project=$(ProjectDir)project.ndoc&#xd;&#xa;&#xd;&#xa;rem *** Disable Strong-Name validation for the output ***&#xd;&#xa;sn -Vr "$(TargetPath)"&#xd;&#xa;&#xd;&#xa;rem *** Dotfuscate the output ***&#xd;&#xa;"$(DevEnvDir)..\..\PreEmptive Solutions\Dotfuscator Community Edition\dotfuscator" /q "$(ProjectDir)dotfuscate.xml"&#xd;&#xa;&#xd;&#xa;rem *** XCopy the dotfuscated file over the original output ***&#xd;&#xa;xcopy "$(ProjectDir)obj\Release\obsfucated\$(TargetFileName)" "$(TargetDir)" /Y&#xd;&#xa;&#xd;&#xa;rem *** Re-enable Strong-Name validation for the output ***&#xd;&#xa;sn -Vu "$(TargetPath)"&#xd;&#xa;&#xd;&#xa;rem *** Re-sign (sign) the dotfuscated file using the strong-name key***&#xd;&#xa;sn -R "$(TargetPath)" "$(SolutionDir)\Cybertivity.DAL.snk"&#xd;&#xa;&#xd;&#xa;goto :finish&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;:Debug&#xd;&#xa;if not "$(ConfigurationName)"=="Debug" goto :finish&#xd;&#xa;REM  ** Nothing to do **&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;:finish&#xd;&#xa;&#xd;&#xa;'
                 RootNamespace = "Cybertivity.DAL.Generator"
                 RunPostBuildEvent = "OnOutputUpdated"
                 StartupObject = ""
@@ -86,16 +83,6 @@
                     Name = "System.Windows.Forms"
                     AssemblyName = "System.Windows.Forms"
                     HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.Windows.Forms.dll"
-                />
-                <Reference
-                    Name = "Cybertivity.Data"
-                    Project = "{B8F7989F-4358-4A00-A170-494799F1924A}"
-                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
-                />
-                <Reference
-                    Name = "Cybertivity.TunaFish.Common"
-                    Project = "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
-                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
                 />
                 <Reference
                     Name = "Cybertivity.CacheLib"
