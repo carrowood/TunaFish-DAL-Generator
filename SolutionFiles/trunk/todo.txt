@@ -2,7 +2,7 @@
 CacheLib
 -- can we make the cached objects references instead of 
 	copies?  ..no, i dont we should
--- Add metrics! per cache and total?
+-- Finish the test classes
 
 TunaFish / Output
 -- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
