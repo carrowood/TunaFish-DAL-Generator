@@ -91,9 +91,9 @@ namespace Cybertivity.CacheLib {
 			return objCache;
 		}
 
-		public CacheMetrics GetMetrics(ICachedObject obj){
+		public CacheStatistics GetStatistics(ICachedObject obj){
 			ObjectCache objCache = (ObjectCache) caches[obj.GetCacheObjectType()];
-			return new CacheMetrics(objCache);
+			return objCache.CacheStatistics;
 		}
 
 		/// <summary>
@@ -158,9 +158,8 @@ namespace Cybertivity.CacheLib {
 		/// Returns the number of queries for all instances of the ObjectCache 
 		/// class, i.e. - everything queried across all caches
 		/// </summary>
-		public long NumQueriesTotal(ICachedObject obj) {
-			ObjectCache objCache = GetClassCache(obj);
-			return objCache.NumQueriesTotal;
+		public long NumQueriesTotal( ) {
+			return CacheStatistics.NumQueriesTotal;
 		}
 
 		/// <summary>
@@ -256,15 +255,14 @@ namespace Cybertivity.CacheLib {
 		/// </summary>
 		public long GetCount(ICachedObject obj){
 			ObjectCache objCache = GetClassCache(obj);
-			return objCache.Count; 
+			return objCache.CacheStatistics.Count; 
 		}
 		
 		/// <summary>
 		/// Returns the number of instances of ALL classes currently in all caches
 		/// </summary>
-		public long GetCountAll(ICachedObject obj){
-			ObjectCache objCache = GetClassCache(obj);
-			return objCache.CountTotal; 
+		public long GetCountAll(){
+			return CacheStatistics.CountTotal; 
 		}
 
 		/// <summary>

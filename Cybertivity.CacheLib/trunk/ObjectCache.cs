@@ -23,52 +23,49 @@ namespace Cybertivity.CacheLib
 	public class ObjectCache
 	{
 		#region Members
-		private int unusedThreshold = 5; //minutes
-		private int maxLife = 5;  //minutes
-		private int maxItems = 50;
-		private bool enabled = true;
-		private bool usePopularCaching = true;
-		private Hashtable cacheTable = new Hashtable(50);
-		private Hashtable lastQueryTimePerKey = new Hashtable(50);
-		private Hashtable lastHitTimePerKey = new Hashtable(50);
-		private Hashtable numQueriesPerKey = new Hashtable(50);
-		private Hashtable timeCached = new Hashtable(50);
-		private long numQueries = 0;
-		private static long numQueriesTotal = 0;
-		private static long countTotal = 0;
-		private long numberCacheHits = 0;
-		private static long numberCacheHitsTotal = 0;
+		private int _unusedThreshold = 5; //minutes
+		private int _maxLife = 5;  //minutes
+		private int _maxItems = 50;
+		private bool _enabled = true;
+		private bool _usePopularCaching = true;
+		private Hashtable _cacheTable = new Hashtable(50);
+		private Hashtable _lastQueryTimePerKey = new Hashtable(50);
+		private Hashtable _lastHitTimePerKey = new Hashtable(50);
+		private Hashtable _numQueriesPerKey = new Hashtable(50);
+		private Hashtable _timeCached = new Hashtable(50);
+
+		private CacheStatistics _statistics = new CacheStatistics();
 		#endregion Members
 		
 		
 		#region Constructors
-		/// <summary>
-		/// Creates a new ObjectCache
-		/// </summary>
-		/// <param name="unusedThreshold">The number of minutes an item will remain in 
-		/// cache without any requests for it. Set to 0 for unlimited.</param>
-		/// <param name="maxItemsArg">The maximum number of items to cache. Set 
-		/// to 0 for unlimited.</param>
-		/// <param name="enablePriorityCachingArg">If true, the items in this cache 
-		/// are the n most requested items over the last x minutes.  If false, then 
-		/// the items in the cache are simply the last n items requested that were 
-		/// not cached.</param>
-		public ObjectCache(int unusedThresholdArg, int maxItemsArg, bool usePopularCachingArg)
-		{
-			unusedThreshold = unusedThresholdArg;
-			maxItems = maxItemsArg;
-			usePopularCaching = usePopularCachingArg;
-		}
-
-		/// <summary>
-		/// Constucts a new ObjectCache using default values for everything except whether
-		/// it uses Popular Caching
-		/// </summary>
-		/// <param name="usePopularCachingArg"></param>
-		public ObjectCache(bool usePopularCachingArg)
-		{
-			usePopularCaching = usePopularCachingArg;
-		}
+//		/// <summary>
+//		/// Creates a new ObjectCache
+//		/// </summary>
+//		/// <param name="unusedThreshold">The number of minutes an item will remain in 
+//		/// cache without any requests for it. Set to 0 for unlimited.</param>
+//		/// <param name="maxItemsArg">The maximum number of items to cache. Set 
+//		/// to 0 for unlimited.</param>
+//		/// <param name="enablePriorityCachingArg">If true, the items in this cache 
+//		/// are the n most requested items over the last x minutes.  If false, then 
+//		/// the items in the cache are simply the last n items requested that were 
+//		/// not cached.</param>
+//		public ObjectCache(int unusedThresholdArg, int maxItemsArg, bool usePopularCachingArg)
+//		{
+//			_unusedThreshold = unusedThresholdArg;
+//			_maxItems = maxItemsArg;
+//			_usePopularCaching = usePopularCachingArg;
+//		}
+//
+//		/// <summary>
+//		/// Constucts a new ObjectCache using default values for everything except whether
+//		/// it uses Popular Caching
+//		/// </summary>
+//		/// <param name="usePopularCachingArg"></param>
+//		public ObjectCache(bool usePopularCachingArg)
+//		{
+//			_usePopularCaching = usePopularCachingArg;
+//		}
 
 		/// <summary>
 		/// Constucts a new ObjectCache using default values 		
@@ -94,36 +91,34 @@ namespace Cybertivity.CacheLib
 			isHit=false;
 
 			//if caching is not enabled, or invalid key
-			if(!enabled || key==null){
+			if(!_enabled || key==null){
 				return null;
 			}			
-			numQueries++;	
-			numQueriesTotal++;
+			_statistics.IncrementNumQueries();				
 						
 			//clear old cache items before we do query
 			RemoveUnusedObjects();
 			RemoveExpiredObjects();
 						
-			if(cacheTable.ContainsKey(key)==true){
-				obj = cacheTable[key];	
-				numberCacheHits++;
-				numberCacheHitsTotal++;
-				lastHitTimePerKey[key] = now;
+			if(_cacheTable.ContainsKey(key)==true){
+				obj = _cacheTable[key];	
+				_statistics.IncrementNumCacheHits();				
+				_lastHitTimePerKey[key] = now;
 				isHit=true;
 			}			
 			
 			//update query up time value
-			lastQueryTimePerKey[key] = now;  //When setting this property, if the specified key already exists 
+			_lastQueryTimePerKey[key] = now;  //When setting this property, if the specified key already exists 
 			//in the Hashtable, the value is replaced; otherwise, a new 
 			//element is created. In contrast, the Add method does not modify 
 			//existing elements.
 			
 			//update num look ups for this key
-			if(numQueriesPerKey[key] == null){
-				numQueriesPerKey[key] = 0;
+			if(_numQueriesPerKey[key] == null){
+				_numQueriesPerKey[key] = 0;
 			}else{
-				int num = (int)numQueriesPerKey[key];
-				numQueriesPerKey[key] = num +1; //num++ didnt work here
+				int num = (int)_numQueriesPerKey[key];
+				_numQueriesPerKey[key] = num +1; //num++ didnt work here
 			}									
 			return obj;
 		}
@@ -140,8 +135,8 @@ namespace Cybertivity.CacheLib
 		private void RemoveUnusedObjects(){
 			if(UnusedThreshold==0) return;
 			DateTime now = DateTime.Now;
-			DateTime oldestTimeAllowed = now.AddMinutes(-1 * unusedThreshold);
-			IDictionaryEnumerator e = timeCached.GetEnumerator();
+			DateTime oldestTimeAllowed = now.AddMinutes(-1 * _unusedThreshold);
+			IDictionaryEnumerator e = _timeCached.GetEnumerator();
 			//ArrayList toRemove = new ArrayList(10);
 			
 			lock (e){
@@ -150,8 +145,8 @@ namespace Cybertivity.CacheLib
 					DateTime cacheTimeOfObject = (DateTime) e.Value;
 					if(cacheTimeOfObject.CompareTo(oldestTimeAllowed)<0   ){
 						//unused, remove
-						if(cacheTable.ContainsKey(obj)==true){
-							ICachedObject iObj = (ICachedObject) cacheTable[obj];	
+						if(_cacheTable.ContainsKey(obj)==true){
+							ICachedObject iObj = (ICachedObject) _cacheTable[obj];	
 							CounterManager.IncrementNumberUnusedRemovals(iObj.GetCacheObjectType());
 						}
 						RemoveFromCache(obj);
@@ -169,11 +164,11 @@ namespace Cybertivity.CacheLib
 		/// Removes any objects that are older than the allowed MaxLife
 		/// </summary>
 		private void RemoveExpiredObjects(){
-			if(maxLife==0) return;
+			if(_maxLife==0) return;
 			DateTime now = DateTime.Now;
 			//ArrayList toRemove = new ArrayList(10);
-			DateTime oldestTimeAllowed = now.AddMinutes(-1 * maxLife);
-			IDictionaryEnumerator e = timeCached.GetEnumerator();
+			DateTime oldestTimeAllowed = now.AddMinutes(-1 * _maxLife);
+			IDictionaryEnumerator e = _timeCached.GetEnumerator();
 			lock (e){
 				while(e.MoveNext()) {
 					Object obj = e.Key;
@@ -205,7 +200,7 @@ namespace Cybertivity.CacheLib
 		/// <returns>int indicating whether it was added to the cache</returns>
 		public CacheResultCode Cache(object key, ICachedObject obj)
 		{
-			if (!enabled) 
+			if (!_enabled) 
 			{
 				return CacheResultCode.ADDED_TO_CACHE_FAIL;
 			}
@@ -214,20 +209,21 @@ namespace Cybertivity.CacheLib
 			RemoveExpiredObjects();
 			
 			//is it already in the cache?
-			if(cacheTable.Contains(key))
+			if(_cacheTable.Contains(key))
 			{
 				//add or update time cached
-				timeCached[key] = DateTime.Now;  
+				_timeCached[key] = DateTime.Now;  
 				return CacheResultCode.ALREADY_IN_CACHE;
 			}
 			
 			//if the cache is not full, add it
-			if(cacheTable.Count < maxItems)
+			if(_cacheTable.Count < _maxItems)
 			{
 				//add or update time cached
-				timeCached[key] = DateTime.Now; 
+				_timeCached[key] = DateTime.Now; 
 				//cache
-				cacheTable.Add(key,obj);
+				_cacheTable.Add(key,obj);
+				_statistics.IncrementCount();
 				return CacheResultCode.ADDED_TO_CACHE_OK;
 			}
 			
@@ -235,7 +231,7 @@ namespace Cybertivity.CacheLib
 			//performed for this object. If the this has more lookups than the least 
 			//most popular item, add it and remove the least popular.  It sucks to not
 			//be popular, huh?
-			if(usePopularCaching)
+			if(_usePopularCaching)
 			{
 				object keyToRemove = FindLeastPopularKeyInCache();
 				if(keyToRemove==null){
@@ -257,7 +253,7 @@ namespace Cybertivity.CacheLib
 			}
 			else
 			{
-				if(maxItems==0) //unlimited
+				if(_maxItems==0) //unlimited
 				{
 					return AddToCache(key,obj);
 				}
@@ -290,15 +286,15 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		/// <param name="key"></param>
 		public void ResetCacheQueryCount(object key){
-			numQueriesPerKey.Remove(key);
+			_numQueriesPerKey.Remove(key);
 		}
 
 		private CacheResultCode AddToCache(object key, object obj){
 			//add or update time cached
-			timeCached[key] = DateTime.Now; 
+			_timeCached[key] = DateTime.Now; 
 			//cache
-			cacheTable.Add(key, obj);
-			countTotal++;
+			_cacheTable.Add(key, obj);
+			_statistics.IncrementCount();
 			return CacheResultCode.ADDED_TO_CACHE_OK;
 		}
 
@@ -308,14 +304,14 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		/// <returns></returns>
 		private object FindOldestObjectInCache(){
-			if(cacheTable.Count==0) {
+			if(_cacheTable.Count==0) {
 				return null;
 			}		
 
 			bool first = true;
 			object oldestKey = null;
 			DateTime oldestDateTime = DateTime.Now;
-			IDictionaryEnumerator e = timeCached.GetEnumerator();	
+			IDictionaryEnumerator e = _timeCached.GetEnumerator();	
 			while(e.MoveNext()) {
 				if(first) {
 					oldestKey = e.Key;
@@ -337,13 +333,13 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		/// <returns>Teh key to the least popular object in the cache</returns>
 		private object FindLeastPopularKeyInCache(){
-			if(cacheTable.Count==0) {
+			if(_cacheTable.Count==0) {
 				return null;
 			}
 			bool first = true;
 			object leastPopularKey = null;
 			int smallestPopularity = 0;
-			IDictionaryEnumerator e = cacheTable.GetEnumerator();
+			IDictionaryEnumerator e = _cacheTable.GetEnumerator();
 			while(e.MoveNext()) {
 				if(first) {
 					leastPopularKey = e.Key;
@@ -369,8 +365,8 @@ namespace Cybertivity.CacheLib
 				return 0;
 			}
 			int number = 0;
-			if(numQueriesPerKey.ContainsKey(key)){
-				number = (int) numQueriesPerKey[key];
+			if(_numQueriesPerKey.ContainsKey(key)){
+				number = (int) _numQueriesPerKey[key];
 			}
 			
 			return number;
@@ -390,15 +386,15 @@ namespace Cybertivity.CacheLib
 		/// <param name="resetQueryCounts">Whether to reset the number of queries per object</param>
 		/// <param name="resetNumCacheHits">Whether to reset the total number of hits to zero.</param>
 		public void Flush(bool resetQueryCounts, bool resetNumCacheHits){
-			int numRemoved = cacheTable.Count;
-			countTotal = countTotal - numRemoved;
-			cacheTable.Clear();
-			timeCached.Clear();		
+			int numRemoved = _cacheTable.Count;
+			_statistics.DecrementCountBy(numRemoved);
+			_cacheTable.Clear();
+			_timeCached.Clear();		
 			if(resetQueryCounts){
-				numQueriesPerKey.Clear();
+				_numQueriesPerKey.Clear();
 			}
 			if(resetNumCacheHits){
-				numberCacheHits = 0;
+				_statistics.ResetNumberCacheHits();
 			}
 		}
 
@@ -413,14 +409,14 @@ namespace Cybertivity.CacheLib
 		/// <returns></returns>
 		private object FindLeastPopularKey()
 		{			
-			if(numQueriesPerKey.Count==0)
+			if(_numQueriesPerKey.Count==0)
 			{
 				return null;
 			}
 			bool first = true;
 			object leastPopularKey = null;
 			long smallestPopularity = 0;
-			IDictionaryEnumerator e = numQueriesPerKey.GetEnumerator();
+			IDictionaryEnumerator e = _numQueriesPerKey.GetEnumerator();
 			while(e.MoveNext())
 			{
 				if(first)
@@ -449,14 +445,14 @@ namespace Cybertivity.CacheLib
 		/// <returns></returns>
 		private object FindLeastRecentlyQueriedKey()
 		{
-			if(cacheTable.Count==0)
+			if(_cacheTable.Count==0)
 			{
 				return null;
 			}
 			bool first = true;
 			object leastRecentlyQueried = null;
 			DateTime oldestQueryTime = DateTime.Now;
-			IDictionaryEnumerator e = lastQueryTimePerKey.GetEnumerator();
+			IDictionaryEnumerator e = _lastQueryTimePerKey.GetEnumerator();
 			while(e.MoveNext())
 			{
 				if(first)
@@ -482,9 +478,9 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		/// <param name="key"></param>
 		public CacheResultCode RemoveFromCache(object key){
-			if(cacheTable.Contains(key)){
-				cacheTable.Remove(key);
-				countTotal--;
+			if(_cacheTable.Contains(key)){
+				_cacheTable.Remove(key);
+				_statistics.DecrementCountBy(1);
 				return CacheResultCode.REMOVE_SUCCESS;
 			}else{
 				return CacheResultCode.NOT_IN_CACHE;
@@ -499,60 +495,6 @@ namespace Cybertivity.CacheLib
 
 		#region Properties
 
-		/// <summary>
-		/// Returns the number of objects currently in the cache
-		/// </summary>
-		public long Count {
-			get {
-				return cacheTable.Count;
-			}
-		}
-
-		/// <summary>
-		/// Returns the number of queries for all instances of the ObjectCache 
-		/// class, i.e. - everything queried
-		/// </summary>
-		public long NumQueriesTotal {
-			get {
-				return numQueriesTotal;
-			}
-		}
-
-		/// <summary>
-		/// Returns the number of queries for this instances of the ObjectCache class
-		/// </summary>
-		public long NumQueries {
-			get {
-				return numQueries;
-			}
-		}
-
-		/// <summary>
-		/// Returns the number of items cached across all instance of the ObjectCache class
-		/// </summary>
-		public long CountTotal {
-			get {
-				return countTotal;
-			}
-		}
-
-		/// <summary>
-		/// Returns the total number of Cache Hits for all instances of the ObjectCache class
-		/// </summary>
-		public static long 	NumberCacheHitsTotal {
-			get {
-				return numberCacheHitsTotal;
-			}
-		}
-
-		/// <summary>
-		/// Returns the number of Cache hits for this instance of the ObjectManager class
-		/// </summary>
-		public long 	NumberCacheHits {
-			get {
-				return numberCacheHits;
-			}
-		}
 
 
 		/// <summary>
@@ -566,10 +508,10 @@ namespace Cybertivity.CacheLib
 
 		public bool UsePopularCaching {
 			get {
-				return usePopularCaching;
+				return _usePopularCaching;
 			}
 			set {
-				usePopularCaching = value;
+				_usePopularCaching = value;
 			}
 		}
 
@@ -581,10 +523,10 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		public bool Enabled {
 			get {
-				return enabled;
+				return _enabled;
 			}
 			set {
-				enabled = value;
+				_enabled = value;
 			}
 		}
 
@@ -595,10 +537,10 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		public int UnusedThreshold {
 			get {
-				return unusedThreshold;
+				return _unusedThreshold;
 			}
 			set {
-				unusedThreshold = value;
+				_unusedThreshold = value;
 			}
 		}
 
@@ -609,10 +551,10 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		public int MaxLife {
 			get {
-				return maxLife;
+				return _maxLife;
 			}
 			set {
-				maxLife = value;
+				_maxLife = value;
 			}
 		}
 
@@ -624,20 +566,29 @@ namespace Cybertivity.CacheLib
 		/// </summary>
 		public int MaxItems {
 			get {
-				return 0;
+				return _maxItems;
 			}
 			set {
-				maxItems = value;
+				_maxItems = value;
 				if(value==0){
-					usePopularCaching = false;
+					_usePopularCaching = false;
 				}
-				while(cacheTable.Count>maxItems){
-					if(usePopularCaching){
+				while(_cacheTable.Count > _maxItems){
+					if(_usePopularCaching){
 						RemoveLeastPopularKeyFromCache();
 					}else{						
 						RemoveOldestItemFromCache();
 					}
 				}
+			}
+		}
+
+		/// <summary>
+		/// Returns a CacheStatistics object for this cache containing metric information
+		/// </summary>
+		public CacheStatistics CacheStatistics {
+			get {
+				return _statistics;
 			}
 		}
 

@@ -17,7 +17,7 @@ namespace Cybertivity.CacheLib {
 	//TODO: Add a hashmap of classes that the developer explixitly allows the user to configure
 	public class CacheConfiguration : ICachedObject {
 		#region Local Members
-		private static ObjectCache _localCache = new ObjectCache(true);
+		private static ObjectCache _localCache = new ObjectCache();
 		private static bool _enableUserConfiguration = false;
 		private static bool _cacheInitialized = false;
 		private string _cachedObjectName = null;
