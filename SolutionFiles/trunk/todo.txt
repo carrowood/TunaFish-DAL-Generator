@@ -1,7 +1,10 @@
 to do
 - send app.config
-- writer, update proto
-- app name
+- xxx writer, update proto
+- remove app name counters at shutdown?
+- remove dboject cache from tt
+- enable machine metrics, disableAllMetrics, etc
+
 
 TunaFish / Output
 -- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
