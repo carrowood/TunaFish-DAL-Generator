@@ -1,0 +1,229 @@
+<VisualStudioProject>
+    <CSHARP
+        ProjectType = "Local"
+        ProductVersion = "7.10.3077"
+        SchemaVersion = "2.0"
+        ProjectGuid = "{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}"
+        SccProjectName = '"$/DotNet/TunaFish/Cybertivity.TunaFish", QWKAAAAA'
+        SccLocalPath = "."
+        SccProvider = "MSSCCI:Microsoft Visual SourceSafe"
+    >
+        <Build>
+            <Settings
+                ApplicationIcon = "TunaFish.ico"
+                AssemblyKeyContainerName = ""
+                AssemblyName = "Cybertivity.DAL.Generator"
+                AssemblyOriginatorKeyFile = ""
+                DefaultClientScript = "JScript"
+                DefaultHTMLPageLayout = "Grid"
+                DefaultTargetSchema = "IE50"
+                DelaySign = "false"
+                OutputType = "WinExe"
+                PreBuildEvent = ""
+                PostBuildEvent = 'if not "$(ConfigurationName)"=="Release" goto :Debug&#xd;&#xa;&#xd;&#xa;rem *** Build Docs from XML ***&#xd;&#xa;NDocConsole -documenter="VS.NET 2003" -project=$(ProjectDir)project.ndoc&#xd;&#xa;NDocConsole -documenter=MSDN -project=$(ProjectDir)project.ndoc&#xd;&#xa;&#xd;&#xa;rem *** Disable Strong-Name validation for the output ***&#xd;&#xa;sn -Vr "$(TargetPath)"&#xd;&#xa;&#xd;&#xa;rem *** Dotfuscate the output ***&#xd;&#xa;"$(DevEnvDir)..\..\PreEmptive Solutions\Dotfuscator Community Edition\dotfuscator" /q "$(ProjectDir)dotfuscate.xml"&#xd;&#xa;&#xd;&#xa;rem *** XCopy the dotfuscated file over the original output ***&#xd;&#xa;xcopy "$(ProjectDir)obj\Release\obsfucated\$(TargetFileName)" "$(TargetDir)" /Y&#xd;&#xa;&#xd;&#xa;rem *** Re-enable Strong-Name validation for the output ***&#xd;&#xa;sn -Vu "$(TargetPath)"&#xd;&#xa;&#xd;&#xa;rem *** Re-sign (sign) the dotfuscated file using the strong-name key***&#xd;&#xa;sn -R "$(TargetPath)" "$(ProjectDir)..\Cybertivity.DAL.snk"&#xd;&#xa;&#xd;&#xa;goto :finish&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;:Debug&#xd;&#xa;if not "$(ConfigurationName)"=="Debug" goto :finish&#xd;&#xa;REM  ** Nothing to do **&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;&#xd;&#xa;:finish&#xd;&#xa;&#xd;&#xa;'
+                RootNamespace = "Cybertivity.DAL.Generator"
+                RunPostBuildEvent = "OnOutputUpdated"
+                StartupObject = ""
+            >
+                <Config
+                    Name = "Debug"
+                    AllowUnsafeBlocks = "false"
+                    BaseAddress = "285212672"
+                    CheckForOverflowUnderflow = "false"
+                    ConfigurationOverrideFile = ""
+                    DefineConstants = "DEBUG;TRACE"
+                    DocumentationFile = ""
+                    DebugSymbols = "true"
+                    FileAlignment = "4096"
+                    IncrementalBuild = "true"
+                    NoStdLib = "false"
+                    NoWarn = ""
+                    Optimize = "false"
+                    OutputPath = "bin\Debug\"
+                    RegisterForComInterop = "false"
+                    RemoveIntegerChecks = "false"
+                    TreatWarningsAsErrors = "false"
+                    WarningLevel = "4"
+                />
+                <Config
+                    Name = "Release"
+                    AllowUnsafeBlocks = "false"
+                    BaseAddress = "285212672"
+                    CheckForOverflowUnderflow = "false"
+                    ConfigurationOverrideFile = ""
+                    DefineConstants = "TRACE"
+                    DocumentationFile = "Cybertivity.TunaFish.xml"
+                    DebugSymbols = "false"
+                    FileAlignment = "4096"
+                    IncrementalBuild = "false"
+                    NoStdLib = "false"
+                    NoWarn = ""
+                    Optimize = "true"
+                    OutputPath = "bin\Release\"
+                    RegisterForComInterop = "false"
+                    RemoveIntegerChecks = "false"
+                    TreatWarningsAsErrors = "false"
+                    WarningLevel = "4"
+                />
+            </Settings>
+            <References>
+                <Reference
+                    Name = "System"
+                    AssemblyName = "System"
+                    HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.dll"
+                />
+                <Reference
+                    Name = "System.Data"
+                    AssemblyName = "System.Data"
+                    HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.Data.dll"
+                />
+                <Reference
+                    Name = "System.Drawing"
+                    AssemblyName = "System.Drawing"
+                    HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.Drawing.dll"
+                />
+                <Reference
+                    Name = "System.Windows.Forms"
+                    AssemblyName = "System.Windows.Forms"
+                    HintPath = "..\..\..\..\WINDOWS\Microsoft.NET\Framework\v1.0.3705\System.Windows.Forms.dll"
+                />
+                <Reference
+                    Name = "Cybertivity.Data"
+                    Project = "{B8F7989F-4358-4A00-A170-494799F1924A}"
+                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
+                />
+                <Reference
+                    Name = "Cybertivity.TunaFish.Common"
+                    Project = "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
+                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
+                />
+                <Reference
+                    Name = "Cybertivity.CacheLib"
+                    Project = "{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}"
+                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
+                />
+                <Reference
+                    Name = "Cybertivity.DAL.Generator.Project"
+                    AssemblyName = "Cybertivity.DAL.Generator.Project"
+                    HintPath = "_deps\Cybertivity.DAL.Generator.Project.dll"
+                />
+            </References>
+        </Build>
+        <Files>
+            <Include>
+                <File
+                    RelPath = "App.config"
+                    BuildAction = "Content"
+                />
+                <File
+                    RelPath = "AssemblyInfo.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "Cybertivity.TunaFish.snk"
+                    BuildAction = "Content"
+                />
+                <File
+                    RelPath = "dotfuscate.xml"
+                    BuildAction = "Content"
+                />
+                <File
+                    RelPath = "PersistWindowState.cs"
+                    SubType = "Component"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "PersistWindowState.resx"
+                    DependentUpon = "PersistWindowState.cs"
+                    BuildAction = "EmbeddedResource"
+                />
+                <File
+                    RelPath = "project.ndoc"
+                    BuildAction = "None"
+                />
+                <File
+                    RelPath = "SQL2kTableOptions.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "TableOptions.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "TableOptionsCollection.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                    AutoGen = "True"
+                />
+                <File
+                    RelPath = "TunaFish.ico"
+                    BuildAction = "EmbeddedResource"
+                />
+                <File
+                    RelPath = "TunaFishForm.cs"
+                    SubType = "Component"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "TunaFishForm.resx"
+                    DependentUpon = "TunaFishForm.cs"
+                    BuildAction = "EmbeddedResource"
+                />
+                <File
+                    RelPath = "_deps\Cybertivity.DAL.Generator.Project.dll"
+                    BuildAction = "Content"
+                />
+                <File
+                    RelPath = "CodeGen\BaseClassWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\CodeGenerationManager.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\CollectionWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\DataLayerExceptionWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\DataLayerWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\SQLWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\TestWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "CodeGen\UserClassWriter.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBSupport\Sql2k.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <Folder RelPath = "GridElements\" />
+            </Include>
+        </Files>
+    </CSHARP>
+</VisualStudioProject>
+
