@@ -24,6 +24,11 @@ namespace ConsoleApplication1
 			Address.MaxItemsCached = 10;
 			Address.UsePopularCaching = false;
 
+			Bankruptcy.CacheEnabled = true;
+			Bankruptcy.MaxLifeOfUnusedCachedObjects = 10; 
+			Bankruptcy.MaxItemsCached = 10;
+			Bankruptcy.UsePopularCaching = false;
+
 			//string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
 			string _connString = "server=127.0.0.1;database=Chris;integrated security=SSPI;";
 			DataLayer _dl = new DataLayer(_connString);
@@ -44,7 +49,24 @@ namespace ConsoleApplication1
 				Address add5 = _dl.Address(add1.AddressId);
 				Address add6 = _dl.Address(add2.AddressId);
 
-				if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
+				Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
+
+				//if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
+
+				//test to see if counters reset when category is dropped/added
+				if(DateTime.Now.Second>30){
+					Bankruptcy b = _dl.Bankruptcy();
+					PopulateMembers(b,1);
+					success = b.Commit();
+
+					Bankruptcy b3 = _dl.Bankruptcy(10);
+					Bankruptcy b4 = _dl.Bankruptcy(DateTime.Now.Second-5);
+					Bankruptcy b5 = _dl.Bankruptcy(b.BkrptcyId);
+					Bankruptcy b6 = _dl.Bankruptcy(b.BkrptcyId);
+
+					Bankruptcy.QueryCache(b.BkrptcyId);
+					Bankruptcy.QueryCache(b.BkrptcyId);
+				}
 
 				Address.QueryCache(add1.AddressId);
 				Address.QueryCache(add2.AddressId);
@@ -127,6 +149,26 @@ namespace ConsoleApplication1
 			add1.Wkplace = intString;
 			add1.Wkstate = intString;
 			add1.Zip = intString;
+		}
+
+		private static void PopulateMembers( Teletrack.Common.DataLayer.DBObjects.Bankruptcy  c1, int i){
+			string intString = Convert.ToString(i);
+			c1.StatusDate = DateTime.Now;
+			c1.Address = intString;
+			c1.Office = intString;
+			c1.JudgeTrustee = intString;
+			c1.ClosedDate = DateTime.Now;
+			c1.CaseNum = intString;
+			c1.DismissedDate = DateTime.Now;
+			c1.CourtCode = intString;
+			c1.Debtor = intString;
+			c1.DebtorSsn = intString;
+			c1.Rowguid = Guid.NewGuid();
+			c1.CaseDate = DateTime.Now;
+			c1.Chapter = intString;
+			c1.DischargedDate = DateTime.Now;
+			c1.Status = intString;
+
 		}
 
 
