@@ -43,9 +43,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Remote.Server",
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupRemoteServer", "SetupRemoteServer\SetupRemoteServer.vdproj", "{96DF25C0-E20C-48D7-9BF1-93D4E6A74728}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SourceCodeControl) = preSolution
-		SccNumberOfProjects = 12
+		SccNumberOfProjects = 13
 		SccProjectName0 = \u0022$/DotNet/TunaFish\u0022,\u0020UUKAAAAA
 		SccLocalPath0 = .
 		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
@@ -95,6 +99,10 @@ Global
 		SccLocalPath11 = .
 		CanCheckoutShared = false
 		SccProjectFilePathRelativizedFromConnection11 = Cybertivity.Remote.Server\\
+		SccProjectUniqueName12 = SetupRemoteServer\\SetupRemoteServer.vdproj
+		SccLocalPath12 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection12 = SetupRemoteServer\\
 	EndGlobalSection
 	GlobalSection(SolutionConfiguration) = preSolution
 		Debug = Debug
@@ -143,6 +151,8 @@ Global
 		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Debug.Build.0 = Debug|.NET
 		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Release.ActiveCfg = Release|.NET
 		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Release.Build.0 = Release|.NET
+		{96DF25C0-E20C-48D7-9BF1-93D4E6A74728}.Debug.ActiveCfg = Debug
+		{96DF25C0-E20C-48D7-9BF1-93D4E6A74728}.Release.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionItems) = postSolution
 		ChangeLog.txt = ChangeLog.txt
