@@ -88,6 +88,11 @@
                     Project = "{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}"
                     Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
                 />
+                <Reference
+                    Name = "Cybertivity.Remote.InterfaceLib"
+                    Project = "{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}"
+                    Package = "{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}"
+                />
             </References>
         </Build>
         <Files>
