@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Cybertivity.TunaFish.Common {
+namespace Cybertivity.DAL.Generator.Common {
 	/// <summary>
 	/// Misc String Utils
 	/// </summary>
