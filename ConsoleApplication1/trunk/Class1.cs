@@ -18,9 +18,9 @@ namespace ConsoleApplication1
 		[STAThread]
 		static void Main(string[] args) {
 			try{
-				if ( PerformanceCounterCategory.Exists("ConsoleApplication1") ){
+				//if ( PerformanceCounterCategory.Exists("ConsoleApplication1") ){
 					//PerformanceCounterCategory.Delete("ConsoleApplication1");
-				}				
+				//}				
 				/*
 				if ( PerformanceCounterCategory.Exists("App1") ){
 					PerformanceCounterCategory.Delete("App1");
@@ -55,12 +55,14 @@ namespace ConsoleApplication1
 				string _connString = "server=127.0.0.1;database=Teletrack;integrated security=SSPI;";
 				DataLayer _dl = new DataLayer(_connString);
 
+				//this will make sure caching, metrics, etc is set up before we start the timers.
 				Address add1 = _dl.Address();
 				PopulateMembers(add1,9);
 				bool success = add1.Commit();
+				bool x = Address.QueryCache(98765432);
 
 				DateTime start = DateTime.Now;
-				for(int i=0;i<50;i++){
+				for(int i=0;i<500;i++){
 
 					Address add2 = _dl.Address();
 					PopulateMembers(add2,DateTime.Now.Second);
@@ -71,7 +73,7 @@ namespace ConsoleApplication1
 					Address add5 = _dl.Address(add1.AddressId);
 					Address add6 = _dl.Address(add2.AddressId);
 
-					Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
+					//Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
 
 					if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
 
@@ -94,7 +96,7 @@ namespace ConsoleApplication1
 					Address.QueryCache(add1.AddressId);
 					Address.QueryCache(add2.AddressId);
 
-					Thread.Sleep(1000);
+					//Thread.Sleep(1000);
 					/*
 									Address.FlushCache();
 
