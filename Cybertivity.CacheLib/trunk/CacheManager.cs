@@ -305,6 +305,14 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(obj);
 			objCache.MaxItems = maxItems;
 		}
+
+		/// <summary>
+		/// Deconstructor.  Same as Dispose() excepth that it calls the vase dispose for you.
+		/// </summary>
+		~CacheManager(){
+			CounterManager.CleanUpCategories();
+		}
+
 	}
 }
 

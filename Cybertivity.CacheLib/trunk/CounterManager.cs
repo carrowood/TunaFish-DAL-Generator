@@ -18,11 +18,11 @@ namespace Cybertivity.CacheLib {
 		private static CounterCreationDataCollection _AppCCDC = null;
 		private static CounterCreationDataCollection _MachineCCDC = null;
 		private static bool _enableUserMetricsConfig = false;
-		private static bool _machineCountersInitialized = false;
 		private static bool _countersSkipped = false;
+		private static ArrayList _names;
 
 		static CounterManager(){
-			_category  = System.Windows.Forms.Application.ProductName+"DataLayerCache";
+			_category  = System.Windows.Forms.Application.ProductName;//+"DataLayerCache";
 		}
 
 
@@ -162,6 +162,8 @@ namespace Cybertivity.CacheLib {
 		/// <param name="enableUserMetricsConfig"></param>
 		public static void InitializeCounters(ArrayList names, bool enableUserMetricsConfig){ 
 
+			_names = names;
+
 			ArrayList filteredNames;
 
 			_enableUserMetricsConfig = enableUserMetricsConfig;
@@ -169,27 +171,44 @@ namespace Cybertivity.CacheLib {
 			//respect user configuration if allowed
 			filteredNames = FilterCounters(names);		
 
-			//CREATE COUNTER COLLECTIONS
-			if(_MachineCCDC==null) _MachineCCDC = new CounterCreationDataCollection();
-			if(_AppCCDC==null) _AppCCDC = new CounterCreationDataCollection();
-
-			//I can't create a performanceCounter until the category exists
-			RecreateCategories();
-
 			//CREATE COUNTERS
-			if(!_machineCountersInitialized){
+			if (!PerformanceCounterCategory.Exists(_machineCategory)){
 				SetUpMachineTotalCounters();
 			}else{
 				LoadExistingMachineCounters();
 			}
-			SetUpApplicationTotalCounters();
+			//SetUpApplicationTotalCounters();
 			SetUpPerCacheCounters(filteredNames);
-
-			//I can't add performanceCounters to an existing category, so delete and re-add.
-			RecreateCategories();
 
 		}
 
+		private static void CreateCategory(string name, string desc, CounterCreationDataCollection ccdc, bool overwriteExisting){
+			if(overwriteExisting){
+				DeleteCategory(name);
+				PerformanceCounterCategory.Create(name, desc, ccdc);
+			}else if (!PerformanceCounterCategory.Exists(name)){
+				PerformanceCounterCategory.Create(name, desc, ccdc);
+			}
+		}
+
+		private static void DeleteCategory(string name){
+			if ( PerformanceCounterCategory.Exists(name) ){
+				PerformanceCounterCategory.Delete(name);
+			}
+		}
+/*
+		private bool CategoryExists(string name){
+			PerformanceCounterCategory[] categories = PerformanceCounterCategory.GetCategories();
+			for(int i=0; i<categories.Length ;i++){
+				PerformanceCounterCategory cat = (PerformanceCounterCategory) categories[i];
+				//System.Diagnostics.Trace.WriteLine("Category=" + cat.CategoryName + "; " + cat.CategoryHelp);
+				if(cat.CategoryName==_machineCategory){
+					return exists;
+				}
+			}
+			return false;
+		}
+*//*
 		private static void RecreateCategories(){
 
 			PerformanceCounterCategory[] categories = PerformanceCounterCategory.GetCategories();
@@ -246,6 +265,7 @@ namespace Cybertivity.CacheLib {
 				}
 			}
 		}
+*/
 
 		private static void LoadExistingMachineCounters(){
 			PerformanceCounterCategory[] categories = PerformanceCounterCategory.GetCategories();
@@ -263,110 +283,114 @@ namespace Cybertivity.CacheLib {
 		}
 
 		private static void SetUpMachineTotalCounters(){
-			SetUpTotalCounters(_machineCounters, _MachineCCDC,_machineCategory);
+			if(_MachineCCDC==null) _MachineCCDC = new CounterCreationDataCollection();
+
+			SetUpTotalCCDs(_machineCounters, _MachineCCDC,_machineCategory);
+
+			//I can't add performanceCounters to an existing category, so delete and re-add.
+			//DeleteCategory(_machineCategory);
+			CreateCategory(_machineCategory, 
+				"DataLayer object caching metrics for all applications on this machine.", 
+				_MachineCCDC, false);
+
+			CreateCounters(_machineCategory,_MachineCCDC,_machineCounters);
 		}
 
 		private static void SetUpApplicationTotalCounters(){
-			SetUpTotalCounters(_counters, _AppCCDC,_category);
-		}
+			if(_AppCCDC==null) _AppCCDC = new CounterCreationDataCollection();
 
-		private static void SetUpTotalCounters(Hashtable counters, CounterCreationDataCollection ccdc, string category){
-			PerformanceCounter c = null;
+			SetUpTotalCCDs(_counters, _AppCCDC,_category);
 
-			c = CreateNewCounter(category, ccdc, "TotalCacheInstances", PerformanceCounterType.NumberOfItems64,
-				"The total number caches that exist.");
-			counters.Add("TotalCacheInstances",c);
+			//I can't add performanceCounters to an existing category, so delete and re-add.
+			DeleteCategory(_category);
+			CreateCategory(_category, "DataLayer object caching metrics.", _AppCCDC, true);
 
-			c = CreateNewCounter(category, ccdc, "TotalNumberMaxLifeRemovals", PerformanceCounterType.NumberOfItems64,
-				"The number of times an item has been explicitely removed from any cache because it exceeded the MaxLife setting.");
-			counters.Add("TotalNumberMaxLifeRemovals",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberUnusedRemovals", PerformanceCounterType.NumberOfItems64,
-				"The number of times an item has been explicitely removed from any cache because it exceeded the UnusedThreshold setting.");
-			counters.Add("TotalNumberUnusedRemovals",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberRemovals", PerformanceCounterType.NumberOfItems64,
-				"The number of times an item has been explicitely removed from any cache");
-			counters.Add("TotalNumberRemovals",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberQueries", PerformanceCounterType.NumberOfItems64,
-				"The total times all caches have been queried");
-			counters.Add("TotalNumberQueries",c	);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberFlushes", PerformanceCounterType.NumberOfItems64,
-				"The total times all caches have been flushed");
-			counters.Add("TotalNumberFlushes",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberUpdates", PerformanceCounterType.NumberOfItems64,
-				"The total number of times an add to cache request resulted in the item, already in the cache, being updated (for ALL caches)");
-			counters.Add("TotalNumberUpdates",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberRequestsDeclined", PerformanceCounterType.NumberOfItems64,
-				"The total number of times an add to cache request was declined for ALL caches");
-			counters.Add("TotalNumberRequestsDeclined",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberCached", PerformanceCounterType.NumberOfItems64,
-				"The sum of items in ALL caches");
-			counters.Add("TotalNumberCached",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberMisses", PerformanceCounterType.NumberOfItems64,
-				"The sum of misses for ALL caches");
-			counters.Add("TotalNumberMisses",c);
-
-			c = CreateNewCounter(category, ccdc, "TotalNumberCacheHits", PerformanceCounterType.NumberOfItems64,
-				"The sum of hits for ALL caches");
-			counters.Add("TotalNumberCacheHits",c);
-
+			CreateCounters(_category,_AppCCDC,_counters);
 		}
 
 
 		private static void SetUpPerCacheCounters(ArrayList names){
-			PerformanceCounter c = null;
+			CounterCreationDataCollection tempCCDC;
 
 			for(int i=0;i<names.Count;i++){
 
 				string cacheName = (string) names[i];
+				string categoryName = _category + ":" + cacheName;
+				tempCCDC = new CounterCreationDataCollection();
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberHits", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberHits", PerformanceCounterType.NumberOfItems64,
 					"The number of hits for this classes cache");
-				_counters.Add(cacheName+"CacheNumberHits",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberMisses", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberMisses", PerformanceCounterType.NumberOfItems64,
 					"The number of misses for this classes cache");
-				_counters.Add(cacheName+"CacheNumberMisses",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberCached", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberCached", PerformanceCounterType.NumberOfItems64,
 					"The number of items in this classes cache");
-				_counters.Add(cacheName+"CacheNumberCached",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberRequestsDeclined", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberRequestsDeclined", PerformanceCounterType.NumberOfItems64,
 					"The number of times an add to cache request was declined for this class");
-				_counters.Add(cacheName+"CacheNumberRequestsDeclined",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberUpdates", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberUpdates", PerformanceCounterType.NumberOfItems64,
 					"The number of times an add to cache request resulted in the item, already in the cache, being updated (for this class)");
-				_counters.Add(cacheName+"CacheNumberUpdates",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberMaxLifeRemovals", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberMaxLifeRemovals", PerformanceCounterType.NumberOfItems64,
 					"The number of times an item has been removed from the cache for this class because it exceeded the MaxLife setting.");
-				_counters.Add(cacheName+"CacheNumberMaxLifeRemovals",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+cacheName+"CacheNumberUnusedRemovals", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberUnusedRemovals", PerformanceCounterType.NumberOfItems64,
 					"The number of times an item has been removed from the cache for this class because it exceeded the UnusedThreshold setting.");
-				_counters.Add(cacheName+"CacheNumberUnusedRemovals",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberRemovals", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberRemovals", PerformanceCounterType.NumberOfItems64,
 					"The number of times an item has been explicitely removed from the cache for this class");
-				_counters.Add(cacheName+"CacheNumberRemovals",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberQueries", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberQueries", PerformanceCounterType.NumberOfItems64,
 					"The number of times the cache for this class has been queried");
-				_counters.Add(cacheName+"CacheNumberQueries",c);
 
-				c = CreateNewCounter(_category, _AppCCDC, cacheName+"CacheNumberFlushes", PerformanceCounterType.NumberOfItems64,
+				CreateCCD(categoryName, tempCCDC, "CacheNumberFlushes", PerformanceCounterType.NumberOfItems64,
 					"The number of times  the cache for this class has been flushed");
-				_counters.Add(cacheName+"CacheNumberFlushes",c);
+
+				//create category... add...
+				DeleteCategory(categoryName);
+				CreateCategory(categoryName, "DataLayer object caching metrics for the " + cacheName + "class.", 
+					tempCCDC, true);
+
+				CreateCounters(categoryName,tempCCDC,_counters, cacheName + ":");
 			}
+		}
+
+		private static void SetUpTotalCCDs(Hashtable counters, CounterCreationDataCollection ccdc, string category){
+			CreateCCD(category, ccdc, "TotalCacheInstances", PerformanceCounterType.NumberOfItems64,
+				"The total number caches that exist.");
+
+			CreateCCD(category, ccdc, "TotalNumberMaxLifeRemovals", PerformanceCounterType.NumberOfItems64,
+				"The number of times an item has been explicitely removed from any cache because it exceeded the MaxLife setting.");
+
+			CreateCCD(category, ccdc, "TotalNumberUnusedRemovals", PerformanceCounterType.NumberOfItems64,
+				"The number of times an item has been explicitely removed from any cache because it exceeded the UnusedThreshold setting.");
+
+			CreateCCD(category, ccdc, "TotalNumberRemovals", PerformanceCounterType.NumberOfItems64,
+				"The number of times an item has been explicitely removed from any cache");
+
+			CreateCCD(category, ccdc, "TotalNumberQueries", PerformanceCounterType.NumberOfItems64,
+				"The total times all caches have been queried");
+
+			CreateCCD(category, ccdc, "TotalNumberFlushes", PerformanceCounterType.NumberOfItems64,
+				"The total times all caches have been flushed");
+
+			CreateCCD(category, ccdc, "TotalNumberUpdates", PerformanceCounterType.NumberOfItems64,
+				"The total number of times an add to cache request resulted in the item, already in the cache, being updated (for ALL caches)");
+
+			CreateCCD(category, ccdc, "TotalNumberRequestsDeclined", PerformanceCounterType.NumberOfItems64,
+				"The total number of times an add to cache request was declined for ALL caches");
+
+			CreateCCD(category, ccdc, "TotalNumberCached", PerformanceCounterType.NumberOfItems64,
+				"The sum of items in ALL caches");
+
+			CreateCCD(category, ccdc, "TotalNumberMisses", PerformanceCounterType.NumberOfItems64,
+				"The sum of misses for ALL caches");
+
+			CreateCCD(category, ccdc, "TotalNumberCacheHits", PerformanceCounterType.NumberOfItems64,
+				"The sum of hits for ALL caches");
+
 		}
 
 
@@ -415,7 +439,30 @@ namespace Cybertivity.CacheLib {
 		}
 
 
-		private static PerformanceCounter CreateNewCounter(string category, CounterCreationDataCollection ccdc, 
+
+		private static void CreateCounters(string category, CounterCreationDataCollection ccdc, 
+			Hashtable counters, string prefix){
+			//loops through all ccd's in a ccdc and create a counter, and adds to the given hashtable
+			//for later use
+			IEnumerator ccdcEnum = ccdc.GetEnumerator();
+			while(ccdcEnum.MoveNext()){
+				CounterCreationData ccd = (CounterCreationData) ccdcEnum.Current;
+
+				PerformanceCounterCategory.GetCategories();
+				PerformanceCounter counter = new PerformanceCounter(category, ccd.CounterName, false);
+				//counter.ReadOnly = false;
+				counter.RawValue=0;
+
+				counters.Add(prefix + ccd.CounterName, counter);
+			}
+		}
+
+		private static void CreateCounters(string category, CounterCreationDataCollection ccdc, 
+			Hashtable counters){
+			CreateCounters(category, ccdc, counters, string.Empty);
+		}
+
+		private static void CreateCCD(string category, CounterCreationDataCollection ccdc, 
 			string counterName, PerformanceCounterType type, string help) {
  
 			CounterCreationData ccd = new CounterCreationData();
@@ -431,11 +478,27 @@ namespace Cybertivity.CacheLib {
 					_countersSkipped = true;
 				}
 			}
+		}
 
-			PerformanceCounter counter = new PerformanceCounter(category, counterName, false);
-			counter.RawValue=0;
+		/// <summary>
+		/// To be called when an application exits.  This should remove any categories/counters that need to be removed.
+		/// </summary>
+		public static void CleanUpCategories(){
+			for(int i=0; i<_names.Count; i++){  //for each name
+				string name = (string) _names[i];
+				if ( PerformanceCounterCategory.Exists(_category + ":" +  name) ){
+					PerformanceCounterCategory.Delete(_category + ":" +  name);
+				}
+			}
 
-			return counter;
+			if ( PerformanceCounterCategory.Exists(_category) ){
+				PerformanceCounterCategory.Delete(_category);
+			}
+
+			if ( PerformanceCounterCategory.Exists(_machineCategory) ){
+				//we do not know if we are the only app using this category.  Do not delete
+				//PerformanceCounterCategory.Delete(_machineCategory);
+			}
 		}
 
 		
