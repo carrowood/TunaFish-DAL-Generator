@@ -1,0 +1,28 @@
+
+Version: 0.3.1504.145				Date: 02-13-2004
+- In the base class, I was not creating a "IsNullxxx" for char, varchar, etc, 
+because you should be able to tell if a string is null without this method. 
+Unfortunately this confused people.  I decided to leave it in for strings to 
+be consistent.
+- Now checks for SQL2k isRowGUID property and doesn't try to update/insert that 
+col; before this, updating a column with the IsEowGuid SQL2k property set would
+fail IF the server had replication enabled.
+- Tests no longer try to set computed columns
+- Fixed error on "save as" where file path might be blank
+- You now get yes/no/cancel on app shutdown if changes are dirty
+- opening a saved file now sets chkAll* checkboxes more appropriately.
+
+Version: 0.3.1501.14440              Date: 02-10-2004
+- Computed columns are now read only.
+- Chaged default behave of counters to be disabled.
+
+Version: 0.3.1499.27768              Date: 02-08-2004
+- Added locking hint support for SQL2k servers
+- Added File->Save/SaveAs/Open/Close
+- Now has the ability to persist project settings (file-save)
+
+Version: 0.2.1492.29505           Date: 02-01-2004
+- Now includes metrics support (WMI).
+
+Version: 0.2.1489.1456              Date: 01-29-2004
+- user can now include date, time, and/or custom text in the stored proc names

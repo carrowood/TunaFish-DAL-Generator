@@ -1,0 +1,173 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.DAL.Generator", "Cybertivity.TunaFish\Cybertivity.DAL.Generator.csproj", "{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Data", "Cybertivity.DataLib\Cybertivity.Data.csproj", "{B8F7989F-4358-4A00-A170-494799F1924A}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.DAL.Generator.Common", "Cybertivity.TunaFish.Common\Cybertivity.DAL.Generator.Common.csproj", "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.CacheLib", "Cybertivity.CacheLib\Cybertivity.CacheLib.csproj", "{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.CacheLib.Test", "Cybertivity.CacheLib.Test\Cybertivity.CacheLib.Test.csproj", "{C89E71DE-67A0-4CF3-94BF-0174B916A6D6}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OutputPrototype", "OutputPrototype\OutputPrototype.csproj", "{A3B70C94-8F48-4A50-8808-E8E1F52DFA81}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OutputPrototypeTest", "OutputPrototypeTest\OutputPrototypeTest.csproj", "{E6232D10-110E-443A-B010-BB8B163A149B}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestConsoleApp", "ConsoleApplication1\TestConsoleApp.csproj", "{8B94649E-0EE2-4BFF-94B9-AD48900AED43}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "DataLayerGenerationUtility", "DataLayerGenerationUtility\DataLayerGenerationUtility.vdproj", "{CFE401DD-629D-4162-BDA8-20FC65DA755B}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Remote.InterfaceLib", "Cybertivity.Remote.InterfaceLib\Cybertivity.Remote.InterfaceLib.csproj", "{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Remote.Server", "Cybertivity.Remote.Server\Cybertivity.Remote.Server.csproj", "{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupRemoteServer", "SetupRemoteServer\SetupRemoteServer.vdproj", "{96DF25C0-E20C-48D7-9BF1-93D4E6A74728}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SourceCodeControl) = preSolution
+		SccNumberOfProjects = 13
+		SccProjectName0 = \u0022$/DotNet/TunaFish\u0022,\u0020UUKAAAAA
+		SccLocalPath0 = .
+		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
+		CanCheckoutShared = false
+		SolutionUniqueID = {7C02D5B2-1A0F-4F84-BCB1-A06B8F76BB7C}
+		SccProjectUniqueName1 = Cybertivity.DataLib\\Cybertivity.Data.csproj
+		SccProjectName1 = \u0022$/DotNet/TunaFish/Cybertivity.DataLib\u0022,\u0020QVKAAAAA
+		SccLocalPath1 = Cybertivity.DataLib
+		CanCheckoutShared = false
+		SccProjectUniqueName2 = Cybertivity.CacheLib\\Cybertivity.CacheLib.csproj
+		SccLocalPath2 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection2 = Cybertivity.CacheLib\\
+		SccProjectUniqueName3 = Cybertivity.CacheLib.Test\\Cybertivity.CacheLib.Test.csproj
+		SccLocalPath3 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection3 = Cybertivity.CacheLib.Test\\
+		SccProjectUniqueName4 = OutputPrototype\\OutputPrototype.csproj
+		SccLocalPath4 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection4 = OutputPrototype\\
+		SccProjectUniqueName5 = OutputPrototypeTest\\OutputPrototypeTest.csproj
+		SccLocalPath5 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection5 = OutputPrototypeTest\\
+		SccProjectUniqueName6 = DataLayerGenerationUtility\\DataLayerGenerationUtility.vdproj
+		SccLocalPath6 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection6 = DataLayerGenerationUtility\\
+		SccProjectUniqueName7 = ConsoleApplication1\\TestConsoleApp.csproj
+		SccProjectName7 = \u0022$/DotNet/TunaFish/ConsoleApplication1\u0022,\u0020GALAAAAA
+		SccLocalPath7 = ConsoleApplication1
+		CanCheckoutShared = false
+		SccProjectUniqueName8 = Cybertivity.Remote.InterfaceLib\\Cybertivity.Remote.InterfaceLib.csproj
+		SccLocalPath8 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection8 = Cybertivity.Remote.InterfaceLib\\
+		SccProjectUniqueName9 = Cybertivity.Remote.Server\\Cybertivity.Remote.Server.csproj
+		SccLocalPath9 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection9 = Cybertivity.Remote.Server\\
+		SccProjectUniqueName10 = SetupRemoteServer\\SetupRemoteServer.vdproj
+		SccLocalPath10 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection10 = SetupRemoteServer\\
+		SccProjectUniqueName11 = Cybertivity.TunaFish\\Cybertivity.DAL.Generator.csproj
+		SccProjectName11 = \u0022$/DotNet/TunaFish/Cybertivity.TunaFish\u0022,\u0020QWKAAAAA
+		SccLocalPath11 = Cybertivity.TunaFish
+		CanCheckoutShared = false
+		SccProjectUniqueName12 = Cybertivity.TunaFish.Common\\Cybertivity.DAL.Generator.Common.csproj
+		SccLocalPath12 = .
+		CanCheckoutShared = false
+		SccProjectFilePathRelativizedFromConnection12 = Cybertivity.TunaFish.Common\\
+	EndGlobalSection
+	GlobalSection(SolutionConfiguration) = preSolution
+		Debug = Debug
+		Release = Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}.Debug.ActiveCfg = Debug|.NET
+		{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}.Debug.Build.0 = Debug|.NET
+		{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}.Release.ActiveCfg = Release|.NET
+		{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}.Release.Build.0 = Release|.NET
+		{B8F7989F-4358-4A00-A170-494799F1924A}.Debug.ActiveCfg = Debug|.NET
+		{B8F7989F-4358-4A00-A170-494799F1924A}.Debug.Build.0 = Debug|.NET
+		{B8F7989F-4358-4A00-A170-494799F1924A}.Release.ActiveCfg = Release|.NET
+		{B8F7989F-4358-4A00-A170-494799F1924A}.Release.Build.0 = Release|.NET
+		{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}.Debug.ActiveCfg = Debug|.NET
+		{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}.Debug.Build.0 = Debug|.NET
+		{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}.Release.ActiveCfg = Release|.NET
+		{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}.Release.Build.0 = Release|.NET
+		{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}.Debug.ActiveCfg = Debug|.NET
+		{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}.Debug.Build.0 = Debug|.NET
+		{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}.Release.ActiveCfg = Release|.NET
+		{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}.Release.Build.0 = Release|.NET
+		{C89E71DE-67A0-4CF3-94BF-0174B916A6D6}.Debug.ActiveCfg = Debug|.NET
+		{C89E71DE-67A0-4CF3-94BF-0174B916A6D6}.Debug.Build.0 = Debug|.NET
+		{C89E71DE-67A0-4CF3-94BF-0174B916A6D6}.Release.ActiveCfg = Release|.NET
+		{C89E71DE-67A0-4CF3-94BF-0174B916A6D6}.Release.Build.0 = Release|.NET
+		{A3B70C94-8F48-4A50-8808-E8E1F52DFA81}.Debug.ActiveCfg = Debug|.NET
+		{A3B70C94-8F48-4A50-8808-E8E1F52DFA81}.Debug.Build.0 = Debug|.NET
+		{A3B70C94-8F48-4A50-8808-E8E1F52DFA81}.Release.ActiveCfg = Release|.NET
+		{A3B70C94-8F48-4A50-8808-E8E1F52DFA81}.Release.Build.0 = Release|.NET
+		{E6232D10-110E-443A-B010-BB8B163A149B}.Debug.ActiveCfg = Debug|.NET
+		{E6232D10-110E-443A-B010-BB8B163A149B}.Debug.Build.0 = Debug|.NET
+		{E6232D10-110E-443A-B010-BB8B163A149B}.Release.ActiveCfg = Release|.NET
+		{E6232D10-110E-443A-B010-BB8B163A149B}.Release.Build.0 = Release|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Debug.ActiveCfg = Debug|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Debug.Build.0 = Debug|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Release.ActiveCfg = Release|.NET
+		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Release.Build.0 = Release|.NET
+		{CFE401DD-629D-4162-BDA8-20FC65DA755B}.Debug.ActiveCfg = Debug
+		{CFE401DD-629D-4162-BDA8-20FC65DA755B}.Release.ActiveCfg = Release
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Debug.ActiveCfg = Debug|.NET
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Debug.Build.0 = Debug|.NET
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Release.ActiveCfg = Release|.NET
+		{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}.Release.Build.0 = Release|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Debug.ActiveCfg = Debug|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Debug.Build.0 = Debug|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Release.ActiveCfg = Release|.NET
+		{307C01FB-813D-4AE0-9CB0-E5EFE3C25AF3}.Release.Build.0 = Release|.NET
+		{96DF25C0-E20C-48D7-9BF1-93D4E6A74728}.Debug.ActiveCfg = Debug
+		{96DF25C0-E20C-48D7-9BF1-93D4E6A74728}.Release.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionItems) = postSolution
+		ChangeLog.txt = ChangeLog.txt
+		Cybertivity.DAL.snk = Cybertivity.DAL.snk
+		DALConfigurationGuide.html = DALConfigurationGuide.html
+		DALOverview.html = DALOverview.html
+		DevelopersGuide.html = DevelopersGuide.html
+		FAQ.txt = FAQ.txt
+		NOTICE.txt = NOTICE.txt
+		Remoting_tips.txt = Remoting_tips.txt
+		todo.txt = todo.txt
+		UsingDALGenUtil.html = UsingDALGenUtil.html
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal
