@@ -40,32 +40,41 @@ namespace Cybertivity.CacheLib.Test {
 
 		[Test]
 		public void maxEntriesStandardTest(){
-			ObjectCache myCache = new ObjectCache(10,2,false);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 10;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = false;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			MockCachedObject mock2 = new MockCachedObject("maxEntriesTest2");
 			MockCachedObject mock3 = new MockCachedObject("maxEntriesTest3");
 			myCache.Cache(mock1.Name,mock1);
 			myCache.Cache(mock2.Name,mock2);
 			myCache.Cache(mock3.Name,mock3);
-			Assertion.Assert("maxEntries not being respected when in Standard mode!", myCache.Count<=2);
-			Assertion.Assert("maxEntries did not equal 2!  It was: " + myCache.Count, myCache.Count==2);
+			Assertion.Assert("maxEntries not being respected when in Standard mode!", myCache.CacheStatistics.Count<=2);
+			Assertion.Assert("maxEntries did not equal 2!  It was: " + myCache.CacheStatistics.Count, myCache.CacheStatistics.Count==2);
 		}
 
 		[Test]
 		public void maxEntriesPopularTest(){
-			ObjectCache myCache = new ObjectCache(10,2,true);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 10;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = true;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			MockCachedObject mock2 = new MockCachedObject("maxEntriesTest2");
 			MockCachedObject mock3 = new MockCachedObject("maxEntriesTest3");
 			myCache.Cache(mock1.Name,mock1);
 			myCache.Cache(mock2.Name,mock2);
 			myCache.Cache(mock3.Name,mock3);
-			Assertion.Assert("maxEntries not being respected when in Popular mode!", myCache.Count<=2);
+			Assertion.Assert("maxEntries not being respected when in Popular mode!", myCache.CacheStatistics.Count<=2);
 		}
 
 		[Test]
 		public void alreadyInCacheTest(){
-			ObjectCache myCache = new ObjectCache(1,2,false);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 1;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = false;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			myCache.Cache(mock1.Name,mock1);
 			CacheResultCode returnCode = myCache.Cache(mock1.Name,mock1);
@@ -79,7 +88,10 @@ namespace Cybertivity.CacheLib.Test {
 		/// </summary>
 		[Test]
 		public void addingUnPopularObjectTest(){
-			ObjectCache myCache = new ObjectCache(10,2,true);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 10;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = true;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			MockCachedObject mock2 = new MockCachedObject("maxEntriesTest2");
 			MockCachedObject mock3 = new MockCachedObject("maxEntriesTest3");
@@ -94,7 +106,10 @@ namespace Cybertivity.CacheLib.Test {
 
 		[Test]
 		public void addingPopularObjectTest(){
-			ObjectCache myCache = new ObjectCache(10,2,true);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 10;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = true;
 			MockCachedObject mock1 = new MockCachedObject("addingPopularObjectTest1");
 			MockCachedObject mock2 = new MockCachedObject("addingPopularObjectTest2");
 			MockCachedObject mock3 = new MockCachedObject("addingPopularObjectTest3");
@@ -114,7 +129,10 @@ namespace Cybertivity.CacheLib.Test {
 
 		[Test]
 		public void removeFromCacheTest(){
-			ObjectCache myCache = new ObjectCache(10,2,true);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 10;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = true;
 			MockCachedObject mock1 = new MockCachedObject("addingPopularObjectTest1");
 			MockCachedObject mock2 = new MockCachedObject("addingPopularObjectTest2");
 			MockCachedObject mock3 = new MockCachedObject("addingPopularObjectTest3");
@@ -130,7 +148,10 @@ namespace Cybertivity.CacheLib.Test {
 
 		[Test]
 		public void addingToDisabledCacheTest(){
-			ObjectCache myCache = new ObjectCache(1,2,false);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 1;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = false;
 			myCache.Enabled = false;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			CacheResultCode returnCode = myCache.Cache(mock1.Name,mock1);
@@ -139,7 +160,10 @@ namespace Cybertivity.CacheLib.Test {
 
 		[Test]
 		public void queryingFromDisabledCacheTest(){
-			ObjectCache myCache = new ObjectCache(1,2,false);			
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 1;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = false;			
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			myCache.Cache(mock1.Name,mock1);
 			myCache.Enabled = false;
@@ -152,7 +176,10 @@ namespace Cybertivity.CacheLib.Test {
 
 		[Test]
 		public void flushTest(){
-			ObjectCache myCache = new ObjectCache(1,2,false);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 1;
+			myCache.MaxItems = 2;
+			myCache.UsePopularCaching = false;
 			MockCachedObject mock1 = new MockCachedObject("maxEntriesTest1");
 			myCache.Cache(mock1.Name,mock1);
 			myCache.Flush();
@@ -167,7 +194,10 @@ namespace Cybertivity.CacheLib.Test {
 		/// </summary>
 		[Test]
 		public void staleTest() {
-			ObjectCache myCache = new ObjectCache(1,5,true);
+			ObjectCache myCache = new ObjectCache();
+			myCache.UnusedThreshold = 1;
+			myCache.MaxItems = 5;
+			myCache.UsePopularCaching = true;
 			MockCachedObject mock = new MockCachedObject("staleTest");
 			myCache.Cache(mock.Name,mock);
 			Trace.WriteLine("Falling asleep for a 1 minute to test stale objects...");
