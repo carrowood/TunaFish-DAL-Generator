@@ -70,4 +70,31 @@ refresh of cache config
 
 
 
+-------------------
+06/20/2004
 
+remote IIS
+local
+http/soap ok
+http/bin ok
+tcp/bin ok if http://TTDEV01:80; url must match web config and include port
+tcp/soap ok if http://TTDEV01:80; url must match web config and include port
+
+remote app
+local
+http/soap ok
+http/bin ok
+tcp/bin ok
+tcp/soap ok
+* url will change based on settings;  both the protocol part ("http://") and the extension (*.bin")
+
+
+did I document the remote errors trick and why?
+
+
+The server authenticates the client once using the
+client's default credentials; subsequent calls from
+this client use the previously authenticated connection.
+
+
+DOES UPDATE CACHE WORK?

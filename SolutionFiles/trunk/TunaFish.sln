@@ -157,6 +157,7 @@ Global
 	GlobalSection(SolutionItems) = postSolution
 		ChangeLog.txt = ChangeLog.txt
 		Cybertivity.DAL.snk = Cybertivity.DAL.snk
+		DALConfigurationGuide.html = DALConfigurationGuide.html
 		DALOverview.html = DALOverview.html
 		DevelopersGuide.html = DevelopersGuide.html
 		FAQ.txt = FAQ.txt

@@ -13,8 +13,8 @@
 	H4 { MARGIN-RIGHT: 25%; BORDER-BOTTOM: thin double }
 	H1 { PADDING-BOTTOM: 0.5cm; MARGIN: 0.75cm 10% 1cm; COLOR: darkslateblue; BORDER-TOP-STYLE: double; TEXT-INDENT: 0cm; PADDING-TOP: 0.5cm; BORDER-RIGHT-STYLE: double; BORDER-LEFT-STYLE: double; BACKGROUND-COLOR: whitesmoke; TEXT-ALIGN: center; BORDER-BOTTOM-STYLE: double }
 	P.Warning { BORDER-RIGHT: thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: thin solid; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: thin solid; FONT-STYLE: italic; BACKGROUND-COLOR: peachpuff }
-	P.Tip { BORDER-RIGHT: thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: thin solid; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: thin solid; FONT-STYLE: italic; BACKGROUND-COLOR: lightyellow }
-	P.Code { BORDER-RIGHT: olive thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: olive thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 10%; BORDER-LEFT: olive thin solid; COLOR: green; TEXT-INDENT: 0cm; MARGIN-RIGHT: 10%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: olive thin solid; FONT-FAMILY: Monospace, Serif, Sans-Serif; BACKGROUND-COLOR: ivory }
+	P.Tip { BORDER-RIGHT: #9999ff thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: #9999ff thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: #9999ff thin solid; COLOR: navy; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: #9999ff thin solid; BACKGROUND-COLOR: lightyellow }
+	P.Code { BORDER-RIGHT: olive thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: olive thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 10%; BORDER-LEFT: olive thin solid; COLOR: darkgreen; TEXT-INDENT: 0cm; MARGIN-RIGHT: 10%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: olive thin solid; FONT-FAMILY: Monospace, Serif, Sans-Serif; BACKGROUND-COLOR: honeydew }
 		</STYLE>
 	</head>
 	<body>
@@ -67,7 +67,7 @@
 						space.&nbsp; They contain the bulk of the logic provided by the DAL.&nbsp; 
 						These should not be modified.&nbsp; For our example table discussed above, the 
 						class name would be "CustomerBase".</P>
-					<P class="Warning">Warning:
+					<P class="Warning"><STRONG>Warning</STRONG>
 						<BR>
 					Never modify a "Base Class".&nbsp; Modify the matching "User Class" instead.
 					<P></P>
@@ -77,8 +77,9 @@
 						each base class. These wrap the base class to provide the developer an area to 
 						enhance functionality and add custom code. For our example table discussed 
 						above, the class name would be "Customer".</P>
-					<P class="Tip">TIP:<BR>
-						Use this class to add functionality and custom code.</P>
+					<P class="Tip"><STRONG>Tip</STRONG><BR>
+						Use this class to add functionality and custom code.&nbsp; Be careful not to 
+						overwrite your custom code when generating a new datalayer.</P>
 					<H4>
 						Collection&nbsp;Classes</H4>
 					<P>These classes reside in the "..DataLayer.DBObjects" name space&nbsp; .For our 
@@ -89,14 +90,15 @@
 						from the table.&nbsp; Developers&nbsp;can add functionality to this class as 
 						needed.&nbsp;</P>
 					<P></P>
-					<P class="Tip">TIP:<BR>
-						Use this class to add functionality and custom code.</P>
+					<P class="Tip"><STRONG>Tip</STRONG><BR>
+						Use this class to add functionality and custom code.&nbsp; Be careful not to 
+						overwrite your custom code when generating a new datalayer.</P>
 					<H4>The DataLayer Class</H4>
 					<P class="">A special class is generated called "DataLayer".&nbsp; This class keeps 
 						a reference to the connection string or remote servers needed to contact the 
 						database.&nbsp; Also, convienence methods exist to create the "User" classes.
 					</P>
-					<P class="Warning">Warning:
+					<P class="Warning"><STRONG>Warning</STRONG>
 						<BR>
 						Never modify&nbsp;the "DataLayer" class.&nbsp; Modify the matching "User Class" 
 						instead.
