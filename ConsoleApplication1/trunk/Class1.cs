@@ -19,8 +19,18 @@ namespace ConsoleApplication1
 		static void Main(string[] args) {
 			try{
 				if ( PerformanceCounterCategory.Exists("ConsoleApplication1") ){
-					PerformanceCounterCategory.Delete("ConsoleApplication1");
-				}/*
+					//PerformanceCounterCategory.Delete("ConsoleApplication1");
+				}				
+				/*
+				if ( PerformanceCounterCategory.Exists("App1") ){
+					PerformanceCounterCategory.Delete("App1");
+				}
+				if ( PerformanceCounterCategory.Exists("App1:AddressBase") ){
+					PerformanceCounterCategory.Delete("App1:AddressBase");
+				}
+				if ( PerformanceCounterCategory.Exists("App1:BankruptcyBase") ){
+					PerformanceCounterCategory.Delete("App1:BankruptcyBase");
+				}
 				if ( PerformanceCounterCategory.Exists("MachineDataLayerCache") ){
 					PerformanceCounterCategory.Delete("MachineDataLayerCache");
 				}
@@ -42,7 +52,7 @@ namespace ConsoleApplication1
 				Bankruptcy.UsePopularCaching = false;
 */
 				//string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
-				string _connString = "server=127.0.0.1;database=Chris;integrated security=SSPI;";
+				string _connString = "server=127.0.0.1;database=Teletrack;integrated security=SSPI;";
 				DataLayer _dl = new DataLayer(_connString);
 
 				Address add1 = _dl.Address();
@@ -63,10 +73,10 @@ namespace ConsoleApplication1
 
 					Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
 
-					//if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
+					if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
 
 					//test to see if counters reset when category is dropped/added
-					/*
+					
 					if(DateTime.Now.Second>30){
 						Bankruptcy b = _dl.Bankruptcy();
 						PopulateMembers(b,1);
@@ -80,7 +90,7 @@ namespace ConsoleApplication1
 						Bankruptcy.QueryCache(b.BkrptcyId);
 						Bankruptcy.QueryCache(b.BkrptcyId);
 					}
-*/
+
 					Address.QueryCache(add1.AddressId);
 					Address.QueryCache(add2.AddressId);
 
@@ -167,7 +177,7 @@ namespace ConsoleApplication1
 			add1.Wkstate = intString;
 			add1.Zip = intString;
 		}
-/*
+
 		private static void PopulateMembers( Teletrack.Common.DataLayer.DBObjects.Bankruptcy  c1, int i){
 			string intString = Convert.ToString(i);
 			c1.StatusDate = DateTime.Now;
@@ -188,7 +198,7 @@ namespace ConsoleApplication1
 
 		}
 
-*/
+
 	}
 
 	public class MockCachedObject : ICachedObject{
