@@ -85,6 +85,7 @@
 										wait&nbsp; indefinintely.&nbsp; This is not recommended. .&nbsp; This value is 
 										ignored when running under IIS; instead it should be configured in the remoting 
 										section.<BR>
+										<BR>
 										<DD>
 											<DT>appSettings:Port
 												<DD>
@@ -106,12 +107,24 @@
 															should be defined containing ONLY the value for custom errors.&nbsp; See this 
 															link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
 																Microsoft's MSDN website</A>&nbsp;for details on the remoting section
-															<DD>
-															</DD>
-					</DL>
-					<P>&nbsp;&nbsp;&nbsp;&nbsp; Also, the CacheDefaults section and the log4net 
-						sections should be configured.&nbsp; They are explained in the DAL 
-						Configuration Guide</P>
+															<BR>
+															<BR>
+															<DT>appSettings:ChannelType
+																<DD>
+																	This value determines whether the server uses the HTTP protocol or the TCP 
+																	protocol. Values should be either "tcp" or "http".&nbsp; If the value is not 
+																	one of these two, or if the value is omitted, it will default to "http".&nbsp; 
+																	While TCP with a FormatterType of "binary" (see below)&nbsp;may give the best 
+																	performance, the "timeout" value above is&nbsp;ignored in this mode.&nbsp;<BR>
+																	<DT>appSettings:FormatterType
+																		<DD>
+																			This&nbsp;&nbsp;value determines the format of the data being sent across the 
+																			channel.&nbsp; It should be either "binary" or "soap". If the value is not one 
+																			of these two, or if the value is omitted, it will default to "soap".&nbsp;
+																			<DD>
+																				&nbsp;</DD></DL>
+					<P>&nbsp;&nbsp;&nbsp; Also, the CacheDefaults section and the log4net sections 
+						should be configured.&nbsp; They are explained in the DAL Configuration Guide</P>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; Changes to the configuration file are read at the next 
 						client request.</P>
 					<P>&nbsp;</P>
