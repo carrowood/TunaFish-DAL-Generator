@@ -162,7 +162,7 @@ namespace Cybertivity.TunaFish.CodeGen
 					if(_primaryKey!=null){
 						_sb.Append("			list.Add(\""+
 							StringUtils.DBTableNameToTitleCase(t.TableName)
-							+"Base\");\r\n");
+							+"\");\r\n");
 					}
 				}
 			}
