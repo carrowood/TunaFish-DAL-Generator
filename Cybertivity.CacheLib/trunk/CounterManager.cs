@@ -28,7 +28,7 @@ namespace Cybertivity.CacheLib {
 
 		#region Increment Counters
 		internal static void IncrementNumberHits(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberHits"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberHits"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberCacheHits"];
@@ -39,7 +39,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberMisses(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberMisses"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberMisses"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberMisses"];
@@ -50,7 +50,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberCached(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberCached"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberCached"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberCached"];
@@ -61,7 +61,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberRequestsDeclined(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberRequestsDeclined"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberRequestsDeclined"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberRequestsDeclined"];
@@ -72,7 +72,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberUpdates(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberUpdates"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberUpdates"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberUpdates"];
@@ -83,7 +83,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberFlushes(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberFlushes"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberFlushes"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberFlushes"];
@@ -94,7 +94,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberQueries(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberQueries"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberQueries"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberQueries"];
@@ -105,7 +105,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberRemovals(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberRemovals"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberRemovals"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberRemovals"];
@@ -116,7 +116,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberUnusedRemovals(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberMaxLifeRemovals"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberMaxLifeRemovals"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberMaxLifeRemovals"];
@@ -127,7 +127,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		internal static void IncrementNumberMaxLifeRemovals(string cacheName){
-			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+"CacheNumberMaxLifeRemovals"];
+			PerformanceCounter c = (PerformanceCounter) _counters[cacheName+":CacheNumberMaxLifeRemovals"];
 			if (c!=null) c.Increment();
 
 			c = (PerformanceCounter) _counters["TotalNumberMaxLifeRemovals"];
@@ -177,95 +177,38 @@ namespace Cybertivity.CacheLib {
 			}else{
 				LoadExistingMachineCounters();
 			}
-			//SetUpApplicationTotalCounters();
+			SetUpApplicationTotalCounters();
 			SetUpPerCacheCounters(filteredNames);
 
 		}
 
 		private static void CreateCategory(string name, string desc, CounterCreationDataCollection ccdc, bool overwriteExisting){
-			if(overwriteExisting){
-				DeleteCategory(name);
-				PerformanceCounterCategory.Create(name, desc, ccdc);
-			}else if (!PerformanceCounterCategory.Exists(name)){
-				PerformanceCounterCategory.Create(name, desc, ccdc);
+			try{
+				if(overwriteExisting){
+					DeleteCategory(name);
+					PerformanceCounterCategory.Create(name, desc, ccdc);
+				}else if (!PerformanceCounterCategory.Exists(name)){
+					PerformanceCounterCategory.Create(name, desc, ccdc);
+				}
+			}catch(InvalidOperationException e){
+				System.Diagnostics.Trace.WriteLine("Error creating category "+name+": "+ e.ToString());
+				System.Diagnostics.Trace.WriteLine(e.StackTrace);
+			}catch(System.ComponentModel.Win32Exception e){
+				System.Diagnostics.Trace.WriteLine("Error creating category "+name+": "+ e.ToString());
+				System.Diagnostics.Trace.WriteLine(e.StackTrace);
 			}
 		}
 
 		private static void DeleteCategory(string name){
-			if ( PerformanceCounterCategory.Exists(name) ){
-				PerformanceCounterCategory.Delete(name);
+			try{
+				if ( PerformanceCounterCategory.Exists(name) ){
+					PerformanceCounterCategory.Delete(name);
+				}
+			}catch(System.ComponentModel.Win32Exception e){
+				System.Diagnostics.Trace.WriteLine("Error deleting category "+name+": "+ e.ToString());
+				System.Diagnostics.Trace.WriteLine(e.StackTrace);
 			}
 		}
-/*
-		private bool CategoryExists(string name){
-			PerformanceCounterCategory[] categories = PerformanceCounterCategory.GetCategories();
-			for(int i=0; i<categories.Length ;i++){
-				PerformanceCounterCategory cat = (PerformanceCounterCategory) categories[i];
-				//System.Diagnostics.Trace.WriteLine("Category=" + cat.CategoryName + "; " + cat.CategoryHelp);
-				if(cat.CategoryName==_machineCategory){
-					return exists;
-				}
-			}
-			return false;
-		}
-*//*
-		private static void RecreateCategories(){
-
-			PerformanceCounterCategory[] categories = PerformanceCounterCategory.GetCategories();
-			for(int i=0; i<categories.Length ;i++){
-				PerformanceCounterCategory cat = (PerformanceCounterCategory) categories[i];
-				//System.Diagnostics.Trace.WriteLine("Category=" + cat.CategoryName + "; " + cat.CategoryHelp);
-				if(cat.CategoryName==_machineCategory){
-					if(cat.GetCounters().Length==0){
-						//Delete/Create the category.
-						PerformanceCounterCategory.Delete(_machineCategory);
-						_machineCountersInitialized = false;
-					}else{
-						_machineCountersInitialized = true;
-					}
-				}
-			}
-
-			//SETUP CATEGORY
-			//You can't add any performance counters to a _category once you've created it
-			//deleting it resets any existing counters
-			if ( PerformanceCounterCategory.Exists(_category) ){
-				PerformanceCounterCategory.Delete(_category);
-			}
-			if ( !PerformanceCounterCategory.Exists(_category) ) {
-
-				// Create the category.
-				PerformanceCounterCategory.Create(_category, 
-					"DataLayer object caching metrics.", 
-					_AppCCDC);
-			}
-
-			if ( !PerformanceCounterCategory.Exists(_machineCategory) ) {
-
-				// Create the category.
-				PerformanceCounterCategory.Create(_machineCategory, 
-					"DataLayer object caching metrics for all applications on this machine.", 
-					_MachineCCDC);
-			}else{
-				//okay, it exists; but is it populated?
-				categories = PerformanceCounterCategory.GetCategories();
-				for(int i=0; i<categories.Length ;i++){
-					PerformanceCounterCategory cat = (PerformanceCounterCategory) categories[i];
-					if(cat.CategoryName==_machineCategory){
-						if(cat.GetCounters().Length==0){
-							//Delete/Create the category.
-							PerformanceCounterCategory.Delete(_machineCategory);
-							_machineCountersInitialized = false;
-							PerformanceCounterCategory.Create(_machineCategory, 
-								"DataLayer object caching metrics for all applications on this machine.", 
-								_MachineCCDC);
-							_machineCountersInitialized = true;
-						}
-					}
-				}
-			}
-		}
-*/
 
 		private static void LoadExistingMachineCounters(){
 			PerformanceCounterCategory[] categories = PerformanceCounterCategory.GetCategories();
@@ -487,18 +430,19 @@ namespace Cybertivity.CacheLib {
 			for(int i=0; i<_names.Count; i++){  //for each name
 				string name = (string) _names[i];
 				if ( PerformanceCounterCategory.Exists(_category + ":" +  name) ){
-					PerformanceCounterCategory.Delete(_category + ":" +  name);
+					DeleteCategory(_category + ":" +  name);
 				}
 			}
 
 			if ( PerformanceCounterCategory.Exists(_category) ){
-				PerformanceCounterCategory.Delete(_category);
+				DeleteCategory(_category);
 			}
 
-			if ( PerformanceCounterCategory.Exists(_machineCategory) ){
-				//we do not know if we are the only app using this category.  Do not delete
-				//PerformanceCounterCategory.Delete(_machineCategory);
-			}
+			//we do not know if we are the only app using this category.  Do not delete
+			//if ( PerformanceCounterCategory.Exists(_machineCategory) ){
+			//DeleteCategory(_machineCategory);
+			//}
+
 		}
 
 		

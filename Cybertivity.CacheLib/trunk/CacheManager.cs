@@ -53,11 +53,11 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(obj);
 			CacheResultCode result = objCache.Cache(obj.GetCacheKey(), obj);
 			if(result==CacheResultCode.ADDED_TO_CACHE_OK){
-				CounterManager.IncrementNumberCached(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberCached(obj.GetCacheObjectType());
 			}else if(result==CacheResultCode.ADDED_TO_CACHE_FAIL){
-				CounterManager.IncrementNumberRequestsDeclined(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberRequestsDeclined(obj.GetCacheObjectType());
 			}else if(result==CacheResultCode.ALREADY_IN_CACHE){
-				CounterManager.IncrementNumberUpdates(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberUpdates(obj.GetCacheObjectType());
 			}
 			return result;
 		}
@@ -66,11 +66,11 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(obj);
 			CacheResultCode result = objCache.Cache(key, obj);
 			if(result==CacheResultCode.ADDED_TO_CACHE_OK){
-				CounterManager.IncrementNumberCached(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberCached(obj.GetCacheObjectType());
 			}else if(result==CacheResultCode.ADDED_TO_CACHE_FAIL){
-				CounterManager.IncrementNumberRequestsDeclined(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberRequestsDeclined(obj.GetCacheObjectType());
 			}else if(result==CacheResultCode.ALREADY_IN_CACHE){
-				CounterManager.IncrementNumberUpdates(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberUpdates(obj.GetCacheObjectType());
 			}
 			return result;
 		}
@@ -104,7 +104,7 @@ namespace Cybertivity.CacheLib {
 		public void FlushCache(ICachedObject obj, bool resetQueryCounts, bool resetNumCacheHits){
 			ObjectCache objCache = GetClassCache(obj);
 			objCache.Flush(resetQueryCounts,resetNumCacheHits);
-			CounterManager.IncrementNumberFlushes(obj.GetType().Name.ToString());
+			CounterManager.IncrementNumberFlushes(obj.GetCacheObjectType());
 		}
 
 		/// <summary>
@@ -115,7 +115,7 @@ namespace Cybertivity.CacheLib {
 		public void FlushCache(ICachedObject obj){
 			ObjectCache objCache = GetClassCache(obj);
 			objCache.Flush();
-			CounterManager.IncrementNumberFlushes(obj.GetType().Name.ToString());
+			CounterManager.IncrementNumberFlushes(obj.GetCacheObjectType());
 		}
 
 		/// <summary>
@@ -128,14 +128,14 @@ namespace Cybertivity.CacheLib {
 		public ICachedObject QueryCache(ICachedObject obj, object key){	
 			ObjectCache objCache = GetClassCache(obj);
 
-			if(objCache.Enabled) CounterManager.IncrementNumberQueries(obj.GetType().Name.ToString());
+			if(objCache.Enabled) CounterManager.IncrementNumberQueries(obj.GetCacheObjectType());
 			bool isHit = false;  
 			ICachedObject objReturned = (ICachedObject) objCache.QueryCache(key, out isHit);
 
 			if(isHit){
-				CounterManager.IncrementNumberHits(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberHits(obj.GetCacheObjectType());
 			}else{
-				CounterManager.IncrementNumberMisses(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberMisses(obj.GetCacheObjectType());
 			}
 
 			return objReturned;
@@ -171,7 +171,7 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(obj);
 			CacheResultCode result = objCache.RemoveFromCache( key);
 			if(result==CacheResultCode.REMOVE_SUCCESS){
-				CounterManager.IncrementNumberRemovals(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberRemovals(obj.GetCacheObjectType());
 			}
 		}
 
@@ -182,7 +182,7 @@ namespace Cybertivity.CacheLib {
 			ObjectCache objCache = GetClassCache(obj);
 			CacheResultCode result = objCache.RemoveFromCache(obj.GetCacheKey());
 			if(result==CacheResultCode.REMOVE_SUCCESS){
-				CounterManager.IncrementNumberRemovals(obj.GetType().Name.ToString());
+				CounterManager.IncrementNumberRemovals(obj.GetCacheObjectType());
 			}
 	}
 
@@ -307,7 +307,7 @@ namespace Cybertivity.CacheLib {
 		}
 
 		/// <summary>
-		/// Deconstructor.  Same as Dispose() excepth that it calls the vase dispose for you.
+		/// Deconstructor.  Same as Dispose() except that it calls the vase dispose for you.
 		/// </summary>
 		~CacheManager(){
 			CounterManager.CleanUpCategories();
