@@ -381,7 +381,10 @@ namespace Cybertivity.TunaFish.CodeGen
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 			while(enumColumns.MoveNext()){
 				IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
-				if(c.DataType.Name!="SqlString"){
+				//I was not doing this for char, varchar, etc, but it confised people.
+				//Even though you should be able to tell if a string is null without this method
+				//I decided to leave it in for strings to be consistent.
+				//if(c.DataType.Name!="SqlString"){
 					string s = StringUtils.DBTableNameToTitleCase(c.Name);
 					_sb.Append("\r\n");
 					_sb.Append("		/// <summary>\r\n");
@@ -391,7 +394,7 @@ namespace Cybertivity.TunaFish.CodeGen
 					_sb.Append("			return this._data." + s + ".IsNull;\r\n");
 					_sb.Append("		}\r\n");
 					_sb.Append("\r\n");
-				}
+				//}
 			}
 		}
 
