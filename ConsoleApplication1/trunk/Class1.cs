@@ -182,7 +182,7 @@ namespace ConsoleApplication1
 
 		private static void PopulateMembers( Teletrack.Common.DataLayer.DBObjects.Bankruptcy  c1, int i){
 			string intString = Convert.ToString(i);
-			c1.StatusDate = DateTime.Now;
+			//c1.StatusDate = DateTime.Now;
 			c1.Address = intString;
 			c1.Office = intString;
 			c1.JudgeTrustee = intString;
@@ -196,7 +196,7 @@ namespace ConsoleApplication1
 			c1.CaseDate = DateTime.Now;
 			c1.Chapter = intString;
 			c1.DischargedDate = DateTime.Now;
-			c1.Status = intString;
+			//c1.Status = intString;
 
 		}
 
