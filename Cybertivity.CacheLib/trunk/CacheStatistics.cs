@@ -5,6 +5,7 @@ namespace Cybertivity.CacheLib
 	/// <summary>
 	/// Statistics for a cache (ObjectCache class)
 	/// </summary>
+	[Serializable]
 	public class CacheStatistics
 	{
 		#region Members

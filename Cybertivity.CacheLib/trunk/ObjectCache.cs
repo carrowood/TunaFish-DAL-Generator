@@ -23,17 +23,14 @@ namespace Cybertivity.CacheLib
 	public class ObjectCache
 	{
 		#region Members
-		private int _unusedThreshold = 5; //minutes
-		private int _maxLife = 5;  //minutes
-		private int _maxItems = 50;
-		private bool _enabled = true;
-		private bool _usePopularCaching = true;
+
 		private Hashtable _cacheTable = new Hashtable(50);
 		private Hashtable _lastQueryTimePerKey = new Hashtable(50);
 		private Hashtable _lastHitTimePerKey = new Hashtable(50);
 		private Hashtable _numQueriesPerKey = new Hashtable(50);
 		private Hashtable _timeCached = new Hashtable(50);
 
+		private CacheConfig _config = null;
 		private CacheStatistics _statistics = new CacheStatistics();
 		#endregion Members
 		
@@ -70,8 +67,9 @@ namespace Cybertivity.CacheLib
 		/// <summary>
 		/// Constucts a new ObjectCache using default values 		
 		/// </summary>
-		public ObjectCache( )
+		public ObjectCache(string cacheName )
 		{
+			_config = new CacheConfig(cacheName);
 		}
 
 		#endregion Constructors
@@ -91,7 +89,7 @@ namespace Cybertivity.CacheLib
 			isHit=false;
 
 			//if caching is not enabled, or invalid key
-			if(!_enabled || key==null){
+			if(!_config.Enabled || key==null){
 				return null;
 			}			
 			_statistics.IncrementNumQueries();				
@@ -133,9 +131,9 @@ namespace Cybertivity.CacheLib
 		/// minutes than the allowed UnusedThreshold
 		/// </summary>
 		private void RemoveUnusedObjects(){
-			if(UnusedThreshold==0) return;
+			if(_config.UnusedThreshold==0) return;
 			DateTime now = DateTime.Now;
-			DateTime oldestTimeAllowed = now.AddMinutes(-1 * _unusedThreshold);
+			DateTime oldestTimeAllowed = now.AddMinutes(-1 * _config.UnusedThreshold);
 			IDictionaryEnumerator e = _timeCached.GetEnumerator();
 			//ArrayList toRemove = new ArrayList(10);
 			
@@ -147,7 +145,7 @@ namespace Cybertivity.CacheLib
 						//unused, remove
 						if(_cacheTable.ContainsKey(obj)==true){
 							ICachedObject iObj = (ICachedObject) _cacheTable[obj];	
-							CounterManager.IncrementNumberUnusedRemovals(iObj.GetCacheObjectType());
+//							CounterManager.IncrementNumberUnusedRemovals(iObj.GetType());
 						}
 						RemoveFromCache(obj);
 						//toRemove.Add(obj);
@@ -164,10 +162,10 @@ namespace Cybertivity.CacheLib
 		/// Removes any objects that are older than the allowed MaxLife
 		/// </summary>
 		private void RemoveExpiredObjects(){
-			if(_maxLife==0) return;
+			if(_config.MaxLife==0) return;
 			DateTime now = DateTime.Now;
 			//ArrayList toRemove = new ArrayList(10);
-			DateTime oldestTimeAllowed = now.AddMinutes(-1 * _maxLife);
+			DateTime oldestTimeAllowed = now.AddMinutes(-1 * _config.MaxLife);
 			IDictionaryEnumerator e = _timeCached.GetEnumerator();
 			lock (e){
 				while(e.MoveNext()) {
@@ -177,7 +175,7 @@ namespace Cybertivity.CacheLib
 						//expired, remove
 						RemoveFromCache(obj);
 						ICachedObject iObj = (ICachedObject) obj;
-						CounterManager.IncrementNumberMaxLifeRemovals(iObj.GetCacheObjectType());
+//						CounterManager.IncrementNumberMaxLifeRemovals(iObj.GetType());
 						//toRemove.Add(obj);
 					}
 				}	
@@ -200,7 +198,7 @@ namespace Cybertivity.CacheLib
 		/// <returns>int indicating whether it was added to the cache</returns>
 		public CacheResultCode Cache(object key, ICachedObject obj)
 		{
-			if (!_enabled) 
+			if (!_config.Enabled) 
 			{
 				return CacheResultCode.ADDED_TO_CACHE_FAIL;
 			}
@@ -217,7 +215,7 @@ namespace Cybertivity.CacheLib
 			}
 			
 			//if the cache is not full, add it
-			if(_cacheTable.Count < _maxItems)
+			if(_cacheTable.Count < _config.MaxItems)
 			{
 				//add or update time cached
 				_timeCached[key] = DateTime.Now; 
@@ -231,7 +229,7 @@ namespace Cybertivity.CacheLib
 			//performed for this object. If the this has more lookups than the least 
 			//most popular item, add it and remove the least popular.  It sucks to not
 			//be popular, huh?
-			if(_usePopularCaching)
+			if(_config.UsePopularCaching)
 			{
 				object keyToRemove = FindLeastPopularKeyInCache();
 				if(keyToRemove==null){
@@ -253,7 +251,7 @@ namespace Cybertivity.CacheLib
 			}
 			else
 			{
-				if(_maxItems==0) //unlimited
+				if(_config.MaxItems==0) //unlimited
 				{
 					return AddToCache(key,obj);
 				}
@@ -496,90 +494,12 @@ namespace Cybertivity.CacheLib
 		#region Properties
 
 
-
 		/// <summary>
-		/// If true, the items in this cache are the n most queried items
-		/// If false, then the items in the cache are simply the last n items queried
-		/// requested that were not cached.
+		/// Returns a CacheConfig object for this cache containing configuration information
 		/// </summary>
-
-		//TODO: Should the popular caching consider number of queries for all time or just 
-		//those within the UnusedThreshold limit (or MaxLife limit) ?!?
-
-		public bool UsePopularCaching {
+		public CacheConfig CacheConfig {
 			get {
-				return _usePopularCaching;
-			}
-			set {
-				_usePopularCaching = value;
-			}
-		}
-
-		/// <summary>
-		/// No objects will be added to the cache and no queries performed unless this 
-		/// is true.  It does not clear the cached data, but items in the cache may go 
-		/// stale if it is left disabled longer than the unusedThreshold value.
-		/// Also, items may be removed if they are older than the MaxLife setting
-		/// </summary>
-		public bool Enabled {
-			get {
-				return _enabled;
-			}
-			set {
-				_enabled = value;
-			}
-		}
-
-		/// <summary>
-		/// The number of minutes an item will remain in cache without any requests 
-		/// for it. Set to 0 for unlimited.  This should be less than MaxLife for it
-		/// to be effective (unless maxlife is 0).
-		/// </summary>
-		public int UnusedThreshold {
-			get {
-				return _unusedThreshold;
-			}
-			set {
-				_unusedThreshold = value;
-			}
-		}
-
-		/// <summary>
-		/// The number of minutes an item will remain in cache regardless of all other 
-		/// factors.  Set to zero to disable this behaviour. This should be more than 
-		/// the UnusedThreshold or else UnusedThreshold will be uneffective.
-		/// </summary>
-		public int MaxLife {
-			get {
-				return _maxLife;
-			}
-			set {
-				_maxLife = value;
-			}
-		}
-
-		/// <summary>
-		/// The maximum number of items to cache for this class. Set to 0 for unlimited.  If unlimited, 
-		/// then "Popular Caching" is disabled since it makes no sense.  Also, if you
-		/// are lowering this value and the queue is full, some items will be removed from 
-		/// the queue.  Which items are removed depends on the "usePopularCaching" setting.
-		/// </summary>
-		public int MaxItems {
-			get {
-				return _maxItems;
-			}
-			set {
-				_maxItems = value;
-				if(value==0){
-					_usePopularCaching = false;
-				}
-				while(_cacheTable.Count > _maxItems){
-					if(_usePopularCaching){
-						RemoveLeastPopularKeyFromCache();
-					}else{						
-						RemoveOldestItemFromCache();
-					}
-				}
+				return _config;
 			}
 		}
 

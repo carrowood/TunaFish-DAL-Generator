@@ -98,7 +98,7 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "CacheConfiguration.cs"
+                    RelPath = "CacheConfig.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
@@ -118,8 +118,8 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "CounterManager.cs"
-                    SubType = "Code"
+                    RelPath = "ConfigFileWatcher.cs"
+                    SubType = "Component"
                     BuildAction = "Compile"
                 />
                 <File
