@@ -38,24 +38,48 @@ namespace Cybertivity.Remote.InterfaceLib
 		#endregion Local Members
 
 		#region Properties
+		/// <summary>
+		/// The URL that this server should connect to.  Here is an example:
+		/// http://192.168.0.50:1234/DBHelper.soap
+		/// </summary>
 		public string URL {
 			get { return _URL; }
 			set { _URL = value ;
 			}
 		} 
 
+		/// <summary>
+		/// Weight can be any float (±1.5 × 10^-45 to ±3.4 × 10^38)
+		/// 
+		/// Weight refers to what percentage of *requests* will be sent to a server.
+		/// - each cacheserver has a weight; the default is 0 if not specified
+		/// - the weight of all cacheservers that are not set to 100 are added; let's refer to this as X.
+		/// - if n cache servers set to 100, the they are assigned the remaining amount (100-X)/n
+		/// - a weight of 0 will never be called (disabled)
+		/// - if the sum of servers not set to 100 is greater than 100 (or equal to?)
+		/// then all nonzero servers will be set to 100/(number of nonzero servers)
+		/// - any server set to >100 is 100
+		/// - if X is less than 100 and there are none that are specified as 100 (or greater) (to make up the difference)
+		/// then they ALL will be set to 100/(number of nonzero servers)
+		/// </summary>
 		public float Weight {
 			get { return _weight; }
 			set { _weight = value ;
 			}
 		} 
 
+		/// <summary>
+		/// MaxAllowedConsecutiveFailures can be 0-255;  0 means to never take the server offline		
+		/// </summary>
 		public byte MaxAllowedConsecutiveFailures {
 			get { return _maxAllowedConsecutiveFailures; }
 			set { _maxAllowedConsecutiveFailures = value ;
 			}
 		} 
 
+		/// <summary>
+		/// SecondsBeforeRetryAfterOffline can be 0-255 (Default=90); To request an inifinite time-out period, specify -1.
+		/// </summary>
 		public ushort SecondsBeforeRetryAfterOffline {
 			get { return _secondsBeforeRetryAfterOffline; }
 			set { _secondsBeforeRetryAfterOffline = value ;
@@ -80,6 +104,10 @@ namespace Cybertivity.Remote.InterfaceLib
 			}
 		}   
 
+		/// <summary>
+		/// When the remote server is running in IIS, this allows IIS to authenticate the client by 
+		/// its Windows credentials.
+		/// </summary>
 		public bool UseIntegratedAuth{
 			get{ return _useIntegratedAuth;}
 			set{_useIntegratedAuth=value;}
