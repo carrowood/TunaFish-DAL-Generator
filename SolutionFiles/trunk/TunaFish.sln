@@ -157,10 +157,13 @@ Global
 	GlobalSection(SolutionItems) = postSolution
 		ChangeLog.txt = ChangeLog.txt
 		Cybertivity.DAL.snk = Cybertivity.DAL.snk
+		DALOverview.html = DALOverview.html
 		DevelopersGuide.html = DevelopersGuide.html
 		FAQ.txt = FAQ.txt
+		NOTICE.txt = NOTICE.txt
 		Remoting_tips.txt = Remoting_tips.txt
 		todo.txt = todo.txt
+		UsingDALGenUtil.html = UsingDALGenUtil.html
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 	EndGlobalSection

@@ -4,36 +4,26 @@
 		<title></title>
 		<meta content="Microsoft Visual Studio .NET 7.1" name="GENERATOR">
 		<meta content="http://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema">
-		<STYLE>P {
-	TEXT-INDENT: 1cm
-}
-.DefTerm {
-	BORDER-TOP-WIDTH: thin; BORDER-LEFT-WIDTH: thin; BORDER-BOTTOM-WIDTH: thin; MARGIN-BOTTOM: 0px; TEXT-INDENT: 0px; BACKGROUND-COLOR: whitesmoke; BORDER-RIGHT-WIDTH: thin
-}
-.Def {
-	MARGIN-TOP: 0px; MARGIN-LEFT: 1cm; TEXT-INDENT: 0px; MARGIN-RIGHT: 20px
-}
-H1 {
-	PADDING-BOTTOM: 1cm; FONT-FAMILY: Arial
-}
-H3 {
-	BORDER-TOP: mediumpurple thin solid; FONT-FAMILY: Arial; BACKGROUND-COLOR: lavender
-}
-BODY {
-	FONT-FAMILY: Arial, Tahoma, 'Times New Roman'
-}
-H4 {
-	MARGIN-RIGHT: 25%; BORDER-BOTTOM: thin double
-}
+		<STYLE>
+	P { TEXT-INDENT: 1cm }
+	.DefTerm { BORDER-TOP-WIDTH: thin; BORDER-LEFT-WIDTH: thin; BORDER-BOTTOM-WIDTH: thin; MARGIN-BOTTOM: 0px; TEXT-INDENT: 0px; BACKGROUND-COLOR: whitesmoke; BORDER-RIGHT-WIDTH: thin }
+	.Def { MARGIN-TOP: 0px; MARGIN-LEFT: 1cm; TEXT-INDENT: 0px; MARGIN-RIGHT: 20px }
+	H3 { BORDER-TOP: mediumpurple thin solid; FONT-FAMILY: Arial; BACKGROUND-COLOR: lavender }
+	BODY { FONT-FAMILY: Arial, Tahoma, 'Times New Roman' }
+	H4 { MARGIN-RIGHT: 25%; BORDER-BOTTOM: thin double }
+	H1 { PADDING-BOTTOM: 0.5cm; MARGIN: 0.75cm 10% 1cm; COLOR: darkslateblue; BORDER-TOP-STYLE: double; TEXT-INDENT: 0cm; PADDING-TOP: 0.5cm; BORDER-RIGHT-STYLE: double; BORDER-LEFT-STYLE: double; BACKGROUND-COLOR: whitesmoke; TEXT-ALIGN: center; BORDER-BOTTOM-STYLE: double }
+	P.Warning { BORDER-RIGHT: thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: thin solid; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: thin solid; FONT-STYLE: italic; BACKGROUND-COLOR: peachpuff }
+	P.Tip { BORDER-RIGHT: thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: thin solid; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: thin solid; FONT-STYLE: italic; BACKGROUND-COLOR: lightyellow }
+	P.Code { BORDER-RIGHT: olive thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: olive thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 10%; BORDER-LEFT: olive thin solid; COLOR: green; TEXT-INDENT: 0cm; MARGIN-RIGHT: 10%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: olive thin solid; FONT-FAMILY: Monospace, Serif, Sans-Serif; BACKGROUND-COLOR: ivory }
 		</STYLE>
 	</head>
 	<body>
 		<TABLE id="Table1" cellSpacing="1" cellPadding="1" width="775" align="center" border="0">
 			<TR>
 				<TD>
-					<H1 align="center">Developer's Guide</H1>
-					<H2 align="center">to Using the Data Access Layer (DAL)</H2>
-					<P>&nbsp;</P>
+					<H1>Developer's Guide
+						<BR>
+						to Using the Data Access Layer (DAL)</H1>
 					<H3>About this Document</H3>
 					<P>This document is intended to help a developer get started using a generated DAL 
 						in their own application.&nbsp; The intended audience is developers who are 
@@ -50,24 +40,26 @@ H4 {
 						can be found in the applications install directory.&nbsp; They are:</P>
 					<UL>
 						<LI>
-						Cybertivity.CacheLib
+						Cybertivity.CacheLib.dll
 						<LI>
-							Cybertivity.Remote.InterfaceLib</LI></UL>
-					<P>&nbsp;</P>
+						Cybertivity.Remote.InterfaceLib.dll
+						<LI>
+							Apache's log4net.dll</LI></UL>
 					<H3>Using the DAL in your code</H3>
 					<P>
 						To use the DAL in your code, first you need to create an instance of the 
-						DataLayer class.How you create the&nbsp;DataLayer class depends on whether you 
+						DataLayer class. How you create the&nbsp;DataLayer class depends on whether you 
 						want to use local database connections or use a DAL Remote Server for database 
 						access.</P>
 					<H4>Using Local Database Connections</H4>
 					<P>
 						To use local database connections, instantiate a new DataLayer class like this:</P>
-					<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"><PRE><FONT color=#006600>string _connString = "server=127.0.0.1;database=NorthWind;integrated security=SSPI;";<BR>DataLayer _dl = new DataLayer(_connString);</FONT></PRE>
-					</BLOCKQUOTE>
-					<P>
-						You may want to define the connection string in your application's 
-						configuration file so it can be configured at install time.&nbsp;
+					<P class="Code">string _connString = 
+						"server=127.0.0.1;database=NorthWind;integrated security=SSPI;";<BR>
+						<BR>
+						DataLayer _dl = new DataLayer(_connString);</P>
+					<P>You may want to define the connection string in your application's configuration 
+						file so it can be configured at install time.&nbsp;
 					</P>
 					<P>
 						For SQL Servers, you can control Connection Pooling with Connection String 
@@ -89,28 +81,63 @@ H4 {
 					<P>
 						To use DAL Remote Servers defined by the user in a configuration file, 
 						instantiate your DataLayer class like this:</P>
-					<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"><PRE><FONT color=#006600>RemoteServers.AllowUserConfiguration = true; <BR>RemoteServers rs = DataLayer.ReadRemoteServers(); <BR>DataLayer dl = new DataLayer(rs, false);</FONT></PRE>
-					</BLOCKQUOTE>
+					<P class="Code">RemoteServers.AllowUserConfiguration = true;
+						<BR>
+						RemoteServers rs = DataLayer.ReadRemoteServers();
+						<BR>
+						DataLayer dl = new DataLayer(rs, false);
+					</P>
 					<P>
 						Using this method requires a section in the applications configuration file 
 						defining the DAL Remote Servers.&nbsp; See the DAL Configuration Guide for the 
-						complete details.&nbsp; Important: You must set&nbsp; the RemoteServers static 
-						property "AllowUserConfiguration" to true or the application will never check 
-						the configuration file.</P>
+						complete details.&nbsp;&nbsp;</P>
+					<P class="Tip">Tip:<BR>
+						You must set&nbsp; the RemoteServers static property "AllowUserConfiguration" 
+						to true or the application will never check the configuration file.</P>
 					<H5>DAL Remote Server(s) defined in Code</H5>
 					<P>
 						If this application is to be distributed to users that you do not want to have 
 						the ability to modify the remote server settings theirselves, the you can set 
 						it all in code.&nbsp; The user will have no way to configure or overide these 
 						settings.&nbsp; Here is an example of how to do this:</P>
-					<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"><PRE><FONT color=#006600>RemoteServers rs = new RemoteServers();  <BR>RemoteServer[] remoteServers = new RemoteServer[2];</FONT></PRE>
-						<PRE><FONT color=#006600>//create first remote server <BR><BR>RemoteServer rs0 = new RemoteServer(); <BR>remoteServers[0] = rs0; <BR>rs0.URL = </FONT><A href="http://192.168.0.50:1234/DBHelper.soap"><FONT color=#006600>http://192.168.0.50:1234/DBHelper.soap</FONT></A><FONT color=#006600>; <BR>rs0.Weight = 25; rs0.MaxAllowedConsecutiveFailures = 2; <BR>rs0.SecondsBeforeRetryAfterOffline = 30; <BR>rs0.UseIntegratedAuth = false; </FONT></PRE>
-						<PRE><FONT color=#006600>//create next remote server <BR><BR>RemoteServer rs1 = new RemoteServer();<BR>remoteServers[1] = rs1; <BR>rs1.URL = </FONT><A href="http://192.168.0.51:1234/DBHelper.soap"><FONT color=#006600>http://192.168.0.51:1234/DBHelper.soap</FONT></A><FONT color=#006600>; <BR>rs1.Weight = 100; <BR>rs1.MaxAllowedConsecutiveFailures = 5; <BR>rs1.SecondsBeforeRetryAfterOffline = 30; <BR>rs1.UseIntegratedAuth = false; </FONT></PRE>
-						<PRE><FONT color=#006600>rs.KnownRemoteServers = remoteServers; </FONT></PRE>
-						<PRE><FONT color=#006600>DataLayer dl = new DataLayer(rs, false);</FONT></PRE>
-					</BLOCKQUOTE>
-					<P>
-						See "RemoteServer&nbsp;Properties" in the generated help file from the 
+					<P class="Code">RemoteServers.AllowUserConfiguration = false;<BR>
+						RemoteServers rs = new RemoteServers();
+						<BR>
+						RemoteServer[] remoteServers = new RemoteServer[2];
+						<BR>
+						<BR>
+						//create first remote server
+						<BR>
+						RemoteServer rs0 = new RemoteServer();
+						<BR>
+						remoteServers[0] = rs0;
+						<BR>
+						rs0.URL = <A href="http://192.168.0.50:1234/DBHelper.soap">http://192.168.0.50:1234/DBHelper.soap</A>;
+						<BR>
+						rs0.Weight = 25; rs0.MaxAllowedConsecutiveFailures = 2; 
+						rs0.SecondsBeforeRetryAfterOffline = 30;
+						<BR>
+						rs0.UseIntegratedAuth = false;
+						<BR>
+						<BR>
+						//create next remote server
+						<BR>
+						RemoteServer rs1 = new RemoteServer();<BR>
+						remoteServers[1] = rs1;
+						<BR>
+						rs1.URL = <A href="http://192.168.0.51:1234/DBHelper.soap">http://192.168.0.51:1234/DBHelper.soap</A>;
+						<BR>
+						rs1.Weight = 100; rs1.MaxAllowedConsecutiveFailures = 5;<BR>
+						rs1.SecondsBeforeRetryAfterOffline = 30;
+						<BR>
+						rs1.UseIntegratedAuth = false;
+						<BR>
+						rs.KnownRemoteServers = remoteServers;
+						<BR>
+						<BR>
+						DataLayer dl = new DataLayer(rs, false);
+					</P>
+					<P>See "RemoteServer&nbsp;Properties" in the generated help file from the 
 						Cybertivity.InterfaceLib for a description of each of these properties.</P>
 					<H3>DAL Caching</H3>
 					<P>
@@ -154,10 +181,9 @@ H4 {
 					<H5>User Configured Caching</H5>
 					<P>
 						To allow the user to have full control of the caches, configure it as follows:</P>
-					<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"><PRE><FONT color=#006600>CacheConfig.EnableUserCacheConfiguration = true; </FONT></PRE>
-						</BLOCKQUOTE></BLOCKQUOTE>
-					<P>
-						This configuration should occur immediately after the DataLayer class is 
+					<P class="Code">CacheConfig.EnableUserCacheConfiguration = true;
+					</P>
+					<P>This configuration should occur immediately after the DataLayer class is 
 						instantiated in your applications startup process.&nbsp; In this example, the 
 						user has the ability to enable caches on a table by table basis, and determine 
 						the appropriate parameters for each cache.&nbsp;</P>
@@ -168,10 +194,11 @@ H4 {
 						<FONT color="#000000">Here is the way you would set up caching without allowing the 
 							user to specify anything.&nbsp; The caching information in the applications 
 							configuration file is ignored in this case.</FONT></P>
-					<BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"> <BLOCKQUOTE dir="ltr" style="MARGIN-RIGHT: 0px"><PRE><FONT color=#006600>CacheConfig.EnableUserCacheConfiguration = false; <BR>Address.CacheConfiguration.Enabled = true; <BR>Address.CacheConfiguration.MaxLife = 10; <BR>Address.CacheConfiguration.MaxItems = 10; <BR>Address.CacheConfiguration.UsePopularCaching = true;</FONT></PRE>
-						</BLOCKQUOTE></BLOCKQUOTE>
-					<P>
-						Note that in User Configured caching there is the concept of "default values" 
+					<P class="Code">CacheConfig.EnableUserCacheConfiguration = false; 
+						Address.CacheConfiguration.Enabled = true; Address.CacheConfiguration.MaxLife = 
+						10; Address.CacheConfiguration.MaxItems = 10; 
+						Address.CacheConfiguration.UsePopularCaching = true;</P>
+					<P>Note that in User Configured caching there is the concept of "default values" 
 						for all caches.&nbsp; This is not true if you are doning it in code.&nbsp; You 
 						must manually enable each cache and set it's properties.</P>
 					<P>&nbsp;</P>
