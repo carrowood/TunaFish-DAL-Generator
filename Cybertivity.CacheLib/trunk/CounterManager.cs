@@ -350,7 +350,7 @@ namespace Cybertivity.CacheLib {
 		private static ArrayList FilterCounters(ArrayList names){
 			ArrayList filteredNames = new ArrayList(names.Count);
 			string temp = string.Empty;
-			bool enabledByDefault = true;
+			bool enabledByDefault = false;
 
 			NameValueCollection values = (NameValueCollection) ConfigurationSettings.GetConfig("Metrics");
 
