@@ -6,6 +6,11 @@ using Cybertivity.CacheLib;
 
 namespace Cybertivity.Remote.InterfaceLib
 {
+	/// <summary>
+	/// Basically this is just a wrapper around a dataset to enable cacheing.  It can be used to retrieve
+	/// data from a remote server or locally as long as you are using a stored procedure. The stored procedure name
+	/// and parameters are concatonated together to form a unique key.
+	/// </summary>
 	public class CachedDataSet : ICachedObject
 	{
 		private string _key = string.Empty;
@@ -17,6 +22,13 @@ namespace Cybertivity.Remote.InterfaceLib
 			_data = data;
 		}
 
+		/// <summary>
+		/// The stored procedure name and parameters are concatonated
+		/// together to form a unique key suitable use for caching.
+		/// </summary>
+		/// <param name="spName"></param>
+		/// <param name="spParams"></param>
+		/// <returns></returns>
 		public static string BuildKey(string spName, object[] spParams) {
 			StringBuilder sb = new StringBuilder();
 			sb.Append(spName.ToUpper());

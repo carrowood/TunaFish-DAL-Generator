@@ -53,18 +53,26 @@ namespace Cybertivity.Remote.InterfaceLib
 		} 
 
 		/// <summary>
-		/// Weight can be any float (±1.5 × 10^-45 to ±3.4 × 10^38)
-		/// 
-		/// Weight refers to what percentage of *requests* will be sent to a server.
-		/// - each cacheserver has a weight; the default is 0 if not specified
-		/// - the weight of all cacheservers that are not set to 100 are added; let's refer to this as X.
-		/// - if n cache servers set to 100, the they are assigned the remaining amount (100-X)/n
-		/// - a weight of 0 will never be called (disabled)
-		/// - if the sum of servers not set to 100 is greater than 100 (or equal to?)
+		/// Weight refers to what percentage of *requests* will be sent to a server. 
+		/// Weight can be any float (±1.5 × 10^-45 to ±3.4 × 10^38). The following rules
+		/// are used to determine a servers weight:
+		/// <list type="bullet">
+		/// <item>
+		/// each cacheserver has a weight; the default is 0 if not specified
+		/// </item><item>
+		/// the weight of all cacheservers that are not set to 100 are added; let's refer to this as X.
+		/// if n cache servers set to 100, the they are assigned the remaining amount (100-X)/n
+		/// </item><item>
+		/// a weight of 0 will never be called (disabled)
+		/// </item><item>
+		/// if the sum of servers not set to 100 is greater than 100 
 		/// then all nonzero servers will be set to 100/(number of nonzero servers)
-		/// - any server set to >100 is 100
-		/// - if X is less than 100 and there are none that are specified as 100 (or greater) (to make up the difference)
+		/// </item><item>
+		/// any server set to >100 is 100
+		/// </item><item>
+		/// if X is less than 100 and there are none that are specified as 100 (or greater) (to make up the difference)
 		/// then they ALL will be set to 100/(number of nonzero servers)
+		/// </item></list>
 		/// </summary>
 		public float Weight {
 			get { return _weight; }
@@ -117,11 +125,20 @@ namespace Cybertivity.Remote.InterfaceLib
 			set{_useIntegratedAuth=value;}
 		}
 
+		/// <summary>
+		/// Specifies whether or not to send binary data instead of SOAP.  If this is changed,
+		/// check the url.  The server may use "*.bin" for binary or "*.doap" for soap.  Contact
+		/// the operator of the remote server to figure out which you should use.
+		/// </summary>
 		public bool UseBinaryFormatter{
 			get{ return _useBinaryFormatter;}
 			set{_useBinaryFormatter=value;}
 		}
 
+		/// <summary>
+		/// Specifies whether or not to use TCP instead of http.  The URL is not altered
+		/// and should match the defined protocol.
+		/// </summary>
 		public bool UseTCPChannel{
 			get{ return _useTCPChannel;}
 			set{_useTCPChannel=value;}
