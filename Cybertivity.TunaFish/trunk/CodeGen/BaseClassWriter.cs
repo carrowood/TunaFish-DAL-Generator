@@ -116,7 +116,7 @@ namespace Cybertivity.TunaFish.CodeGen
 					//spParams[0] = _data.FirstName.IsNull ? (object) "SqlString.Null" : (object) _data.FirstName.Value;
 					_sb.Append("			spParams["+i+"] =  _data." 
 						+ StringUtils.DBTableNameToTitleCase(c.Name) 
-						+ " ? (object) \""+c.DataType.Name+".Null\" : (object) _data." 
+						+ ".IsNull ? (object) \""+c.DataType.Name+".Null\" : (object) _data." 
 						+ StringUtils.DBTableNameToTitleCase(c.Name) + ".Value;\r\n");
 					//_sb.Append("			spParams["+i+"] =  this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ";\r\n");
 					i++;
