@@ -103,12 +103,12 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("\r\n");
 
 
-			_sb.Append("public DataLayer(System.Data.SqlClient.SqlConnection Connection) {\r\n");
-			_sb.Append("	if (Connection == null)\r\n");
-			_sb.Append("		throw new NullReferenceException(\"Connection can not be NULL.\");\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("	_connString = Connection.ConnectionString;\r\n");
-			_sb.Append("} \r\n");
+			_sb.Append("		public DataLayer(System.Data.SqlClient.SqlConnection Connection) {\r\n");
+			_sb.Append("			if (Connection == null)\r\n");
+			_sb.Append("				throw new NullReferenceException(\"Connection can not be NULL.\");\r\n");
+			_sb.Append("		\r\n");
+			_sb.Append("			_connString = Connection.ConnectionString;\r\n");
+			_sb.Append("		} \r\n");
 
 
 
