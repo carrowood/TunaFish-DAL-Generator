@@ -1,0 +1,29 @@
+Questions:
+
+Q. Does the CacheDefaults apply to the settings for the cache 
+of "CacheConfiguration" objects?
+A. No, they do not apply to the cached config settings.
+
+Q. If there is an over-ride section in the app.config section, 
+but the developer has set cache=false, which wins?
+A. app.config ?  Otherwise, he should have disabled user 
+configuration
+
+Q. Is the connString cached or read each time it is used?
+A. It is only read when a new DataLayer is created, typically 
+only once at startup.
+
+Q. How often are the cache configuration sections of the app.config
+file are read?
+A. Actually, a "CacheConfiguration" object is created for every class 
+added to the cache.  This object then is added to a cache with the following
+values:
+	Enabled = true;
+	UsePopularCaching = false;
+	MaxItems = 0; //unlimited; we want one for every class cached, regardless...
+	UnusedThreshold = 0;  //in minutes;
+	MaxLife = 3; //in minutes; also known as the refreshrate; 
+	//Maxlife can be overridden from the appsettings "CacheConfigurationRefresh" value
+So, unless the app config file resets the CacheConfigurationRefresh value then it is read
+every 3 minutes.
+				
