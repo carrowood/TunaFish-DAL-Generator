@@ -60,7 +60,7 @@ namespace BareServer1
 					WellKnownObjectMode.SingleCall);
 
 
-				_log.Info("CacheServer listening on HTTP for SOAP requests at: http://<domain>:" + port +":"+ uri);
+				_log.Info("CacheServer listening on HTTP for SOAP requests at: http://<domain>:" + _port +":"+ uri);
 				while (true){
 					Thread.Sleep(10);
 				}
