@@ -157,6 +157,7 @@ Global
 	GlobalSection(SolutionItems) = postSolution
 		ChangeLog.txt = ChangeLog.txt
 		Cybertivity.TunaFish.snk = Cybertivity.TunaFish.snk
+		DevelopersGuide.html = DevelopersGuide.html
 		FAQ.txt = FAQ.txt
 		todo.txt = todo.txt
 	EndGlobalSection
