@@ -19,6 +19,7 @@
 			private TableOptionsCollection _toCol = null;
 			private DBTableInfoCollection _tableInfoCol = null;
 			private bool _useCaching = true;
+			private string _storedProcText = string.Empty;
 
 
 			internal CodeGenerationManager(TableOptionsCollection toCol, DBTableInfoCollection tableInfoCol, string dbName)	{
@@ -60,7 +61,7 @@
 						IDBTableInfo table = _tableInfoCol[to.Name];
 
 						SQLWriter.Generate(outdir,to, 
-							table, _nameSpace, _dbName, _useCaching, fileName);
+							table, _nameSpace, _dbName, _useCaching, fileName,_storedProcText);
 					}
 				}
 			}
@@ -74,7 +75,7 @@
 						//IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
 						//if(_primaryKey != null){
 							BaseClassWriter.Generate(outdir,to, 
-								table, _nameSpace, _dbName, _useCaching);
+								table, _nameSpace, _dbName, _useCaching, _storedProcText);
 						//}
 					}
 				}
@@ -261,17 +262,22 @@
 			}
 
 			#region Properties
-			internal String NameSpace{
+			internal string NameSpace{
 				get{ return _nameSpace ;}
 				set{ _nameSpace = value ;}
 			}
 
-			internal String DBServer{
+			internal string StoredProcText{
+				get{ return _storedProcText ;}
+				set{ _storedProcText = value ;}
+			}
+
+			internal string DBServer{
 				get{ return _dbServer ;}
 				set{ _dbServer = value ;}
 			}
 
-			internal String OutputDirectory{
+			internal string OutputDirectory{
 				get{ return _outdir ;}
 				set{ _outdir = value ;}
 			}

@@ -28,6 +28,7 @@ namespace Cybertivity.TunaFish.CodeGen
 		private static bool _useCaching = true;
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
+		private static string _storedProcText = string.Empty;
 
 
 
@@ -38,7 +39,10 @@ namespace Cybertivity.TunaFish.CodeGen
 			string namespc, 
 			string dbName, 
 			bool useCaching,
-			string fileName) {
+			string fileName,
+			string storedProcText) 
+		{
+			_storedProcText = storedProcText;
 			_tableOptions = to;
 			_table = table;
 			_nameSpace = namespc;
@@ -93,9 +97,9 @@ namespace Cybertivity.TunaFish.CodeGen
 								keyNameFromColumns = keyNameFromColumns + StringUtils.DBTableNameToTitleCase(c.Name);
 							}
 
-							_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "   ******/\r\n");
-							_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[dl_" + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
-							_sb.Append("drop procedure [dbo].[dl_" + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "]\r\n");
+							_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "   ******/\r\n");
+							_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
+							_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "]\r\n");
 							_sb.Append("GO\r\n");
 							_sb.Append("\r\n");
 						}
@@ -121,9 +125,9 @@ namespace Cybertivity.TunaFish.CodeGen
 							}
 
 
-							_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "   ******/\r\n");
-							_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[dl_" + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
-							_sb.Append("drop procedure [dbo].[dl_" + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "]\r\n");
+							_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "   ******/\r\n");
+							_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
+							_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "]\r\n");
 							_sb.Append("GO\r\n");
 							_sb.Append("\r\n");
 
@@ -132,15 +136,15 @@ namespace Cybertivity.TunaFish.CodeGen
 				}
 			}
 
-			_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_insert   ******/\r\n");
-			_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[dl_" + _tableOptions.ClassName + "_insert]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
-			_sb.Append("drop procedure [dbo].[dl_" + _tableOptions.ClassName + "_insert]\r\n");
+			_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_insert   ******/\r\n");
+			_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_insert]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
+			_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_insert]\r\n");
 			_sb.Append("GO\r\n");
 			_sb.Append("\r\n");
 
-			_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_update   ******/\r\n");
-			_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[dl_" + _tableOptions.ClassName + "_update]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
-			_sb.Append("drop procedure [dbo].[dl_" + _tableOptions.ClassName + "_update]\r\n");
+			_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_update   ******/\r\n");
+			_sb.Append("if exists (select * from dbo.sysobjects where id = object_id(N'[dbo].[" + _storedProcText + _tableOptions.ClassName + "_update]') and OBJECTPROPERTY(id, N'IsProcedure') = 1)\r\n");
+			_sb.Append("drop procedure [dbo].[" + _storedProcText + _tableOptions.ClassName + "_update]\r\n");
 			_sb.Append("GO\r\n");
 			_sb.Append("\r\n");
 		}
@@ -169,7 +173,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("GO\r\n");
 							_sb.Append("\r\n");
 
-							_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "  ******/\r\n");
+							_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "  ******/\r\n");
 							_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
 							_sb.Append("Description:\r\n");
 							_sb.Append("	Deletes a row from the " + _table.TableName + " table with the \r\n");
@@ -184,7 +188,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
 							_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
 							_sb.Append("\r\n");
-							_sb.Append("CREATE PROCEDURE [DBO].[dl_" + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "] \r\n");
+							_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "] \r\n");
 							_sb.Append("\r\n");
 
 							int counter = 0;
@@ -257,7 +261,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("GO\r\n");
 							_sb.Append("\r\n");
 
-							_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "   ******/\r\n");
+							_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "   ******/\r\n");
 							_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
 							_sb.Append("Description:\r\n");
 							_sb.Append("	Returns a row from the " + _table.TableName + " table with the \r\n");
@@ -272,7 +276,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
 							_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
 							_sb.Append("\r\n");
-							_sb.Append("CREATE PROCEDURE [DBO].[dl_" + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "] \r\n");
+							_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "] \r\n");
 							_sb.Append("\r\n");
 
 							int counter = 0;
@@ -396,7 +400,7 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("GO\r\n");
 			_sb.Append("\r\n");
 
-			_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_insert   ******/\r\n");
+			_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_insert   ******/\r\n");
 			_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
 			_sb.Append("Description:\r\n");
 			_sb.Append("	Inserts a row into the " + _table.TableName + " table with the \r\n");
@@ -411,7 +415,7 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
 			_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("CREATE PROCEDURE [DBO].[dl_" + _tableOptions.ClassName + "_insert] \r\n");
+			_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_insert] \r\n");
 			_sb.Append("	\r\n");
 
 			//_sb.Append("	@AddressId INT,\r\n");
@@ -598,17 +602,17 @@ namespace Cybertivity.TunaFish.CodeGen
 				}
 				_sb.Append("\r\n");
 				_sb.Append("\r\n");
-				//_sb.Append("EXEC dl_" + _tableOptions.ClassName 
+				//_sb.Append("EXEC " + _storedProcText + _tableOptions.ClassName 
 				//	+ "_get_by_"+StringUtils.DBTableNameToTitleCase(_primaryKey.Columns..Name)+" @ident\r\n");
 				if(PkIsIdentity()){
-					_sb.Append("EXEC dl_" + _tableOptions.ClassName 
+					_sb.Append("EXEC " + _storedProcText + _tableOptions.ClassName 
 					+ "_get_by_"+StringUtils.DBTableNameToTitleCase(GetPkColumnNames())+" @ident\r\n");
 				}else if( (_primaryKey.Columns.Count==1) & !PkIsIdentity()){
-					_sb.Append("EXEC dl_" + _tableOptions.ClassName 
+					_sb.Append("EXEC " + _storedProcText + _tableOptions.ClassName 
 						+ "_get_by_"+StringUtils.DBTableNameToTitleCase(GetPkColumnNames())+" @"
 						+ StringUtils.DBTableNameToTitleCase(GetPkColumnNames())+"\r\n");
 				}else if( _primaryKey.Columns.Count>1 ){
-					_sb.Append("EXEC dl_" + _tableOptions.ClassName 
+					_sb.Append("EXEC " + _storedProcText + _tableOptions.ClassName 
 						+ "_get_by_"+StringUtils.DBTableNameToTitleCase(GetPkColumnNames()));
 					DBColumnInfoCollectionEnumerator pkEnum = _primaryKey.Columns.GetEnumerator();
 					string pkColumnName = string.Empty;
@@ -645,7 +649,7 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("GO\r\n");
 				_sb.Append("\r\n");
 
-				_sb.Append("/****** Object:  Stored Procedure dbo.dl_" + _tableOptions.ClassName + "_update   ******/\r\n");
+				_sb.Append("/****** Object:  Stored Procedure dbo." + _storedProcText + _tableOptions.ClassName + "_update   ******/\r\n");
 				_sb.Append("/*----------------------------------------------------------------------------------------------\r\n");
 				_sb.Append("Description:\r\n");
 				_sb.Append("	Updates a row in the " + _table.TableName + " table with the \r\n");
@@ -660,7 +664,7 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("(Assembly Version "+CodeGenerationManager.GetAssemblyVersion() +")\r\n");
 				_sb.Append("----------------------------------------------------------------------------------------------*/\r\n");
 				_sb.Append("\r\n");
-				_sb.Append("CREATE PROCEDURE [DBO].[dl_" + _tableOptions.ClassName + "_update] \r\n");
+				_sb.Append("CREATE PROCEDURE [DBO].[" + _storedProcText + _tableOptions.ClassName + "_update] \r\n");
 				_sb.Append("	\r\n");
 
 

@@ -28,6 +28,7 @@ namespace Cybertivity.TunaFish.CodeGen
 		private static bool _useCaching = true;
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
+		private static string _storedProcText = string.Empty;
 
 
 
@@ -37,7 +38,9 @@ namespace Cybertivity.TunaFish.CodeGen
 				IDBTableInfo table, 
 				string namespc, 
 				string dbName, 
-				bool useCaching) {
+				bool useCaching,
+				string storedProcText) {
+			_storedProcText = storedProcText;
 			_tableOptions = to;
 			_table = table;
 			_nameSpace = namespc;
@@ -99,10 +102,10 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("				using (SqlCommand cmd = this._conn.CreateCommand()) {\r\n");
 				_sb.Append("					cmd.CommandType = CommandType.StoredProcedure;\r\n");
 				_sb.Append("					if(_bPopulatedFromDB){\r\n");
-				_sb.Append("						cmd.CommandText = \"dl_" + _tableOptions.ClassName + "_update\";\r\n");
+				_sb.Append("						cmd.CommandText = \"" + _storedProcText + _tableOptions.ClassName + "_update\";\r\n");
 
 				_sb.Append("					}else{\r\n");
-				_sb.Append("						cmd.CommandText = \"dl_" + _tableOptions.ClassName + "_insert\";			\r\n");
+				_sb.Append("						cmd.CommandText = \"" + _storedProcText + _tableOptions.ClassName + "_insert\";			\r\n");
 				_sb.Append("					}\r\n");
 
 				enumColumns.Reset();
@@ -275,7 +278,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							}
 
 							_sb.Append("			\r\n");
-							_sb.Append("				cmd.CommandText = \"dl_" + _tableOptions.ClassName 
+							_sb.Append("				cmd.CommandText = \"" + _storedProcText + _tableOptions.ClassName 
 								+ "_get_by_" + keyNameFromColumns + "\";\r\n");
 							_sb.Append("				SqlDataReader rdr = cmd.ExecuteReader();\r\n");
 							_sb.Append("			\r\n");
@@ -487,7 +490,7 @@ namespace Cybertivity.TunaFish.CodeGen
 							_sb.Append("						Connection.Open();\r\n");
 							_sb.Append("\r\n");
 							_sb.Append("					cmd.CommandType = CommandType.StoredProcedure;\r\n");
-							_sb.Append("					cmd.CommandText = \"dl_" + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "\";\r\n");
+							_sb.Append("					cmd.CommandText = \"" + _storedProcText + _tableOptions.ClassName + "_get_by_" + keyNameFromColumns + "\";\r\n");
 
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
@@ -603,7 +606,7 @@ namespace Cybertivity.TunaFish.CodeGen
 									+ StringUtils.DBTableNameToTitleCase(c.Name) + ");\r\n");
 							}
 
-							_sb.Append("					cmd.CommandText = \"dl_" + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "\";\r\n");
+							_sb.Append("					cmd.CommandText = \"" + _storedProcText + _tableOptions.ClassName + "_delete_by_" + keyNameFromColumns + "\";\r\n");
 							_sb.Append("			\r\n");
 							_sb.Append("					rowsAffected =  cmd.ExecuteNonQuery();\r\n");
 							_sb.Append("				}\r\n");

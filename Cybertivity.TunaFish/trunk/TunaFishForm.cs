@@ -5,6 +5,7 @@ using System.Data.SqlTypes;
 using System.Drawing;
 using System.Collections;
 using System.ComponentModel;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -26,6 +27,9 @@ namespace Cybertivity.TunaFish {
 		static internal System.Diagnostics.FileVersionInfo _appVersionInfo =
 			System.Diagnostics.FileVersionInfo.GetVersionInfo
 			(System.Reflection.Assembly.GetExecutingAssembly().Location);
+		private string _storedProcNameCustom = string.Empty;
+		private string _storedProcNameDate = "20040131_";
+		private string _storedProcNameTime = "1630_";
 
 		static private string _appTitle =
 			_appVersionInfo.ProductName.Trim();
@@ -55,14 +59,7 @@ namespace Cybertivity.TunaFish {
 		private System.Windows.Forms.RadioButton rbSql2kTables;
 		private System.Windows.Forms.RadioButton rbSql2kViews;
 		private System.Windows.Forms.RadioButton rbSql2kTablesAndViews;
-		private System.Windows.Forms.MenuItem mnuFile;
-		private System.Windows.Forms.MenuItem mnuFileOpen;
-		private System.Windows.Forms.MenuItem mnuFileClose;
-		private System.Windows.Forms.MenuItem mnuFileSave;
-		private System.Windows.Forms.MenuItem mnuFileSaveAs;
-		private System.Windows.Forms.MenuItem mnuTables;
 		private System.Windows.Forms.Panel pnlSql2kTablesViews;
-		private System.Windows.Forms.MainMenu mnuMain;
 		private System.Windows.Forms.Panel pnlDatabaseOptions;
 		private System.Windows.Forms.TabPage tabDatabaseOptions;
 		private System.Windows.Forms.TabPage tabCodeOptions;
@@ -74,15 +71,7 @@ namespace Cybertivity.TunaFish {
 		private System.Windows.Forms.MenuItem mnuGridCollectionOn;
 		private System.Windows.Forms.MenuItem mnuGridCollectionOff;
 		private System.Windows.Forms.MenuItem mnuGridSelectAll;
-		private System.Windows.Forms.MenuItem mnuTablesBaseOn;
-		private System.Windows.Forms.MenuItem mnuTablesUserOn;
-		private System.Windows.Forms.MenuItem mnuTablesCollectionOn;
-		private System.Windows.Forms.MenuItem mnuTablesSelectAll;
-		private System.Windows.Forms.MenuItem mnuTablesCollectionOff;
 		private System.Windows.Forms.MenuItem mnuGridLine2;
-		private System.Windows.Forms.MenuItem mnuFileLine1;
-		private System.Windows.Forms.MenuItem mnuTablesLine2;
-		private System.Windows.Forms.MenuItem mnuTablesLine1;
 		private System.Windows.Forms.MenuItem mnuGridLine1;
 		private System.Windows.Forms.ContextMenu mnuGrid;
 		private System.Windows.Forms.TabControl tbctlMain;
@@ -95,8 +84,6 @@ namespace Cybertivity.TunaFish {
 		private System.ComponentModel.IContainer components;
 		private System.Windows.Forms.Label lblNamespace;
 		private System.Windows.Forms.TextBox txtNamespace;
-		private System.Windows.Forms.MenuItem mnuTablesAllOff;
-		private System.Windows.Forms.MenuItem mnuTablesLine3;
 		private System.Windows.Forms.Panel pnlOutput;
 		private System.Windows.Forms.CheckBox chkIgnoreSQL2KReplicationObjects;
 		private System.Windows.Forms.TextBox txtOutputDirectory;
@@ -126,6 +113,13 @@ namespace Cybertivity.TunaFish {
 		private System.Windows.Forms.CheckBox chkAllExtended;
 		private System.Windows.Forms.CheckBox chkAllCollections;
 		private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
+		private System.Windows.Forms.GroupBox grpSQLOptions;
+		private System.Windows.Forms.CheckBox chkSQLDate;
+		private System.Windows.Forms.CheckBox chkSQLTime;
+		private System.Windows.Forms.TextBox txtSQLNameExample;
+		private System.Windows.Forms.Label lblSQLNameExample;
+		private System.Windows.Forms.Label lblSQLNameExampleValue;
+		private System.Windows.Forms.CheckBox chkSQLCustomText;
 	
 		private enum DBType : byte {
 			SQL2K = 0
@@ -277,27 +271,17 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsRight = new System.Windows.Forms.Panel();
 			this._grid = new System.Windows.Forms.DataGrid();
 			this.pnlDatabaseOptions = new System.Windows.Forms.Panel();
-			this.mnuMain = new System.Windows.Forms.MainMenu();
-			this.mnuFile = new System.Windows.Forms.MenuItem();
-			this.mnuFileOpen = new System.Windows.Forms.MenuItem();
-			this.mnuFileClose = new System.Windows.Forms.MenuItem();
-			this.mnuFileLine1 = new System.Windows.Forms.MenuItem();
-			this.mnuFileSave = new System.Windows.Forms.MenuItem();
-			this.mnuFileSaveAs = new System.Windows.Forms.MenuItem();
-			this.mnuTables = new System.Windows.Forms.MenuItem();
-			this.mnuTablesAllOff = new System.Windows.Forms.MenuItem();
-			this.mnuTablesLine1 = new System.Windows.Forms.MenuItem();
-			this.mnuTablesBaseOn = new System.Windows.Forms.MenuItem();
-			this.mnuTablesUserOn = new System.Windows.Forms.MenuItem();
-			this.mnuTablesLine2 = new System.Windows.Forms.MenuItem();
-			this.mnuTablesCollectionOn = new System.Windows.Forms.MenuItem();
-			this.mnuTablesCollectionOff = new System.Windows.Forms.MenuItem();
-			this.mnuTablesLine3 = new System.Windows.Forms.MenuItem();
-			this.mnuTablesSelectAll = new System.Windows.Forms.MenuItem();
 			this.tbctlMain = new System.Windows.Forms.TabControl();
 			this.tabDatabaseOptions = new System.Windows.Forms.TabPage();
 			this.tabCodeOptions = new System.Windows.Forms.TabPage();
 			this.pnlCodeOptions = new System.Windows.Forms.Panel();
+			this.grpSQLOptions = new System.Windows.Forms.GroupBox();
+			this.lblSQLNameExampleValue = new System.Windows.Forms.Label();
+			this.lblSQLNameExample = new System.Windows.Forms.Label();
+			this.txtSQLNameExample = new System.Windows.Forms.TextBox();
+			this.chkSQLCustomText = new System.Windows.Forms.CheckBox();
+			this.chkSQLTime = new System.Windows.Forms.CheckBox();
+			this.chkSQLDate = new System.Windows.Forms.CheckBox();
 			this.txtNamespace = new System.Windows.Forms.TextBox();
 			this.lblNamespace = new System.Windows.Forms.Label();
 			this.tabOutput = new System.Windows.Forms.TabPage();
@@ -324,6 +308,7 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions.SuspendLayout();
 			this.tabCodeOptions.SuspendLayout();
 			this.pnlCodeOptions.SuspendLayout();
+			this.grpSQLOptions.SuspendLayout();
 			this.tabOutput.SuspendLayout();
 			this.pnlOutput.SuspendLayout();
 			this.pnlOutputControls.SuspendLayout();
@@ -384,7 +369,7 @@ namespace Cybertivity.TunaFish {
 			this.tbctlServerTypes.Location = new System.Drawing.Point(4, 4);
 			this.tbctlServerTypes.Name = "tbctlServerTypes";
 			this.tbctlServerTypes.SelectedIndex = 0;
-			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 313);
+			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 306);
 			this.tbctlServerTypes.TabIndex = 1;
 			// 
 			// tabSql2k
@@ -401,7 +386,7 @@ namespace Cybertivity.TunaFish {
 			this.tabSql2k.Controls.Add(this.cmbSql2kDatabase);
 			this.tabSql2k.Location = new System.Drawing.Point(4, 22);
 			this.tabSql2k.Name = "tabSql2k";
-			this.tabSql2k.Size = new System.Drawing.Size(216, 287);
+			this.tabSql2k.Size = new System.Drawing.Size(216, 280);
 			this.tabSql2k.TabIndex = 0;
 			this.tabSql2k.Text = "Sql2k";
 			// 
@@ -621,7 +606,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsLeft.DockPadding.Top = 4;
 			this.pnlDatabaseOptionsLeft.Location = new System.Drawing.Point(0, 0);
 			this.pnlDatabaseOptionsLeft.Name = "pnlDatabaseOptionsLeft";
-			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 321);
+			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 314);
 			this.pnlDatabaseOptionsLeft.TabIndex = 2;
 			// 
 			// pnlDatabaseOptionsRight
@@ -631,7 +616,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptionsRight.DockPadding.All = 4;
 			this.pnlDatabaseOptionsRight.Location = new System.Drawing.Point(228, 0);
 			this.pnlDatabaseOptionsRight.Name = "pnlDatabaseOptionsRight";
-			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(380, 321);
+			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(380, 314);
 			this.pnlDatabaseOptionsRight.TabIndex = 3;
 			// 
 			// _grid
@@ -643,7 +628,7 @@ namespace Cybertivity.TunaFish {
 			this._grid.Location = new System.Drawing.Point(4, 4);
 			this._grid.Name = "_grid";
 			this._grid.RowHeadersVisible = false;
-			this._grid.Size = new System.Drawing.Size(372, 313);
+			this._grid.Size = new System.Drawing.Size(372, 306);
 			this._grid.TabIndex = 0;
 			// 
 			// pnlDatabaseOptions
@@ -653,111 +638,8 @@ namespace Cybertivity.TunaFish {
 			this.pnlDatabaseOptions.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlDatabaseOptions.Location = new System.Drawing.Point(0, 0);
 			this.pnlDatabaseOptions.Name = "pnlDatabaseOptions";
-			this.pnlDatabaseOptions.Size = new System.Drawing.Size(608, 321);
+			this.pnlDatabaseOptions.Size = new System.Drawing.Size(608, 314);
 			this.pnlDatabaseOptions.TabIndex = 4;
-			// 
-			// mnuMain
-			// 
-			this.mnuMain.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					this.mnuFile,
-																					this.mnuTables});
-			// 
-			// mnuFile
-			// 
-			this.mnuFile.Index = 0;
-			this.mnuFile.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					this.mnuFileOpen,
-																					this.mnuFileClose,
-																					this.mnuFileLine1,
-																					this.mnuFileSave,
-																					this.mnuFileSaveAs});
-			this.mnuFile.Text = "&File";
-			// 
-			// mnuFileOpen
-			// 
-			this.mnuFileOpen.Index = 0;
-			this.mnuFileOpen.Text = "&Open";
-			// 
-			// mnuFileClose
-			// 
-			this.mnuFileClose.Index = 1;
-			this.mnuFileClose.Text = "&Close";
-			// 
-			// mnuFileLine1
-			// 
-			this.mnuFileLine1.Index = 2;
-			this.mnuFileLine1.Text = "-";
-			// 
-			// mnuFileSave
-			// 
-			this.mnuFileSave.Index = 3;
-			this.mnuFileSave.Text = "&Save";
-			// 
-			// mnuFileSaveAs
-			// 
-			this.mnuFileSaveAs.Index = 4;
-			this.mnuFileSaveAs.Text = "Save &As";
-			// 
-			// mnuTables
-			// 
-			this.mnuTables.Index = 1;
-			this.mnuTables.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					  this.mnuTablesAllOff,
-																					  this.mnuTablesLine1,
-																					  this.mnuTablesBaseOn,
-																					  this.mnuTablesUserOn,
-																					  this.mnuTablesLine2,
-																					  this.mnuTablesCollectionOn,
-																					  this.mnuTablesCollectionOff,
-																					  this.mnuTablesLine3,
-																					  this.mnuTablesSelectAll});
-			this.mnuTables.Text = "&Tables";
-			// 
-			// mnuTablesAllOff
-			// 
-			this.mnuTablesAllOff.Index = 0;
-			this.mnuTablesAllOff.Text = "Set All Options Off";
-			// 
-			// mnuTablesLine1
-			// 
-			this.mnuTablesLine1.Index = 1;
-			this.mnuTablesLine1.Text = "-";
-			// 
-			// mnuTablesBaseOn
-			// 
-			this.mnuTablesBaseOn.Index = 2;
-			this.mnuTablesBaseOn.Text = "Set Base Classes On";
-			// 
-			// mnuTablesUserOn
-			// 
-			this.mnuTablesUserOn.Index = 3;
-			this.mnuTablesUserOn.Text = "Set User Classes On";
-			// 
-			// mnuTablesLine2
-			// 
-			this.mnuTablesLine2.Index = 4;
-			this.mnuTablesLine2.Text = "-";
-			// 
-			// mnuTablesCollectionOn
-			// 
-			this.mnuTablesCollectionOn.Index = 5;
-			this.mnuTablesCollectionOn.Text = "Set Collections On";
-			// 
-			// mnuTablesCollectionOff
-			// 
-			this.mnuTablesCollectionOff.Index = 6;
-			this.mnuTablesCollectionOff.Text = "Set Collections Off";
-			// 
-			// mnuTablesLine3
-			// 
-			this.mnuTablesLine3.Index = 7;
-			this.mnuTablesLine3.Text = "-";
-			// 
-			// mnuTablesSelectAll
-			// 
-			this.mnuTablesSelectAll.Index = 8;
-			this.mnuTablesSelectAll.Text = "Select &All Rows";
-			this.mnuTablesSelectAll.Click += new System.EventHandler(this.mnuGrid_SelectAll);
 			// 
 			// tbctlMain
 			// 
@@ -765,6 +647,7 @@ namespace Cybertivity.TunaFish {
 			this.tbctlMain.Controls.Add(this.tabCodeOptions);
 			this.tbctlMain.Controls.Add(this.tabOutput);
 			this.tbctlMain.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.tbctlMain.ItemSize = new System.Drawing.Size(58, 25);
 			this.tbctlMain.Location = new System.Drawing.Point(0, 0);
 			this.tbctlMain.Name = "tbctlMain";
 			this.tbctlMain.SelectedIndex = 0;
@@ -774,36 +657,110 @@ namespace Cybertivity.TunaFish {
 			// tabDatabaseOptions
 			// 
 			this.tabDatabaseOptions.Controls.Add(this.pnlDatabaseOptions);
-			this.tabDatabaseOptions.Location = new System.Drawing.Point(4, 22);
+			this.tabDatabaseOptions.Location = new System.Drawing.Point(4, 29);
 			this.tabDatabaseOptions.Name = "tabDatabaseOptions";
-			this.tabDatabaseOptions.Size = new System.Drawing.Size(608, 321);
+			this.tabDatabaseOptions.Size = new System.Drawing.Size(608, 314);
 			this.tabDatabaseOptions.TabIndex = 0;
 			this.tabDatabaseOptions.Text = "Database";
 			// 
 			// tabCodeOptions
 			// 
 			this.tabCodeOptions.Controls.Add(this.pnlCodeOptions);
-			this.tabCodeOptions.Location = new System.Drawing.Point(4, 22);
+			this.tabCodeOptions.Location = new System.Drawing.Point(4, 29);
 			this.tabCodeOptions.Name = "tabCodeOptions";
-			this.tabCodeOptions.Size = new System.Drawing.Size(608, 321);
+			this.tabCodeOptions.Size = new System.Drawing.Size(608, 314);
 			this.tabCodeOptions.TabIndex = 1;
 			this.tabCodeOptions.Text = "Coding Options";
 			// 
 			// pnlCodeOptions
 			// 
+			this.pnlCodeOptions.Controls.Add(this.grpSQLOptions);
 			this.pnlCodeOptions.Controls.Add(this.txtNamespace);
 			this.pnlCodeOptions.Controls.Add(this.lblNamespace);
 			this.pnlCodeOptions.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlCodeOptions.Location = new System.Drawing.Point(0, 0);
 			this.pnlCodeOptions.Name = "pnlCodeOptions";
-			this.pnlCodeOptions.Size = new System.Drawing.Size(608, 321);
+			this.pnlCodeOptions.Size = new System.Drawing.Size(608, 314);
 			this.pnlCodeOptions.TabIndex = 0;
+			// 
+			// grpSQLOptions
+			// 
+			this.grpSQLOptions.Controls.Add(this.lblSQLNameExampleValue);
+			this.grpSQLOptions.Controls.Add(this.lblSQLNameExample);
+			this.grpSQLOptions.Controls.Add(this.txtSQLNameExample);
+			this.grpSQLOptions.Controls.Add(this.chkSQLCustomText);
+			this.grpSQLOptions.Controls.Add(this.chkSQLTime);
+			this.grpSQLOptions.Controls.Add(this.chkSQLDate);
+			this.grpSQLOptions.Location = new System.Drawing.Point(16, 56);
+			this.grpSQLOptions.Name = "grpSQLOptions";
+			this.grpSQLOptions.Size = new System.Drawing.Size(584, 112);
+			this.grpSQLOptions.TabIndex = 2;
+			this.grpSQLOptions.TabStop = false;
+			this.grpSQLOptions.Text = "Stored Procedure Names";
+			// 
+			// lblSQLNameExampleValue
+			// 
+			this.lblSQLNameExampleValue.ForeColor = System.Drawing.SystemColors.ActiveCaption;
+			this.lblSQLNameExampleValue.Location = new System.Drawing.Point(192, 48);
+			this.lblSQLNameExampleValue.Name = "lblSQLNameExampleValue";
+			this.lblSQLNameExampleValue.Size = new System.Drawing.Size(384, 16);
+			this.lblSQLNameExampleValue.TabIndex = 5;
+			this.lblSQLNameExampleValue.Text = "dl_20040131_1030_GetByPrimaryKey";
+			// 
+			// lblSQLNameExample
+			// 
+			this.lblSQLNameExample.Location = new System.Drawing.Point(192, 24);
+			this.lblSQLNameExample.Name = "lblSQLNameExample";
+			this.lblSQLNameExample.TabIndex = 4;
+			this.lblSQLNameExample.Text = "Example Name:";
+			// 
+			// txtSQLNameExample
+			// 
+			this.txtSQLNameExample.Enabled = false;
+			this.txtSQLNameExample.Location = new System.Drawing.Point(192, 72);
+			this.txtSQLNameExample.MaxLength = 20;
+			this.txtSQLNameExample.Name = "txtSQLNameExample";
+			this.txtSQLNameExample.Size = new System.Drawing.Size(216, 20);
+			this.txtSQLNameExample.TabIndex = 3;
+			this.txtSQLNameExample.Text = "";
+			this.txtSQLNameExample.TextChanged += new System.EventHandler(this.txtSQLNameExample_TextChanged);
+			// 
+			// chkSQLCustomText
+			// 
+			this.chkSQLCustomText.Location = new System.Drawing.Point(24, 72);
+			this.chkSQLCustomText.Name = "chkSQLCustomText";
+			this.chkSQLCustomText.Size = new System.Drawing.Size(176, 24);
+			this.chkSQLCustomText.TabIndex = 2;
+			this.chkSQLCustomText.Text = "Include Custom Text in Name";
+			this.chkSQLCustomText.CheckedChanged += new System.EventHandler(this.chkSQLCustomText_CheckedChanged);
+			// 
+			// chkSQLTime
+			// 
+			this.chkSQLTime.Checked = true;
+			this.chkSQLTime.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.chkSQLTime.Location = new System.Drawing.Point(24, 48);
+			this.chkSQLTime.Name = "chkSQLTime";
+			this.chkSQLTime.Size = new System.Drawing.Size(160, 24);
+			this.chkSQLTime.TabIndex = 1;
+			this.chkSQLTime.Text = "Include Time in Name";
+			this.chkSQLTime.CheckedChanged += new System.EventHandler(this.chkSQLTime_CheckedChanged);
+			// 
+			// chkSQLDate
+			// 
+			this.chkSQLDate.Checked = true;
+			this.chkSQLDate.CheckState = System.Windows.Forms.CheckState.Checked;
+			this.chkSQLDate.Location = new System.Drawing.Point(24, 24);
+			this.chkSQLDate.Name = "chkSQLDate";
+			this.chkSQLDate.Size = new System.Drawing.Size(136, 24);
+			this.chkSQLDate.TabIndex = 0;
+			this.chkSQLDate.Text = "Include Date in Name";
+			this.chkSQLDate.CheckedChanged += new System.EventHandler(this.chkSQLDate_CheckedChanged);
 			// 
 			// txtNamespace
 			// 
 			this.txtNamespace.Location = new System.Drawing.Point(96, 17);
 			this.txtNamespace.Name = "txtNamespace";
-			this.txtNamespace.Size = new System.Drawing.Size(248, 20);
+			this.txtNamespace.Size = new System.Drawing.Size(168, 20);
 			this.txtNamespace.TabIndex = 1;
 			this.txtNamespace.Text = "MyCompany.ORMLib";
 			// 
@@ -819,9 +776,9 @@ namespace Cybertivity.TunaFish {
 			// tabOutput
 			// 
 			this.tabOutput.Controls.Add(this.pnlOutput);
-			this.tabOutput.Location = new System.Drawing.Point(4, 22);
+			this.tabOutput.Location = new System.Drawing.Point(4, 29);
 			this.tabOutput.Name = "tabOutput";
-			this.tabOutput.Size = new System.Drawing.Size(608, 321);
+			this.tabOutput.Size = new System.Drawing.Size(608, 314);
 			this.tabOutput.TabIndex = 3;
 			this.tabOutput.Text = "Output";
 			// 
@@ -832,7 +789,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlOutput.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlOutput.Location = new System.Drawing.Point(0, 0);
 			this.pnlOutput.Name = "pnlOutput";
-			this.pnlOutput.Size = new System.Drawing.Size(608, 321);
+			this.pnlOutput.Size = new System.Drawing.Size(608, 314);
 			this.pnlOutput.TabIndex = 4;
 			// 
 			// txtOutputResults
@@ -843,7 +800,7 @@ namespace Cybertivity.TunaFish {
 			this.txtOutputResults.Name = "txtOutputResults";
 			this.txtOutputResults.ReadOnly = true;
 			this.txtOutputResults.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-			this.txtOutputResults.Size = new System.Drawing.Size(432, 321);
+			this.txtOutputResults.Size = new System.Drawing.Size(432, 314);
 			this.txtOutputResults.TabIndex = 5;
 			this.txtOutputResults.Text = "";
 			// 
@@ -855,7 +812,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlOutputControls.Dock = System.Windows.Forms.DockStyle.Left;
 			this.pnlOutputControls.Location = new System.Drawing.Point(0, 0);
 			this.pnlOutputControls.Name = "pnlOutputControls";
-			this.pnlOutputControls.Size = new System.Drawing.Size(176, 321);
+			this.pnlOutputControls.Size = new System.Drawing.Size(176, 314);
 			this.pnlOutputControls.TabIndex = 4;
 			// 
 			// btnGenerateCode
@@ -927,7 +884,6 @@ namespace Cybertivity.TunaFish {
 			this.ClientSize = new System.Drawing.Size(616, 369);
 			this.Controls.Add(this.pnlMain);
 			this.Controls.Add(this.sbMain);
-			this.Menu = this.mnuMain;
 			this.MinimumSize = new System.Drawing.Size(620, 400);
 			this.Name = "TunaFishForm";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -944,6 +900,7 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions.ResumeLayout(false);
 			this.tabCodeOptions.ResumeLayout(false);
 			this.pnlCodeOptions.ResumeLayout(false);
+			this.grpSQLOptions.ResumeLayout(false);
 			this.tabOutput.ResumeLayout(false);
 			this.pnlOutput.ResumeLayout(false);
 			this.pnlOutputControls.ResumeLayout(false);
@@ -1283,7 +1240,6 @@ namespace Cybertivity.TunaFish {
 			this.mnuGridCollectionOff.Enabled = Enable;
 			this.mnuGridSelectAll.Enabled = Enable;
 
-			this.mnuTables.Enabled = Enable;
 		}
 
 		private void mnuGrid_SelectAll(object sender, System.EventArgs e) {
@@ -1359,6 +1315,7 @@ namespace Cybertivity.TunaFish {
 				coder.NameSpace = txtNamespace.Text;
 				coder.DBServer = cmbSql2kServer.Text;
 				coder.OutputDirectory = txtOutputDirectory.Text;
+				coder.StoredProcText = GetFinalStoredProcText() ;
 				//coder.GenerateCSharp = cbCSharp.Checked;
 				coder.GenerateCSharp = true;
 				coder.GenerateVBNet = false;
@@ -1588,6 +1545,73 @@ namespace Cybertivity.TunaFish {
 			}
 		}
 		#endregion
+
+		private void chkSQLCustomText_CheckedChanged(object sender, System.EventArgs e) {
+			txtSQLNameExample.Enabled = chkSQLCustomText.Checked;
+			if(chkSQLCustomText.Checked){
+				_storedProcNameCustom = txtSQLNameExample.Text;
+				if(_storedProcNameCustom.Length>0) _storedProcNameCustom += "_";
+			}else{
+				_storedProcNameCustom = "";
+			}
+			UpdateSQLExampleName();	
+		}
+
+		private void chkSQLDate_CheckedChanged(object sender, System.EventArgs e) {
+			if(chkSQLDate.Checked){
+				_storedProcNameDate = "20040131_";
+			}else{
+				_storedProcNameDate = "";
+			}
+			UpdateSQLExampleName();
+		}
+
+		private void chkSQLTime_CheckedChanged(object sender, System.EventArgs e) {
+			if(chkSQLTime.Checked){
+				_storedProcNameTime = "1630_";
+			}else{
+				_storedProcNameTime = "";
+			}
+			UpdateSQLExampleName();		
+		}
+
+		private void UpdateSQLExampleName(){
+			lblSQLNameExampleValue.Text = "dl_" 
+				+ _storedProcNameDate
+				+ _storedProcNameTime 
+				+ _storedProcNameCustom 
+				+ "GetByPrimaryKey";
+			}
+
+		private string GetFinalStoredProcText(){
+			DateTime now = DateTime.Now;
+			if(_storedProcNameDate.Length>0) _storedProcNameDate = now.ToString("yyMMdd_");
+			if(_storedProcNameTime.Length>0) _storedProcNameTime = now.ToString("HHmm_");
+			string rtnString = lblSQLNameExampleValue.Text = "dl_" 
+				+ _storedProcNameDate
+				+ _storedProcNameTime 
+				+ _storedProcNameCustom;
+			return rtnString;
+		}
+
+		private void txtSQLNameExample_TextChanged(object sender, System.EventArgs e) {
+			if(! Regex.IsMatch(txtSQLNameExample.Text, @"^([a-zA-Z\d_\-]+)$") ) {
+				if(txtSQLNameExample.Text.Length>0){
+					txtSQLNameExample.Text = txtSQLNameExample.Text.Substring(0,txtSQLNameExample.Text.Length-1);
+					MessageBox.Show("The Custome Text part of a stored procedure name can only include letters, numbers, underscores and dashes.");
+					txtSQLNameExample.Select(txtSQLNameExample.Text.Length,0);
+					return;
+				}
+			}
+		
+			if(chkSQLCustomText.Enabled){
+				_storedProcNameCustom = txtSQLNameExample.Text;
+				if(_storedProcNameCustom.Length>0) _storedProcNameCustom += "_";
+			}else{
+				_storedProcNameCustom = "";
+			}
+			UpdateSQLExampleName();	
+		}
 	}
 
 	#region Adding the new event for BoolValueChanged
