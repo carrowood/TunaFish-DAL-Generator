@@ -49,8 +49,8 @@ namespace BareServer1
 				channelProperties.Add("timeout",_timeoutMs);
 
 				HttpChannel chnl = new HttpChannel(channelProperties,
-					new BinaryClientFormatterSinkProvider(),
-					new BinaryServerFormatterSinkProvider());
+					new SoapClientFormatterSinkProvider(),
+					new SoapServerFormatterSinkProvider());
 				uri = "DBHelper.soap";
 
 				ChannelServices.RegisterChannel(chnl);
@@ -60,7 +60,7 @@ namespace BareServer1
 					WellKnownObjectMode.SingleCall);
 
 
-				_log.Info("CacheServer listening...");
+				_log.Info("CacheServer listening on HTTP for SOAP requests at: http://<domain>:" + port +":"+ uri);
 				while (true){
 					Thread.Sleep(10);
 				}
