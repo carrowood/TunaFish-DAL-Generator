@@ -446,11 +446,11 @@ namespace Teletrack.Common.DataLayer{
 		[Test]
 		public void MaxEntriesCacheTest(){
 
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = false;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 10; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = false;
 
 			//create addresses
 			Address add1 = _dl.Address();
@@ -479,11 +479,11 @@ namespace Teletrack.Common.DataLayer{
 		/// </summary>
 		[Test]
 		public void maxEntriesPopularTest(){
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = true;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 10; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = true;
 
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
@@ -514,11 +514,11 @@ namespace Teletrack.Common.DataLayer{
 		[Test]
 		public void AddingUnPopularObjectTest(){
 
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = true;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 10; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = true;
 
 			Address.FlushCache();
 
@@ -562,11 +562,11 @@ namespace Teletrack.Common.DataLayer{
 		/// </summary>
 		[Test]
 		public void AddingPopularObjectTest(){
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = true;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 10; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = true;
 
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
@@ -576,11 +576,11 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add2,8);
 			success = add2.Commit();
 
-			Address.CacheEnabled = false;
+			Address.CacheConfiguration.Enabled = false;
 			Address add3 = _dl.Address();
 			PopulateMembers(add3,7);
 			success = add3.Commit();
-			Address.CacheEnabled = true;
+			Address.CacheConfiguration.Enabled = true;
 
 			//query the cache for the uncached object
 			Address add4 = _dl.Address(add3.AddressId);
@@ -606,11 +606,11 @@ namespace Teletrack.Common.DataLayer{
 		/// </summary>
 		[Test]
 		public void AddingToDisabledCacheTest(){
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = false;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = true;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = false;
+			Address.CacheConfiguration.MaxLife = 10; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = true;
 
 			Address.FlushCache();
 
@@ -627,11 +627,11 @@ namespace Teletrack.Common.DataLayer{
 
 		[Test]
 		public void QueryingFromDisabledCacheTest(){
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = true;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 10; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = true;
 
 			Address.FlushCache();
 
@@ -639,11 +639,11 @@ namespace Teletrack.Common.DataLayer{
 			PopulateMembers(add1,9);
 			bool success = add1.Commit();
 
-			Address.CacheEnabled = false;
+			Address.CacheConfiguration.Enabled = false;
 			bool inCache = Address.QueryCache(add1.AddressId);
 			Assertion.Assert("Cache query occured while disabled!!", !inCache);
 
-			Address.CacheEnabled = true;
+			Address.CacheConfiguration.Enabled = true;
 			inCache = Address.QueryCache(add1.AddressId);
 			Assertion.Assert("Cache query failed after being re-enabled!!", inCache);
 
@@ -656,11 +656,11 @@ namespace Teletrack.Common.DataLayer{
 		/// </summary>
 		[Test]
 		public void flushTest(){
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 1; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = false;
+			CacheConfig.EnableUserCacheConfiguration = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 1; 
+			Address.CacheConfiguration.MaxItems = 2;
+			Address.CacheConfiguration.UsePopularCaching = false;
 
 			Address.FlushCache();
 
@@ -682,11 +682,11 @@ namespace Teletrack.Common.DataLayer{
 		/// </summary>
 		[Test]
 		public void staleTest() {
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 1; 
-			Address.MaxItemsCached = 5;
-			Address.UsePopularCaching = true;
+			CacheConfig.EnableUserCacheConfig = false;
+			Address.CacheConfiguration.Enabled = true;
+			Address.CacheConfiguration.MaxLife = 1; 
+			Address.CacheConfiguration.MaxItems = 5;
+			Address.CacheConfiguration.UsePopularCaching = true;
 
 			Address add1 = _dl.Address();
 			PopulateMembers(add1,9);
