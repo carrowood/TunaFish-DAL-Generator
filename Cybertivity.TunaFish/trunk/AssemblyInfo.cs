@@ -11,7 +11,7 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Cybertivity")]
 [assembly: AssemblyProduct("DAL Generator")]
-[assembly: AssemblyCopyright("Copyright 2003-2004, Cybertivity, LLC")]
+[assembly: AssemblyCopyright("Copyright 2003-2005, Cybertivity, LLC")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]		
 
