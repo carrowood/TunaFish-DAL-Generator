@@ -27,6 +27,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 		private static bool _useCaching = true;
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
+		private static string _dbServer = string.Empty;
 
 
 
@@ -36,7 +37,9 @@ namespace Cybertivity.TunaFish.CodeGen {
 			ref IDBTableInfo table, 
 			ref string namespc, 
 			ref string dbName, 
-			ref bool useCaching) {
+			ref bool useCaching,
+			ref string dbServer) {
+			_dbServer = dbServer;
 			_tableOptions = to;
 			_table = table;
 			_nameSpace = namespc;
@@ -77,8 +80,8 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void CreateDBLess() {\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = new  " + _tableOptions.ClassName + " ();\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c2 = new  " + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = new  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 = new  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			Assertion.Assert(\"Nonpersistable object did not return false on Commit\", c2.Commit()==false);\r\n");
 							
 			if(_primaryKey != null){
@@ -118,7 +121,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void InsertNew() {\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,1);\r\n");
 			_sb.Append("			\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
@@ -172,7 +175,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 							_sb.Append("		[Test]\r\n");
 							_sb.Append("		public void GetByAndDeleteBy"+keyNameFromColumns+"() {\r\n");
 							_sb.Append("\r\n");
-							_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+							_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 							_sb.Append("			PopulateMembers(c1,1);\r\n");
 							_sb.Append("			\r\n");
 							_sb.Append("			bool success = c1.Commit();\r\n");
@@ -192,8 +195,8 @@ namespace Cybertivity.TunaFish.CodeGen {
 							_sb.Append("			Assertion.Assert(\"Insert failed\", success);\r\n");
 							_sb.Append("\r\n");
 
-							//_sb.Append("			 " + _tableOptions.ClassName + "  c2 =  " + _tableOptions.ClassName + " .GetBy"+keyNameFromColumns+"(_dl,g);			\r\n");
-							_sb.Append("			 " + _tableOptions.ClassName + "  c2 =  " + _tableOptions.ClassName + " .GetBy"+keyNameFromColumns+"(_dl");
+							//_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + ".GetBy"+keyNameFromColumns+"(_dl,g);			\r\n");
+							_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + ".GetBy"+keyNameFromColumns+"(_dl");
 							i = 0;
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
@@ -211,8 +214,8 @@ namespace Cybertivity.TunaFish.CodeGen {
 							_sb.Append("\r\n");
 							_sb.Append("			c1 = null;\r\n");
 							_sb.Append("			c2 = null;\r\n");
-							//_sb.Append("			 " + _tableOptions.ClassName + "  c2 =  " + _tableOptions.ClassName + " .GetBy"+keyNameFromColumns+"(_dl,g);			\r\n");
-							_sb.Append("			c2 =  " + _tableOptions.ClassName + " .GetBy"+keyNameFromColumns+"(_dl");
+							//_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + ".GetBy"+keyNameFromColumns+"(_dl,g);			\r\n");
+							_sb.Append("			c2 =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + ".GetBy"+keyNameFromColumns+"(_dl");
 							i = 0;
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
@@ -222,7 +225,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 							_sb.Append(");\r\n");
 							_sb.Append("\r\n");;
 							_sb.Append("\r\n");
-							_sb.Append("			Assertion.Assert(\"The deleted row was populated from the database;\", c2.PopulatedFromDatabase==false);\r\n");
+							_sb.Append("			Assertion.Assert(\"The deleted row was populated from the database;\", c2==null);\r\n");
 			
 
 							_sb.Append("		}\r\n");
@@ -243,7 +246,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void CheckPopulatedValues() {\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,2);\r\n");
 			_sb.Append("			\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
@@ -271,7 +274,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("\r\n");
 			_sb.Append("				Assertion.Assert(\"Commit reported a successful insert but the populated flag returns false\", c1.PopulatedFromDatabase==true);\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("				" + _tableOptions.ClassName + "  c2;\r\n"); 
+			_sb.Append("				" + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2;\r\n"); 
 		
 
 			GetPopulateByDatalayerHelper("c1","c2");
@@ -340,7 +343,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 					IDBUniqueKey k = (IDBUniqueKey) enumUniqueKeys.Value;
 
 					if(k!=null){
-						if(k.Type != UniqueKeyTypeEnum.Unpecified){
+						if(k.Type == UniqueKeyTypeEnum.PrimaryKey){
 							string name = StringUtils.DBTableNameToTitleCase(k.Name);
 							string keyNameFromColumns = string.Empty;
 							IDictionaryEnumerator enumKeyColumns = k.Columns.GetEnumerator();
@@ -386,7 +389,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("namespace " + _nameSpace + "{\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("	/// <summary>\r\n");
-			_sb.Append("	/// Uses the NUnit.Framework to test the  " + _tableOptions.ClassName + "  class\r\n");
+			_sb.Append("	/// Uses the NUnit.Framework to test the  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  class\r\n");
 			_sb.Append("	/// </summary>\r\n");
 			_sb.Append("	/// \r\n");
 			_sb.Append("	[TestFixture]\r\n");
@@ -394,12 +397,16 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("\r\n");
 			_sb.Append("		private static string _connString = string.Empty;\r\n");
 			_sb.Append("		private static DataLayer _dl = null;\r\n");
-			_sb.Append("		private int key1 = -1;\r\n");
-			_sb.Append("		private int key2 = -1;\r\n");
+			//_sb.Append("		private int key1 = -1;\r\n");
+			//_sb.Append("		private int key2 = -1;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		[SetUp]\r\n");
 			_sb.Append("		public void SetUp() {\r\n");
-			_sb.Append("			_connString = \"server=127.0.0.1;database="+_dbName+";integrated security=SSPI;\";\r\n");
+			if(_dbServer.Length<1){
+				_sb.Append("			_connString = \"server=127.0.0.1;database="+_dbName+";integrated security=SSPI;\";\r\n");
+			}else{
+				_sb.Append("			_connString = \"server="+ _dbServer+";database="+_dbName+";integrated security=SSPI;\";\r\n");
+			}
 			_sb.Append("			_dl = new DataLayer(_connString);\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
@@ -436,7 +443,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void Update() {\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
 			_sb.Append("			Assertion.Assert(\"Populated flag returns false after populate\", c1.PopulatedFromDatabase==true);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			PopulateMembers(c1,4);\r\n");
@@ -536,10 +543,10 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("\r\n");
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void Collections() {\r\n");
-			_sb.Append("			// " + _tableOptions.ClassName + " Collection col = new  " + _tableOptions.ClassName + " Collection();\r\n");
+			_sb.Append("			// " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " Collection col = new  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " Collection();\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			SqlCommand com = new SqlCommand(\"select top 10 * from " + _tableName + "\",_dl.Connection);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " Collection col =  " + _tableOptions.ClassName + " Collection.GetBySqlCommand(com, _dl);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " Collection col =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " Collection.GetBySqlCommand(com, _dl);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			Assertion.Assert(\"The collection failed to populate 10 rows.  Is the table empty?\", col.Count>0);\r\n");
 			_sb.Append("			Assertion.Assert(\"The collection failed to populate 10 rows.  Does the table have less than 10?\", col.Count>=10);\r\n");
@@ -555,26 +562,26 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		public void MaxEntriesCacheTest(){\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = false;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = false;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			//create " + _tableName + "es\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c2,8);\r\n");
 			_sb.Append("			success = c2.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c3,7);\r\n");
 			_sb.Append("			success = c3.Commit();\r\n");
 			_sb.Append("			\r\n");
-			_sb.Append("			Assertion.Assert(\"maxEntries not being respected when in Standard mode!\",  " + _tableOptions.ClassName + " .Cache.Count<=2);\r\n");
-			_sb.Append("			Assertion.Assert(\"maxEntries did not equal 2!  It was: \" +  " + _tableOptions.ClassName + " .Cache.Count,  " + _tableOptions.ClassName + " .Cache.Count==2);\r\n");
+			_sb.Append("			Assertion.Assert(\"maxEntries not being respected when in Standard mode!\",  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count<=2);\r\n");
+			_sb.Append("			Assertion.Assert(\"maxEntries did not equal 2!  It was: \" +  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count,  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count==2);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
 			_sb.Append("			c2.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
@@ -588,25 +595,25 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void maxEntriesPopularTest(){\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c2,8);\r\n");
 			_sb.Append("			success = c2.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 "+ _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c3,7);\r\n");
 			_sb.Append("			success = c3.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			Assertion.Assert(\"maxEntries not being respected when in Popular mode!\",  " + _tableOptions.ClassName + " .Cache.Count<=2);\r\n");
-			_sb.Append("			Assertion.Assert(\"maxEntries did not equal 2!  It was: \" +  " + _tableOptions.ClassName + " .Cache.Count,  " + _tableOptions.ClassName + " .Cache.Count==2);\r\n");
+			_sb.Append("			Assertion.Assert(\"maxEntries not being respected when in Popular mode!\",  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count<=2);\r\n");
+			_sb.Append("			Assertion.Assert(\"maxEntries did not equal 2!  It was: \" +  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count,  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count==2);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
 			_sb.Append("			c2.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
@@ -623,31 +630,31 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		public void AddingUnPopularObjectTest(){\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c2,8);\r\n");
 			_sb.Append("			success = c2.Commit();\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			//cache queries\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " (c1." + _tableOptions.ClassName + " Id);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c4 = _dl." + _tableOptions.ClassName + " (c2." + _tableOptions.ClassName + " Id);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c5 = _dl." + _tableOptions.ClassName + " (c2." + _tableOptions.ClassName + " Id);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c6 = _dl." + _tableOptions.ClassName + " (c2." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " (c1." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c4 = _dl." + _tableOptions.ClassName + " (c2." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c5 = _dl." + _tableOptions.ClassName + " (c2." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c6 = _dl." + _tableOptions.ClassName + " (c2." + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			//add one with no popularity\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c7 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c7 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c7,6);\r\n");
 			_sb.Append("			success = c7.Commit();\r\n");
 			_sb.Append("			\r\n");
-			_sb.Append("			object o =  " + _tableOptions.ClassName + " .Cache.QueryCache(c7. " + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			object o =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c7. " + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			Assertion.Assert(\"A less popular object was incorrectly added to the cache!\", o==null);\r\n");
 			_sb.Append("\r\n");
@@ -669,37 +676,37 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void AddingPopularObjectTest(){\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c2 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c2,8);\r\n");
 			_sb.Append("			success = c2.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = false;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c3 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c3,7);\r\n");
 			_sb.Append("			success = c3.Commit();\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			//query the cache for the uncached object\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c4 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c5 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c6 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c7 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c4 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c5 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c6 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c7 = _dl." + _tableOptions.ClassName + " (c3. " + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			success = c3.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			object o =  " + _tableOptions.ClassName + " .Cache.QueryCache(c3. " + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			object o =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c3. " + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			Assertion.Assert(\"A more popular object failed to be added to the cache!\", o!=null);\r\n");
-			_sb.Append("			Assertion.Assert(\" Egad! There should be exactly 2 items in the cache!\",  " + _tableOptions.ClassName + " .Cache.Count==2);\r\n");
+			_sb.Append("			Assertion.Assert(\" Egad! There should be exactly 2 items in the cache!\",  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.Count==2);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
 			_sb.Append("			c2.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
@@ -713,16 +720,16 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void AddingToDisabledCacheTest(){\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = false;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			object o =  " + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			object o =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			Assertion.Assert(\"Cached occured while disabled!!\", o==null);\r\n");
 			_sb.Append("\r\n");
@@ -732,21 +739,21 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void QueryingFromDisabledCacheTest(){\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 10; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = false;\r\n");
-			_sb.Append("			object obj =  " + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = false;\r\n");
+			_sb.Append("			object obj =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("			Assertion.Assert(\"Cache query occured while disabled!!\", obj == null);\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			obj =  " + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			obj =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("			Assertion.Assert(\"Cache query failed after being re-enabled!!\", obj != null);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
@@ -759,18 +766,18 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void flushTest(){\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 1; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = false;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 1; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 2;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = false;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .FlushCache();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .FlushCache();\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			object obj =  " + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			object obj =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			Assertion.Assert(\"Flush failed!\", obj==null);\r\n");
 			_sb.Append("\r\n");
@@ -783,19 +790,19 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void staleTest() {\r\n");
 			_sb.Append("			CacheConfiguration.EnableUserCacheConfiguration = false;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 1; \r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .MaxItemsCached = 5;\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .CacheEnabled = true;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxLifeOfUnusedCachedObjects = 1; \r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .MaxItemsCached = 5;\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .UsePopularCaching = true;\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " ();\r\n");
 			_sb.Append("			PopulateMembers(c1,9);\r\n");
 			_sb.Append("			bool success = c1.Commit();\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			Trace.WriteLine(\"Falling asleep for a 1 minute to test stale objects...\");\r\n");
 			_sb.Append("			Thread.Sleep(60100); //a little more than a minute\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("			object obj =  " + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
+			_sb.Append("			object obj =  " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " .Cache.QueryCache(c1." + _tableOptions.ClassName + " Id);\r\n");
 			_sb.Append("			Assertion.Assert(\"Stale object was not removed!\", obj==null);\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
@@ -808,7 +815,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void DeleteBy " + _tableOptions.ClassName + " Id() {\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " (key1);\r\n");
 			_sb.Append("			c1.DeleteBy " + _tableOptions.ClassName + " Id();\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1 = null;\r\n");
@@ -825,7 +832,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("		[Test]\r\n");
 			_sb.Append("		public void DeleteByRowguid() {\r\n");
 			_sb.Append("			\r\n");
-			_sb.Append("			 " + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " (key2);\r\n");
+			_sb.Append("			 " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1 = _dl." + _tableOptions.ClassName + " (key2);\r\n");
 			_sb.Append("			c1.DeleteByRowguid();\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			c1 = null;\r\n");
@@ -837,7 +844,7 @@ namespace Cybertivity.TunaFish.CodeGen {
 		}
 
 		private static void BuildPopulateMembers(){
-			_sb.Append("		private void PopulateMembers( " + _tableOptions.ClassName + "  c1, int i){\r\n");
+			_sb.Append("		private void PopulateMembers( "+ _nameSpace + ".DBObjects." + _tableOptions.ClassName + "  c1, int i){\r\n");
 			_sb.Append("			string intString = Convert.ToString(i);\r\n");
 
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
@@ -852,15 +859,16 @@ namespace Cybertivity.TunaFish.CodeGen {
 						(sColtype=="int64") ||
 						(sColtype=="byte") ){
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Byte) i;\r\n");
-					} else if( (sColtype=="decimal") ||
-						(sColtype=="single") ||
+					} else if((sColtype=="single") ||
 						(sColtype=="double") ){
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Single) i;\r\n");
+					} else if(sColtype=="decimal"){
+						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Decimal) i;\r\n");
 					} else if(sColtype=="boolean"){
 						_sb.Append("			if(i%2==0){\r\n");
 						_sb.Append("				c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = true;\r\n");
 						_sb.Append("			}else{\r\n");
-						_sb.Append("					c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = false;\r\n");
+						_sb.Append("				c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = false;\r\n");
 						_sb.Append("			}\r\n");
 					} else if(sColtype=="datetime"){
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = DateTime.Now;\r\n");

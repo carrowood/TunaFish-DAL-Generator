@@ -11,6 +11,7 @@
 		internal class CodeGenerationManager{
 			private string _nameSpace = string.Empty;
 			private string _dbName = null;
+			private string _dbServer = null;
 			private string _outdir = "C:\\";
 			private bool _generateVBNet = false;
 			private bool _generateCSharp = false;
@@ -84,11 +85,11 @@
 					if(to.GenBaseClass){
 						IDBTableInfo table = _tableInfoCol[to.Name];
 
-						//IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
-						//if(_primaryKey != null){
+						IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
+						if(primaryKey != null){
 						TestWriter.Generate(ref outdir,ref to, 
-							ref table, ref _nameSpace, ref _dbName, ref _useCaching);
-						//}
+							ref table, ref _nameSpace, ref _dbName, ref _useCaching, ref _dbServer);
+						}
 					}
 				}
 			}
@@ -256,6 +257,11 @@
 			internal String NameSpace{
 				get{ return _nameSpace ;}
 				set{ _nameSpace = value ;}
+			}
+
+			internal String DBServer{
+				get{ return _dbServer ;}
+				set{ _dbServer = value ;}
 			}
 
 			internal String OutputDirectory{

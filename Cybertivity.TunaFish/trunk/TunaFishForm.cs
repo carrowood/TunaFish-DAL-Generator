@@ -1515,6 +1515,7 @@ namespace Cybertivity.TunaFish {
 				coder = new CodeGenerationManager(ref toCol, tableInfoCol, 
 						(string)cmbSql2kDatabase.SelectedItem);	
 				coder.NameSpace = txtNamespace.Text;
+				coder.DBServer = cmbSql2kServer.Text;
 				coder.OutputDirectory = txtOutputDirectory.Text;
 				coder.GenerateCSharp = cbCSharp.Checked;
 				coder.GenerateVBNet = false;
