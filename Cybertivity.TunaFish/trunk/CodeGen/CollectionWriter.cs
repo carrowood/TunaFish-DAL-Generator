@@ -29,12 +29,12 @@ namespace Cybertivity.TunaFish.CodeGen {
 
 
 		internal static void Generate(
-			ref string outdir, 
-			ref TableOptions to, 
-			ref IDBTableInfo table, 
-			ref string namespc, 
-			ref string dbName, 
-			ref bool useCaching) {
+			string outdir, 
+			TableOptions to, 
+			IDBTableInfo table, 
+			string namespc, 
+			string dbName, 
+			bool useCaching) {
 			_tableOptions = to;
 			_table = table;
 			_nameSpace = namespc;

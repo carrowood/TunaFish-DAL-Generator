@@ -20,7 +20,7 @@
 			private bool _useCaching = true;
 
 
-			internal CodeGenerationManager(ref TableOptionsCollection toCol, DBTableInfoCollection tableInfoCol, string dbName)	{
+			internal CodeGenerationManager(TableOptionsCollection toCol, DBTableInfoCollection tableInfoCol, string dbName)	{
 				_toCol = toCol;
 				_dbName = dbName;
 				_tableInfoCol = tableInfoCol;
@@ -58,8 +58,8 @@
 					if(to.GenBaseClass){
 						IDBTableInfo table = _tableInfoCol[to.Name];
 
-						SQLWriter.Generate(ref outdir,ref to, 
-							ref table, ref _nameSpace, ref _dbName, ref _useCaching, fileName);
+						SQLWriter.Generate(outdir,to, 
+							table, _nameSpace, _dbName, _useCaching, fileName);
 					}
 				}
 			}
@@ -72,8 +72,8 @@
 
 						//IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
 						//if(_primaryKey != null){
-							BaseClassWriter.Generate(ref outdir,ref to, 
-								ref table, ref _nameSpace, ref _dbName, ref _useCaching);
+							BaseClassWriter.Generate(outdir,to, 
+								table, _nameSpace, _dbName, _useCaching);
 						//}
 					}
 				}
@@ -87,8 +87,8 @@
 
 						IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
 						if(primaryKey != null){
-						TestWriter.Generate(ref outdir,ref to, 
-							ref table, ref _nameSpace, ref _dbName, ref _useCaching, ref _dbServer);
+						TestWriter.Generate(outdir,to, 
+							table, _nameSpace, _dbName, _useCaching, _dbServer);
 						}
 					}
 				}
@@ -103,31 +103,31 @@
 
 						//IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
 						//if(_primaryKey != null){
-							UserClassWriter.Generate(ref outdir,ref to, 
-								ref table, ref _nameSpace, ref _dbName, ref _useCaching);
+							UserClassWriter.Generate(outdir,to, 
+								table, _nameSpace, _dbName, _useCaching);
 						//}
 					}
 				}
 			}
 
 			private void GenerateDBObjectCacheClass(string outdir){
-				DBObjectCacheWriter.Generate(ref outdir, ref _nameSpace, ref _dbName, ref _useCaching);
+				DBObjectCacheWriter.Generate(outdir, _nameSpace, _dbName, _useCaching);
 
 			}
 
 			private void GenerateDataLayerExceptionClass(string outdir){
-				DataLayerExceptionWriter.Generate(ref outdir, ref _nameSpace, ref _dbName, ref _useCaching);
+				DataLayerExceptionWriter.Generate(outdir, _nameSpace, _dbName, _useCaching);
 
 			}
 
 			private void GenerateDataLayerClass(string outdir){
 				DataLayerWriter.Generate(
-					ref _toCol, 
-					ref _tableInfoCol, 
-					ref outdir, 
-					ref _nameSpace, 
-					ref _dbName, 
-					ref _useCaching);
+					_toCol, 
+					_tableInfoCol, 
+					outdir, 
+					_nameSpace, 
+					_dbName, 
+					_useCaching);
 
 			}
 
@@ -139,8 +139,8 @@
 
 						//IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
 						//if(_primaryKey != null){
-							CollectionWriter.Generate(ref outdir,ref to, 
-								ref table, ref _nameSpace, ref _dbName, ref _useCaching);
+							CollectionWriter.Generate(outdir,to, 
+								table, _nameSpace, _dbName, _useCaching);
 						//}
 					}
 				}

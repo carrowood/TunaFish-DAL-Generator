@@ -16,10 +16,10 @@ namespace Cybertivity.TunaFish.CodeGen
 		private static string _dbName = null;
 
 		internal static void Generate(
-			ref string outdir, 
-			ref string namespc, 
-			ref string dbName, 
-			ref bool useCaching) {
+			string outdir, 
+			string namespc, 
+			string dbName, 
+			bool useCaching) {
 			_nameSpace = namespc;
 			_outdir = outdir;
 			_dbName = dbName;

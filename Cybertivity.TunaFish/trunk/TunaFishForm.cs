@@ -66,9 +66,7 @@ namespace Cybertivity.TunaFish {
 		private System.Windows.Forms.Panel pnlDatabaseOptions;
 		private System.Windows.Forms.TabPage tabDatabaseOptions;
 		private System.Windows.Forms.TabPage tabCodeOptions;
-		private System.Windows.Forms.TabPage tabStoredProcs;
 		private System.Windows.Forms.Panel pnlCodeOptions;
-		private System.Windows.Forms.Panel pnlStoredProcs;
 		private System.Windows.Forms.Panel pnlDatabaseOptionsLeft;
 		private System.Windows.Forms.Panel pnlDatabaseOptionsRight;
 		private System.Windows.Forms.MenuItem mnuGridBaseOn;
@@ -97,8 +95,6 @@ namespace Cybertivity.TunaFish {
 		private System.ComponentModel.IContainer components;
 		private System.Windows.Forms.Label lblNamespace;
 		private System.Windows.Forms.TextBox txtNamespace;
-		private System.Windows.Forms.CheckBox cbCSharp;
-		private System.Windows.Forms.GroupBox gbLanguages;
 		private System.Windows.Forms.MenuItem mnuTablesAllOff;
 		private System.Windows.Forms.MenuItem mnuTablesLine3;
 		private System.Windows.Forms.Panel pnlOutput;
@@ -121,13 +117,6 @@ namespace Cybertivity.TunaFish {
 		private const int COLUMN_INDEX_COLLECTION			= 4;
 		private const int COLUMN_INDEX_TABLE				= 0;
 		private const int COLUMN_INDEX_CLASS				= 1;
-		private System.Windows.Forms.GroupBox gbCaching;
-		private System.Windows.Forms.CheckBox cbUseCaching;
-		private System.Windows.Forms.NumericUpDown udCacheMaxItems;
-		private System.Windows.Forms.NumericUpDown udCacheStaleInterval;
-		private System.Windows.Forms.Label lblCacheMaxItems;
-		private System.Windows.Forms.Label label1;
-		private System.Windows.Forms.CheckBox cbUsePopularCaching;
 		private System.Windows.Forms.DataGrid _grid;
 		private DataTable _dataTable = null;
 		private DataView _dataView = null; 
@@ -199,11 +188,6 @@ namespace Cybertivity.TunaFish {
 			txtNamespace.Text = (string)key.GetValue("txtNamespace", "MyCompany.ORMLib");
 			txtSql2kLoginName.Text = (string)key.GetValue("txtSql2kLoginName", "sa");
 			chkIgnoreSQL2KReplicationObjects.Checked  = Convert.ToBoolean((string)key.GetValue("chkIgnoreSQL2KReplicationObjects", "true"));
-			cbCSharp.Checked  = Convert.ToBoolean((string)key.GetValue("cbCSharp", "true"));
-			cbUseCaching.Checked  = Convert.ToBoolean((string)key.GetValue("cbUseCaching", "true"));
-			cbUsePopularCaching.Checked =  Convert.ToBoolean((string)key.GetValue("cbUsePopularCaching", "true"));
-			udCacheMaxItems.Value = Convert.ToInt32((string)key.GetValue("udCacheMaxItems", "100"));
-			udCacheStaleInterval.Value = Convert.ToInt32((string)key.GetValue("udCacheStaleInterval", "3"));
 		}
 
 		private void SaveState(object sender, RegistryKey key) {
@@ -212,11 +196,6 @@ namespace Cybertivity.TunaFish {
 			key.SetValue("txtNamespace", txtNamespace.Text);
 			key.SetValue("txtSql2kLoginName", txtSql2kLoginName.Text);
 			key.SetValue("chkIgnoreSQL2KReplicationObjects", chkIgnoreSQL2KReplicationObjects.Checked);
-			key.SetValue("cbCSharp", cbCSharp.Checked);
-			key.SetValue("cbUseCaching", cbUseCaching.Checked);
-			key.SetValue("cbUsePopularCaching", cbUsePopularCaching.Checked);
-			key.SetValue("udCacheMaxItems", udCacheMaxItems.Value);
-			key.SetValue("udCacheStaleInterval", udCacheStaleInterval.Value);
 		}
 
 #endregion PersistFormState
@@ -319,19 +298,8 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions = new System.Windows.Forms.TabPage();
 			this.tabCodeOptions = new System.Windows.Forms.TabPage();
 			this.pnlCodeOptions = new System.Windows.Forms.Panel();
-			this.gbCaching = new System.Windows.Forms.GroupBox();
-			this.label1 = new System.Windows.Forms.Label();
-			this.lblCacheMaxItems = new System.Windows.Forms.Label();
-			this.udCacheStaleInterval = new System.Windows.Forms.NumericUpDown();
-			this.udCacheMaxItems = new System.Windows.Forms.NumericUpDown();
-			this.cbUsePopularCaching = new System.Windows.Forms.CheckBox();
-			this.cbUseCaching = new System.Windows.Forms.CheckBox();
-			this.gbLanguages = new System.Windows.Forms.GroupBox();
-			this.cbCSharp = new System.Windows.Forms.CheckBox();
 			this.txtNamespace = new System.Windows.Forms.TextBox();
 			this.lblNamespace = new System.Windows.Forms.Label();
-			this.tabStoredProcs = new System.Windows.Forms.TabPage();
-			this.pnlStoredProcs = new System.Windows.Forms.Panel();
 			this.tabOutput = new System.Windows.Forms.TabPage();
 			this.pnlOutput = new System.Windows.Forms.Panel();
 			this.txtOutputResults = new System.Windows.Forms.TextBox();
@@ -356,11 +324,6 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions.SuspendLayout();
 			this.tabCodeOptions.SuspendLayout();
 			this.pnlCodeOptions.SuspendLayout();
-			this.gbCaching.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.udCacheStaleInterval)).BeginInit();
-			((System.ComponentModel.ISupportInitialize)(this.udCacheMaxItems)).BeginInit();
-			this.gbLanguages.SuspendLayout();
-			this.tabStoredProcs.SuspendLayout();
 			this.tabOutput.SuspendLayout();
 			this.pnlOutput.SuspendLayout();
 			this.pnlOutputControls.SuspendLayout();
@@ -800,7 +763,6 @@ namespace Cybertivity.TunaFish {
 			// 
 			this.tbctlMain.Controls.Add(this.tabDatabaseOptions);
 			this.tbctlMain.Controls.Add(this.tabCodeOptions);
-			this.tbctlMain.Controls.Add(this.tabStoredProcs);
 			this.tbctlMain.Controls.Add(this.tabOutput);
 			this.tbctlMain.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.tbctlMain.Location = new System.Drawing.Point(0, 0);
@@ -823,111 +785,19 @@ namespace Cybertivity.TunaFish {
 			this.tabCodeOptions.Controls.Add(this.pnlCodeOptions);
 			this.tabCodeOptions.Location = new System.Drawing.Point(4, 22);
 			this.tabCodeOptions.Name = "tabCodeOptions";
-			this.tabCodeOptions.Size = new System.Drawing.Size(604, 318);
+			this.tabCodeOptions.Size = new System.Drawing.Size(608, 321);
 			this.tabCodeOptions.TabIndex = 1;
 			this.tabCodeOptions.Text = "Coding Options";
 			// 
 			// pnlCodeOptions
 			// 
-			this.pnlCodeOptions.Controls.Add(this.gbCaching);
-			this.pnlCodeOptions.Controls.Add(this.gbLanguages);
 			this.pnlCodeOptions.Controls.Add(this.txtNamespace);
 			this.pnlCodeOptions.Controls.Add(this.lblNamespace);
 			this.pnlCodeOptions.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlCodeOptions.Location = new System.Drawing.Point(0, 0);
 			this.pnlCodeOptions.Name = "pnlCodeOptions";
-			this.pnlCodeOptions.Size = new System.Drawing.Size(604, 318);
+			this.pnlCodeOptions.Size = new System.Drawing.Size(608, 321);
 			this.pnlCodeOptions.TabIndex = 0;
-			// 
-			// gbCaching
-			// 
-			this.gbCaching.Controls.Add(this.label1);
-			this.gbCaching.Controls.Add(this.lblCacheMaxItems);
-			this.gbCaching.Controls.Add(this.udCacheStaleInterval);
-			this.gbCaching.Controls.Add(this.udCacheMaxItems);
-			this.gbCaching.Controls.Add(this.cbUsePopularCaching);
-			this.gbCaching.Controls.Add(this.cbUseCaching);
-			this.gbCaching.Location = new System.Drawing.Point(10, 176);
-			this.gbCaching.Name = "gbCaching";
-			this.gbCaching.Size = new System.Drawing.Size(584, 136);
-			this.gbCaching.TabIndex = 5;
-			this.gbCaching.TabStop = false;
-			this.gbCaching.Text = "Caching";
-			// 
-			// label1
-			// 
-			this.label1.Location = new System.Drawing.Point(88, 96);
-			this.label1.Name = "label1";
-			this.label1.Size = new System.Drawing.Size(400, 23);
-			this.label1.TabIndex = 5;
-			this.label1.Text = "The number of minutes an item will remain in the cache before it is refreshed.";
-			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			// 
-			// lblCacheMaxItems
-			// 
-			this.lblCacheMaxItems.Location = new System.Drawing.Point(88, 72);
-			this.lblCacheMaxItems.Name = "lblCacheMaxItems";
-			this.lblCacheMaxItems.Size = new System.Drawing.Size(320, 23);
-			this.lblCacheMaxItems.TabIndex = 4;
-			this.lblCacheMaxItems.Text = "The maximum number of instances for each class in the cache";
-			this.lblCacheMaxItems.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			// 
-			// udCacheStaleInterval
-			// 
-			this.udCacheStaleInterval.Location = new System.Drawing.Point(32, 98);
-			this.udCacheStaleInterval.Name = "udCacheStaleInterval";
-			this.udCacheStaleInterval.Size = new System.Drawing.Size(48, 20);
-			this.udCacheStaleInterval.TabIndex = 3;
-			// 
-			// udCacheMaxItems
-			// 
-			this.udCacheMaxItems.Location = new System.Drawing.Point(32, 74);
-			this.udCacheMaxItems.Maximum = new System.Decimal(new int[] {
-																			500,
-																			0,
-																			0,
-																			0});
-			this.udCacheMaxItems.Name = "udCacheMaxItems";
-			this.udCacheMaxItems.Size = new System.Drawing.Size(48, 20);
-			this.udCacheMaxItems.TabIndex = 2;
-			// 
-			// cbUsePopularCaching
-			// 
-			this.cbUsePopularCaching.Checked = true;
-			this.cbUsePopularCaching.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.cbUsePopularCaching.Location = new System.Drawing.Point(32, 46);
-			this.cbUsePopularCaching.Name = "cbUsePopularCaching";
-			this.cbUsePopularCaching.Size = new System.Drawing.Size(136, 24);
-			this.cbUsePopularCaching.TabIndex = 1;
-			this.cbUsePopularCaching.Text = "Use Popular Caching";
-			// 
-			// cbUseCaching
-			// 
-			this.cbUseCaching.Checked = true;
-			this.cbUseCaching.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.cbUseCaching.Location = new System.Drawing.Point(32, 18);
-			this.cbUseCaching.Name = "cbUseCaching";
-			this.cbUseCaching.TabIndex = 0;
-			this.cbUseCaching.Text = "Use Caching";
-			this.cbUseCaching.CheckedChanged += new System.EventHandler(this.cbUseCaching_CheckedChanged);
-			// 
-			// gbLanguages
-			// 
-			this.gbLanguages.Controls.Add(this.cbCSharp);
-			this.gbLanguages.Location = new System.Drawing.Point(100, 52);
-			this.gbLanguages.Name = "gbLanguages";
-			this.gbLanguages.Size = new System.Drawing.Size(204, 48);
-			this.gbLanguages.TabIndex = 4;
-			this.gbLanguages.TabStop = false;
-			this.gbLanguages.Text = "Languages";
-			// 
-			// cbCSharp
-			// 
-			this.cbCSharp.Location = new System.Drawing.Point(8, 16);
-			this.cbCSharp.Name = "cbCSharp";
-			this.cbCSharp.Size = new System.Drawing.Size(88, 24);
-			this.cbCSharp.TabIndex = 2;
-			this.cbCSharp.Text = "C#";
 			// 
 			// txtNamespace
 			// 
@@ -946,29 +816,12 @@ namespace Cybertivity.TunaFish {
 			this.lblNamespace.Text = "Namespace:";
 			this.lblNamespace.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			// 
-			// tabStoredProcs
-			// 
-			this.tabStoredProcs.Controls.Add(this.pnlStoredProcs);
-			this.tabStoredProcs.Location = new System.Drawing.Point(4, 22);
-			this.tabStoredProcs.Name = "tabStoredProcs";
-			this.tabStoredProcs.Size = new System.Drawing.Size(604, 318);
-			this.tabStoredProcs.TabIndex = 2;
-			this.tabStoredProcs.Text = "Stored Procs";
-			// 
-			// pnlStoredProcs
-			// 
-			this.pnlStoredProcs.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlStoredProcs.Location = new System.Drawing.Point(0, 0);
-			this.pnlStoredProcs.Name = "pnlStoredProcs";
-			this.pnlStoredProcs.Size = new System.Drawing.Size(604, 318);
-			this.pnlStoredProcs.TabIndex = 0;
-			// 
 			// tabOutput
 			// 
 			this.tabOutput.Controls.Add(this.pnlOutput);
 			this.tabOutput.Location = new System.Drawing.Point(4, 22);
 			this.tabOutput.Name = "tabOutput";
-			this.tabOutput.Size = new System.Drawing.Size(604, 318);
+			this.tabOutput.Size = new System.Drawing.Size(608, 321);
 			this.tabOutput.TabIndex = 3;
 			this.tabOutput.Text = "Output";
 			// 
@@ -979,7 +832,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlOutput.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.pnlOutput.Location = new System.Drawing.Point(0, 0);
 			this.pnlOutput.Name = "pnlOutput";
-			this.pnlOutput.Size = new System.Drawing.Size(604, 318);
+			this.pnlOutput.Size = new System.Drawing.Size(608, 321);
 			this.pnlOutput.TabIndex = 4;
 			// 
 			// txtOutputResults
@@ -990,7 +843,7 @@ namespace Cybertivity.TunaFish {
 			this.txtOutputResults.Name = "txtOutputResults";
 			this.txtOutputResults.ReadOnly = true;
 			this.txtOutputResults.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-			this.txtOutputResults.Size = new System.Drawing.Size(428, 318);
+			this.txtOutputResults.Size = new System.Drawing.Size(432, 321);
 			this.txtOutputResults.TabIndex = 5;
 			this.txtOutputResults.Text = "";
 			// 
@@ -1002,7 +855,7 @@ namespace Cybertivity.TunaFish {
 			this.pnlOutputControls.Dock = System.Windows.Forms.DockStyle.Left;
 			this.pnlOutputControls.Location = new System.Drawing.Point(0, 0);
 			this.pnlOutputControls.Name = "pnlOutputControls";
-			this.pnlOutputControls.Size = new System.Drawing.Size(176, 318);
+			this.pnlOutputControls.Size = new System.Drawing.Size(176, 321);
 			this.pnlOutputControls.TabIndex = 4;
 			// 
 			// btnGenerateCode
@@ -1091,11 +944,6 @@ namespace Cybertivity.TunaFish {
 			this.tabDatabaseOptions.ResumeLayout(false);
 			this.tabCodeOptions.ResumeLayout(false);
 			this.pnlCodeOptions.ResumeLayout(false);
-			this.gbCaching.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this.udCacheStaleInterval)).EndInit();
-			((System.ComponentModel.ISupportInitialize)(this.udCacheMaxItems)).EndInit();
-			this.gbLanguages.ResumeLayout(false);
-			this.tabStoredProcs.ResumeLayout(false);
 			this.tabOutput.ResumeLayout(false);
 			this.pnlOutput.ResumeLayout(false);
 			this.pnlOutputControls.ResumeLayout(false);
@@ -1478,12 +1326,6 @@ namespace Cybertivity.TunaFish {
 				btnGenerateCode.Enabled = true;
 				return;
 			}
-			if(!cbCSharp.Checked) {
-				tabCodeOptions.Show();
-				MessageBox.Show(this,"You must specify at least one language to output.","Error",MessageBoxButtons.OK, MessageBoxIcon.Stop);
-				btnGenerateCode.Enabled = true;
-				return;
-			}
 			
 			Cursor originalCursor = Cursor.Current;
 			Cursor.Current = Cursors.WaitCursor;
@@ -1512,12 +1354,13 @@ namespace Cybertivity.TunaFish {
 
 
 				CodeGenerationManager coder = null;
-				coder = new CodeGenerationManager(ref toCol, tableInfoCol, 
+				coder = new CodeGenerationManager(toCol, tableInfoCol, 
 						(string)cmbSql2kDatabase.SelectedItem);	
 				coder.NameSpace = txtNamespace.Text;
 				coder.DBServer = cmbSql2kServer.Text;
 				coder.OutputDirectory = txtOutputDirectory.Text;
-				coder.GenerateCSharp = cbCSharp.Checked;
+				//coder.GenerateCSharp = cbCSharp.Checked;
+				coder.GenerateCSharp = true;
 				coder.GenerateVBNet = false;
 
 				AppendResultsText("Generating code...");
@@ -1563,12 +1406,6 @@ namespace Cybertivity.TunaFish {
 			if(cmbSql2kDatabase.SelectedItem!=null && ((string)cmbSql2kDatabase.SelectedItem).Length>0){
 				PopulateSQL2kTableNames();
 			}
-		}
-
-		private void cbUseCaching_CheckedChanged(object sender, System.EventArgs e) {
-			cbUsePopularCaching.Enabled = cbUseCaching.Checked;
-			udCacheMaxItems.Enabled = cbUseCaching.Checked;
-			udCacheStaleInterval.Enabled = cbUseCaching.Checked;
 		}
 
 		private DataTable CreateDataTable(){
