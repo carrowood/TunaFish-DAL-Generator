@@ -16,104 +16,110 @@ namespace ConsoleApplication1
 		/// The main entry point for the application.
 		/// </summary>
 		[STAThread]
-		static void Main(string[] args)
-		{
-			CacheConfiguration.EnableUserCacheConfiguration = true;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 10;
-			Address.UsePopularCaching = false;
+		static void Main(string[] args) {
+			try{
+				DataLayer.InitCacheMetrics(true);
 
-			Bankruptcy.CacheEnabled = true;
-			Bankruptcy.MaxLifeOfUnusedCachedObjects = 10; 
-			Bankruptcy.MaxItemsCached = 10;
-			Bankruptcy.UsePopularCaching = false;
+				CacheConfiguration.EnableUserCacheConfiguration = true;
+				Address.CacheEnabled = true;
+				Address.MaxLifeOfUnusedCachedObjects = 10; 
+				Address.MaxItemsCached = 10;
+				Address.UsePopularCaching = false;
 
-			//string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
-			string _connString = "server=127.0.0.1;database=Chris;integrated security=SSPI;";
-			DataLayer _dl = new DataLayer(_connString);
+				Bankruptcy.CacheEnabled = true;
+				Bankruptcy.MaxLifeOfUnusedCachedObjects = 10; 
+				Bankruptcy.MaxItemsCached = 10;
+				Bankruptcy.UsePopularCaching = false;
 
-			Address add1 = _dl.Address();
-			PopulateMembers(add1,9);
-			bool success = add1.Commit();
-
-			DateTime start = DateTime.Now;
-			for(int i=0;i<50;i++){
-
-				Address add2 = _dl.Address();
-				PopulateMembers(add2,DateTime.Now.Second);
-				success = add2.Commit();
-
-				Address add3 = _dl.Address(10);
-				Address add4 = _dl.Address(DateTime.Now.Second-5);
-				Address add5 = _dl.Address(add1.AddressId);
-				Address add6 = _dl.Address(add2.AddressId);
-
-				Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
-
-				//if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
-
-				//test to see if counters reset when category is dropped/added
-				if(DateTime.Now.Second>30){
-					Bankruptcy b = _dl.Bankruptcy();
-					PopulateMembers(b,1);
-					success = b.Commit();
-
-					Bankruptcy b3 = _dl.Bankruptcy(10);
-					Bankruptcy b4 = _dl.Bankruptcy(DateTime.Now.Second-5);
-					Bankruptcy b5 = _dl.Bankruptcy(b.BkrptcyId);
-					Bankruptcy b6 = _dl.Bankruptcy(b.BkrptcyId);
-
-					Bankruptcy.QueryCache(b.BkrptcyId);
-					Bankruptcy.QueryCache(b.BkrptcyId);
-				}
-
-				Address.QueryCache(add1.AddressId);
-				Address.QueryCache(add2.AddressId);
-
-				Thread.Sleep(1000);
-/*
-				Address.FlushCache();
+				//string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
+				string _connString = "server=127.0.0.1;database=Chris;integrated security=SSPI;";
+				DataLayer _dl = new DataLayer(_connString);
 
 				Address add1 = _dl.Address();
 				PopulateMembers(add1,9);
 				bool success = add1.Commit();
 
-				Address add2 = _dl.Address();
-				PopulateMembers(add2,8);
-				success = add2.Commit();
+				DateTime start = DateTime.Now;
+				for(int i=0;i<50;i++){
 
-				//cache queries
-				Address add3 = _dl.Address(add1.AddressId);
-				Address add4 = _dl.Address(add2.AddressId);
-				Address add5 = _dl.Address(add2.AddressId);
-				Address add6 = _dl.Address(add2.AddressId);
+					Address add2 = _dl.Address();
+					PopulateMembers(add2,DateTime.Now.Second);
+					success = add2.Commit();
 
-				//add one with no popularity
-				Address add7 = _dl.Address();
-				PopulateMembers(add7,6);
-				success = add7.Commit();
+					Address add3 = _dl.Address(10);
+					Address add4 = _dl.Address(DateTime.Now.Second-5);
+					Address add5 = _dl.Address(add1.AddressId);
+					Address add6 = _dl.Address(add2.AddressId);
+
+					Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
+
+					//if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
+
+					//test to see if counters reset when category is dropped/added
+					if(DateTime.Now.Second>30){
+						Bankruptcy b = _dl.Bankruptcy();
+						PopulateMembers(b,1);
+						success = b.Commit();
+
+						Bankruptcy b3 = _dl.Bankruptcy(10);
+						Bankruptcy b4 = _dl.Bankruptcy(DateTime.Now.Second-5);
+						Bankruptcy b5 = _dl.Bankruptcy(b.BkrptcyId);
+						Bankruptcy b6 = _dl.Bankruptcy(b.BkrptcyId);
+
+						Bankruptcy.QueryCache(b.BkrptcyId);
+						Bankruptcy.QueryCache(b.BkrptcyId);
+					}
+
+					Address.QueryCache(add1.AddressId);
+					Address.QueryCache(add2.AddressId);
+
+					Thread.Sleep(1000);
+					/*
+									Address.FlushCache();
+
+									Address add1 = _dl.Address();
+									PopulateMembers(add1,9);
+									bool success = add1.Commit();
+
+									Address add2 = _dl.Address();
+									PopulateMembers(add2,8);
+									success = add2.Commit();
+
+									//cache queries
+									Address add3 = _dl.Address(add1.AddressId);
+									Address add4 = _dl.Address(add2.AddressId);
+									Address add5 = _dl.Address(add2.AddressId);
+									Address add6 = _dl.Address(add2.AddressId);
+
+									//add one with no popularity
+									Address add7 = _dl.Address();
+									PopulateMembers(add7,6);
+									success = add7.Commit();
 			
-				success = !Address.QueryCache(add7.AddressId);
-				*/
+									success = !Address.QueryCache(add7.AddressId);
+									*/
+				}
+				DateTime end = DateTime.Now;
+				System.TimeSpan diff1 = end.Subtract(start);
+				Trace.WriteLine("Total time = " + diff1.TotalMilliseconds );
+
+				/*
+				string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
+				DataLayer _dl = new DataLayer(_connString);
+
+				CacheConfiguration.EnableUserCacheConfiguration = false;
+				Address.CacheEnabled = true;
+				Address.MaxLifeOfUnusedCachedObjects = 10; 
+				Address.MaxItemsCached = 2;
+				Address.UsePopularCaching = true;
+
+				Address a = _dl.Address(190000065);
+				Address b = _dl.Address(190000064);
+			
+	*/
+			}catch (Exception e){
+				System.Diagnostics.Trace.WriteLine(e.ToString());				
 			}
-			DateTime end = DateTime.Now;
-			System.TimeSpan diff1 = end.Subtract(start);
-			Trace.WriteLine("Total time = " + diff1.TotalMilliseconds );
-
-			/*
-			string _connString = "server=ttdevsql1.teletrack.net;database=Teletrack;integrated security=SSPI;";
-			DataLayer _dl = new DataLayer(_connString);
-
-			CacheConfiguration.EnableUserCacheConfiguration = false;
-			Address.CacheEnabled = true;
-			Address.MaxLifeOfUnusedCachedObjects = 10; 
-			Address.MaxItemsCached = 2;
-			Address.UsePopularCaching = true;
-
-			Address a = _dl.Address(190000065);
-			Address b = _dl.Address(190000064);
-*/
 		}
 
 		private static void PopulateMembers(Address add1, int i){
