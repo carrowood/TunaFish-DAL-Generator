@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Data.SqlClient;
 using System.Runtime.Remoting;
 using System.Text;
@@ -24,6 +25,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		}
 
 		public DataSet ExecuteDataset(string cacheName, string spName, object[] spParams){
+			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
 			_log.Debug("ExecuteDataset (with cache): " + key);
 
@@ -45,6 +47,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		}
 
 		public DataSet ExecuteDataset(string spName, object[] spParams){
+			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
 			_log.Debug("ExecuteDataset: " + key);
 			return SqlHelper.ExecuteDataset(_connString,  spName, spParams);
@@ -52,6 +55,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		}
 
 		public int ExecuteNonQuery(string spName, object[] spParams){
+			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
 			_log.Debug("ExecuteNonQuery: " + key);
 			return SqlHelper.ExecuteNonQuery(_connString,  spName, spParams);
@@ -59,11 +63,43 @@ namespace Cybertivity.Remote.InterfaceLib {
 		}
 
 		public object ExecuteScalar(string spName, object[] spParams){
+			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
 			_log.Debug("ExecuteScalar: " + key);
 			return SqlHelper.ExecuteScalar(_connString,  spName, spParams);
 
 		}		
+
+		//HACK: Because SQLTypes are not serializable... ;-(
+		private object[] FixParams(object[] spParams){
+			if (spParams==null) return spParams;
+			if (spParams.Length<1) return spParams;
+
+			object[] newParams = new object[spParams.Length];
+			for(int i=0; i<spParams.Length; i++){
+				object o = spParams[i];
+				if(o is string){
+					string s = (string) o ;
+					if(s=="SqlString.Null") o = SqlString.Null;
+					if(s=="SqlGuid.Null") o = SqlGuid.Null;
+					if(s=="SqlByte.Null") o = SqlByte.Null;
+					if(s=="SqlBinary.Null") o = SqlBinary.Null;
+					if(s=="SqlInt16.Null") o = SqlInt16.Null;
+					if(s=="SqlDateTime.Null") o = SqlDateTime.Null;
+					if(s=="SqlSingle.Null") o = SqlSingle.Null;
+					if(s=="SqlMoney.Null") o = SqlMoney.Null;
+					if(s=="SqlInt32.Null") o = SqlInt32.Null;
+					if(s=="SqlDouble.Null") o = SqlDouble.Null;
+					if(s=="SqlDecimal.Null") o = SqlDecimal.Null;
+					if(s=="SqlBinary.Null") o = SqlBinary.Null;
+					if(s=="SqlDateTime.Null") o = SqlDateTime.Null;
+					if(s=="SqlInt64.Null") o = SqlInt64.Null;  
+
+				}
+				newParams[i] = o;
+			}
+			return newParams;
+		}
 
 		private DataSet RetrieveFromCache(string cacheName, string spName, object[] spParams) {
 			DataSet data = null;
