@@ -19,6 +19,7 @@ namespace Cybertivity.CacheLib {
 		private static CounterCreationDataCollection _MachineCCDC = null;
 		private static bool _enableUserMetricsConfig = false;
 		private static bool _machineCountersInitialized = false;
+		private static bool _countersSkipped = false;
 
 		static CounterManager(){
 			_category  = System.Windows.Forms.Application.ProductName+"DataLayerCache";
@@ -421,7 +422,15 @@ namespace Cybertivity.CacheLib {
 			ccd.CounterType = type;
 			ccd.CounterName = counterName;
 			ccd.CounterHelp = help;
-			ccdc.Add(ccd);
+			if(ccdc.Count<64){
+				ccdc.Add(ccd);
+			}else{
+				//only write error once
+				if(!_countersSkipped){
+					System.Diagnostics.Trace.WriteLine("Error: Only 64 counters can be added to a CounterCreationDataCollection.  Some have been skipped.");
+					_countersSkipped = true;
+				}
+			}
 
 			PerformanceCounter counter = new PerformanceCounter(category, counterName, false);
 			counter.RawValue=0;
