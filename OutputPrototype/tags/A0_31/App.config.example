@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<!-- .NET application configuration file
+
+     This file must have the exact same name as your application with
+     .config appended to it. For example if your application is testApp.exe
+     then the config file must be testApp.exe.config it mut also be in the
+     same directory as the application. -->
+
+<configuration>
+    <configSections>   
+		<section name="CacheDefaults" type="System.Configuration.NameValueSectionHandler" />
+        <section name="AddressCache" type="System.Configuration.NameValueSectionHandler" />
+    </configSections>
+
+	<appSettings>
+		<!-- 
+		For SQL Servers, you can control Connection Pooling with Connection String Keywords.
+		See ms-help://MS.VSCC.2003/MS.MSDNQTR.2003FEB.1033/cpguide/html/cpconconnectionpoolingforsqlservernetdataprovider.htm
+		or
+		http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpguide/html/cpconConnectionPoolingForSQLServerNETDataProvider.asp
+		-->
+		<add key="ConnectionString" value="server=127.0.0.1;database=Northwind;integrated security=SSPI;" />
+		<add key="CacheConfigurationRefresh" value="1" />
+	</appSettings>	
+	
+	<CacheDefaults>
+		<add key="Enabled" value="1" />
+		<add key="UsePopularCaching" value="1" />
+		<add key="MaxItems" value="3" />
+		<add key="UnusedThreshold" value="30" />
+		<add key="MaxLife" value="300" />
+	</CacheDefaults>	
+		
+	<AddressCache> 
+		<add key="Enabled" value="1" />
+		<add key="UsePopularCaching" value="1" />
+		<add key="MaxItems" value="1000" />
+		<add key="UnusedThreshold" value="100" />
+		<add key="MaxLife" value="500" />
+	</AddressCache>		
+
+</configuration>
+
