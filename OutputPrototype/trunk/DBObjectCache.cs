@@ -9,7 +9,10 @@
 
 
 using System;
+using System.Collections;
+
 using Cybertivity.CacheLib;
+using Teletrack.Common.DataLayer.DBObjects.BaseClasses;
 
 namespace Teletrack.Common.DataLayer {
 	/// <summary>
@@ -19,14 +22,116 @@ namespace Teletrack.Common.DataLayer {
 	/// </summary>
 	public class DBObjectCache {
 		private ObjectCache _localCache = null;
+		private static bool _metricsInitialized = false;
 
 		/// <summary>
 		/// Constructor that allows you to set a value indicating whether
 		/// to use "PopularCaching".
 		/// </summary>
 		public DBObjectCache(bool usePopularCaching) {
+			InitCacheMetrics();
 			_localCache = new ObjectCache(usePopularCaching);
+
 		}
+
+		#region Methods
+
+		/// <summary>
+		/// Initializes the statistics/metrics for the caches. This automatically called when
+		/// the first DBOjectCache is created. To prevent users from being able to cofigure the 
+		/// metrics in the config file, the developer needs to call this with a value of "FALSE"
+		/// very early in the application, before any DataLayer base or user classes are created.
+		/// </summary>
+		/// <param name="enableUserMetricsConfig">If true, rhis will allow users to determine which
+		/// counters exist in the config file.</param>
+		public static void InitCacheMetrics(bool enableUserMetricsConfig){
+			if (_metricsInitialized) return;
+			ArrayList list = new ArrayList();
+
+			//list.Add(typeof(AddressBase).Name);
+			//list.Add(typeof(BankruptcyBase).Name);
+
+			CounterManager.InitializeCounters(list,enableUserMetricsConfig);
+
+			_metricsInitialized = true;
+		}
+
+		/// <summary>
+		/// Initializes the statistics/metrics for the caches.  This automatically called when
+		/// the first DBOjectCache is created. This will allow users to determine which
+		/// counters exist in the config file.
+		/// </summary>
+		public static void InitCacheMetrics(){
+			InitCacheMetrics(true);
+		}
+
+
+		/// <summary>
+		/// If caching is enabled, returns an object from the cache that matches the key if 
+		/// one is found.  If none is found, null is returned.
+		/// </summary>
+		/// <param name="key"></param>
+		/// <returns></returns>
+		public object QueryCache(object key) {	
+			return _localCache.QueryCache(Convert.ToString(key));
+		}
+		
+		/// <summary>
+		/// Tries to add an item to the cache.  The item may or may not actually be added 
+		/// depending on how many times it has been sent to the cache, whether the 
+		/// usePopularCaching is enabled, etc
+		/// </summary>
+		/// <param name="key"></param>
+		/// <param name="obj"></param>
+		/// <returns>int indicating whether it was added to the cache</returns>
+		protected internal CacheResultCode cache(object key, ICachedObject obj) {
+			return _localCache.Cache(key,obj);
+		}
+
+		/// <summary>
+		/// Resets the number of queries for a particular key to zero
+		/// </summary>
+		/// <param name="key"></param>
+		protected internal void ResetCacheQueryCount(object key){
+			_localCache.ResetCacheQueryCount(key);
+		}
+
+		/// <summary>
+		/// Returns the number of queries for a specified key.
+		/// </summary>
+		/// <param name="key"></param>
+		/// <returns></returns>
+		public int FindNumberOfQueries(object key){
+			return _localCache.FindNumberOfQueries(key);
+		}
+
+		/// <summary>
+		/// Clears all cached objects and the number of queries per object.
+		/// The total number of hits is NOT reset.
+		/// </summary>
+		protected internal void Flush(){
+			_localCache.Flush(true,false);
+		}
+
+		/// <summary>
+		/// Clears all cached objects.
+		/// </summary>
+		/// <param name="resetQueryCounts">Whether to reset the number of queries per object</param>
+		/// <param name="resetNumCacheHits">Whether to reset the total number of hits to zero.</param>
+		protected internal void Flush(bool resetQueryCounts, bool resetNumCacheHits){
+			_localCache.Flush(resetQueryCounts, resetNumCacheHits);
+		}
+
+
+		/// <summary>
+		/// Removes an object specified by the key provided from the cache
+		/// </summary>
+		/// <param name="key"></param>
+		protected internal void RemoveFromCache(object key){
+			_localCache.RemoveFromCache(key);
+
+		}
+		#endregion Methods
 
 		#region Properties
 
@@ -162,75 +267,5 @@ namespace Teletrack.Common.DataLayer {
 
 
 		#endregion Properties
-
-		#region Methods
-
-
-		/// <summary>
-		/// If caching is enabled, returns an object from the cache that matches the key if 
-		/// one is found.  If none is found, null is returned.
-		/// </summary>
-		/// <param name="key"></param>
-		/// <returns></returns>
-		public object QueryCache(object key) {	
-			return _localCache.QueryCache(Convert.ToString(key));
-		}
-		
-		/// <summary>
-		/// Tries to add an item to the cache.  The item may or may not actually be added 
-		/// depending on how many times it has been sent to the cache, whether the 
-		/// usePopularCaching is enabled, etc
-		/// </summary>
-		/// <param name="key"></param>
-		/// <param name="obj"></param>
-		/// <returns>int indicating whether it was added to the cache</returns>
-		protected internal CacheResultCode cache(object key, ICachedObject obj) {
-			return _localCache.Cache(key,obj);
-		}
-
-		/// <summary>
-		/// Resets the number of queries for a particular key to zero
-		/// </summary>
-		/// <param name="key"></param>
-		protected internal void ResetCacheQueryCount(object key){
-			_localCache.ResetCacheQueryCount(key);
-		}
-
-		/// <summary>
-		/// Returns the number of queries for a specified key.
-		/// </summary>
-		/// <param name="key"></param>
-		/// <returns></returns>
-		public int FindNumberOfQueries(object key){
-			return _localCache.FindNumberOfQueries(key);
-		}
-
-		/// <summary>
-		/// Clears all cached objects and the number of queries per object.
-		/// The total number of hits is NOT reset.
-		/// </summary>
-		protected internal void Flush(){
-			_localCache.Flush(true,false);
-		}
-
-		/// <summary>
-		/// Clears all cached objects.
-		/// </summary>
-		/// <param name="resetQueryCounts">Whether to reset the number of queries per object</param>
-		/// <param name="resetNumCacheHits">Whether to reset the total number of hits to zero.</param>
-		protected internal void Flush(bool resetQueryCounts, bool resetNumCacheHits){
-			_localCache.Flush(resetQueryCounts, resetNumCacheHits);
-		}
-
-
-		/// <summary>
-		/// Removes an object specified by the key provided from the cache
-		/// </summary>
-		/// <param name="key"></param>
-		protected internal void RemoveFromCache(object key){
-			_localCache.RemoveFromCache(key);
-
-		}
-		#endregion Methods
 	}
 }

@@ -9,6 +9,7 @@
 <configuration>
     <configSections>   
 		<section name="CacheDefaults" type="System.Configuration.NameValueSectionHandler" />
+		<section name="Metrics" type="System.Configuration.NameValueSectionHandler" />
         <section name="AddressCache" type="System.Configuration.NameValueSectionHandler" />
     </configSections>
 
@@ -34,6 +35,34 @@
 		-->		
 		<add key="CacheConfigurationRefresh" value="1" />
 	</appSettings>	
+	
+	<Metrics>
+		<!--
+			NOTE: This section is ignored if the develop passes in "false" as the enableUserMetricsConfig
+			parameter to the CounterManager.InitializeCounters method.  If it is, the developer should remove
+			this entire section to avoid confusion.
+			
+			NOTE: This section is only read at startup.  Changes will not take effect until the next startup.
+			
+			This section determines which counters are registered with windows to keep track of metrics.  One can use
+			Windows Performance Monitor (Start->Run->perfmon) to view these counters, or a more advanced
+			solution such as MS Operations Manager or HP's Tivoli. Here is an example that disables 
+			all counters and then enables certain tables.
+			
+			<add key="EnabledByDefault" value="0" />
+			<add key="Address" value="1" />
+			<add key="Merchant" value="0" />
+			<add key="Bankruptcy" value="1" />
+			
+			EnabledByDefault:
+			This key determines whether a metric will exist for all cache types if it does not find an explicite instruction.
+			
+			(ClassName):
+			A key can be entered for each table where you want the default value set in "EnabledByDefault"
+			to be overridden.	
+		-->
+		<add key="EnabledByDefault" value="1" />
+	</Metrics>
 	
 	<CacheDefaults>
 		<!-- 
