@@ -13,8 +13,8 @@ namespace Cybertivity.Data.Management.Common
 	public interface IDBManager
 	{
 		string ConnectionString {get;}
-		string[] EnumerateTables();
-		string[] EnumerateTables(string[] IgnoreTables);
+		DBTableInfoCollection EnumerateTables();
+		DBTableInfoCollection EnumerateTables(string[] IgnoreTables);
 		IDBTableInfo GetTableInfo(string TableName);
 		DBTableInfoCollection GetTableInfos();
 		DBTableInfoCollection GetTableInfos(string[] Tables);

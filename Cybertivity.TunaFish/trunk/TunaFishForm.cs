@@ -112,6 +112,7 @@ namespace Cybertivity.DAL.Generator {
 		private const string COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT = "Insert Locking Hint";
 		private const string COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE = "Update Locking Hint";
 		private const string COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE = "Delete Locking Hint";
+		private const string COLUMN_FIELDNAME_TABLETYPE  = "TableType";
 		private const int COLUMN_INDEX_USER					= 3;
 		private const int COLUMN_INDEX_BASE					= 2;
 		private const int COLUMN_INDEX_COLLECTION			= 4;
@@ -771,7 +772,7 @@ namespace Cybertivity.DAL.Generator {
 			this.lblSQLNameExampleValue.Name = "lblSQLNameExampleValue";
 			this.lblSQLNameExampleValue.Size = new System.Drawing.Size(384, 16);
 			this.lblSQLNameExampleValue.TabIndex = 5;
-			this.lblSQLNameExampleValue.Text = "dl_20040131_1030_GetByPrimaryKey";
+			this.lblSQLNameExampleValue.Text = "dl_20040131_GetByPrimaryKey";
 			// 
 			// lblSQLNameExample
 			// 
@@ -1049,7 +1050,7 @@ namespace Cybertivity.DAL.Generator {
 		}
 		#endregion
 
-		private void PopulateTableNames(string[] TableNames) {
+		private void PopulateTableNames(Sql2kTableInfoCollection tic) {
 			_dataTable = null;
 			_dataTable = CreateDataTable();
 			_dataTable.Rows.Clear();
@@ -1060,7 +1061,7 @@ namespace Cybertivity.DAL.Generator {
 			this.chkAllExtended.Checked = false;
 			this.chkAllCollections.Checked = false;
 
-			if (TableNames == null)	return;
+			if (tic == null)	return;
 
 			this._grid.SuspendLayout();
 
@@ -1068,11 +1069,15 @@ namespace Cybertivity.DAL.Generator {
 				AddSQL2KColumnsToDataTable();
 			}
 
-			foreach (string tbl in TableNames) {
-				TableOptions to = new TableOptions(tbl);
+			IEnumerator e = tic.GetEnumerator();
+			while(e.MoveNext()){
+				DictionaryEntry de = (DictionaryEntry) e.Current;
+				Sql2kTableInfo table = (Sql2kTableInfo) de.Value;
+
+				TableOptions to = new TableOptions(table.TableName);
 				DataRow rw = _dataTable.NewRow();
-				rw[_dataTable.Columns[COLUMN_FIELDNAME_TABLE]] = tbl;
-				rw[_dataTable.Columns[COLUMN_FIELDNAME_CLASS]] = StringUtils.DBTableNameToTitleCase(tbl);
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_TABLE]] = table.TableName;
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_CLASS]] = StringUtils.DBTableNameToTitleCase(table.TableName);
 				rw[_dataTable.Columns[COLUMN_FIELDNAME_BASE]] = to.GenBaseClass;
 				rw[_dataTable.Columns[COLUMN_FIELDNAME_USER]] = to.GenUserClass;
 				rw[_dataTable.Columns[COLUMN_FIELDNAME_COLLECTION]] = to.GenCollectionClass;
@@ -1082,6 +1087,8 @@ namespace Cybertivity.DAL.Generator {
 					rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE]] = string.Empty;
 					rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]] = string.Empty;
 				}
+
+				rw[_dataTable.Columns[COLUMN_FIELDNAME_TABLETYPE]] = table.Type;
 
 				_dataTable.Rows.Add(rw);
 			}
@@ -1311,29 +1318,29 @@ namespace Cybertivity.DAL.Generator {
 			Cursor originalCursor = Cursor.Current;
 			Cursor.Current = Cursors.WaitCursor;
 
-			string[] tableNames = GetSQL2KTableNames();
+			Sql2kTableInfoCollection tic = GetSQL2KTableNames();
 			_dbType = DBType.SQL2K;
 
-			this.PopulateTableNames(tableNames);
+			this.PopulateTableNames(tic);
 
 			Cursor.Current = originalCursor;
 		}
 
-		private String[] GetSQL2KTableNames(Sql2kManager Sql2kMgr){
-			string[] tableNames = null;
+		private Sql2kTableInfoCollection GetSQL2KTableNames(Sql2kManager Sql2kMgr){
+			Sql2kTableInfoCollection tic =  null;
 
 			bool getTables = rbSql2kTables.Checked || rbSql2kTablesAndViews.Checked;
 			bool getViews = rbSql2kViews.Checked || rbSql2kTablesAndViews.Checked;
 
 			if(chkIgnoreSQL2KReplicationObjects.Checked!=true){
-				tableNames = Sql2kMgr.EnumerateTables(getTables, getViews, null, null);
+				tic = Sql2kMgr.EnumerateTables(getTables, getViews, null, null);
 			}else{
-				tableNames = Sql2kMgr.EnumerateTables(getTables, getViews);
+				tic = Sql2kMgr.EnumerateTables(getTables, getViews);
 			}
-			return tableNames;
+			return tic;
 		}
 
-		private String[] GetSQL2KTableNames(){
+		private Sql2kTableInfoCollection GetSQL2KTableNames(){
 			Sql2kManager Sql2kMgr = GetSql2kManager();
 			return GetSQL2KTableNames(Sql2kMgr);
 		}
@@ -1597,6 +1604,7 @@ namespace Cybertivity.DAL.Generator {
 				AppendResultsText("Starting code generation against a SQL2k database");
 				AppendResultsText("Retrieving table information from the database");
 				Sql2kTableInfoCollection tableInfoCol = GetSQL2KTableInfoCollection();
+				SetSQL2KTableTypesFromGrid(ref tableInfoCol);
 				AppendResultsText("Retrieved information for " + tableInfoCol.Count + " tables" );
 				AppendResultsText("Retrieving options from the grid");
 				TableOptionsCollection toCol = BuildTOCollectionFromGrid();
@@ -1626,6 +1634,17 @@ namespace Cybertivity.DAL.Generator {
 			}
 		}
 
+
+		private void SetSQL2KTableTypesFromGrid(ref Sql2kTableInfoCollection tableInfoCol){
+			for(int i=0; i<_dataTable.Rows.Count; i++){
+				DataRow row = _dataTable.Rows[i];
+				string tableName = (string) row[COLUMN_FIELDNAME_TABLE];
+				Sql2kTableInfo tableInfo = tableInfoCol[tableName];
+
+				int typeIntValue = (int) row[COLUMN_FIELDNAME_TABLETYPE];
+				tableInfo.Type = (TableType) typeIntValue;
+			}
+		}
 		public void AppendResultsText(string s){
 			if(txtOutputResults.Text.Length>1){
 				txtOutputResults.Text = txtOutputResults.Text + "\r\n" + s ;
@@ -1691,6 +1710,12 @@ namespace Cybertivity.DAL.Generator {
 			myDataColumn = new DataColumn();
 			myDataColumn.DataType = System.Type.GetType("System.Boolean");
 			myDataColumn.ColumnName = COLUMN_FIELDNAME_COLLECTION;
+			myDataColumn.ReadOnly = false;
+			table.Columns.Add(myDataColumn);
+
+			myDataColumn = new DataColumn();
+			myDataColumn.DataType = System.Type.GetType("System.Int32");
+			myDataColumn.ColumnName = COLUMN_FIELDNAME_TABLETYPE;
 			myDataColumn.ReadOnly = false;
 			table.Columns.Add(myDataColumn);
 

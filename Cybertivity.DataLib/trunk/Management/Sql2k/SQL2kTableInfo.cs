@@ -116,19 +116,34 @@ namespace Cybertivity.Data.Management.Sql2k {
 		XLock
 	}
 
+
+	public enum TableType{
+		Unknown,
+		SystemTable,
+		Table,
+		View
+	}
+
 	#endregion Enumerations
 
 	/// <summary>
 	/// A SQL Server 2000 implementation of the IDBTableInfo interface
 	/// </summary>
 	[Serializable]
-	public class Sql2kTableInfo : IDBTableInfo
-	{
+	public class Sql2kTableInfo : IDBTableInfo {
+		protected TableType _tableType = TableType.Unknown;
 		protected string _tableName;
 		protected Sql2kColumnInfoCollection _columnInfos = null;
 		protected Sql2kUniqueKeyCollection _uniqueKeys = null;
 
 		private Sql2kTableInfo() {}
+
+		public Sql2kTableInfo (string TableName ) {
+			if (TableName == null)
+				throw new ArgumentNullException("TableName");
+
+			this._tableName = TableName;
+		}
 
 		internal Sql2kTableInfo
 			(string TableName, SqlConnection Connection)
@@ -151,6 +166,15 @@ namespace Cybertivity.Data.Management.Sql2k {
 		DBUniqueKeyCollection IDBTableInfo.UniqueKeys
 		 {get{return this.UniqueKeys;}}
 #endregion
+
+		public TableType Type {
+			get{
+				return this._tableType;
+			}
+			set{
+				this._tableType = value;
+			}
+		}
 
 		public string TableName
 		{get{return this._tableName;}}

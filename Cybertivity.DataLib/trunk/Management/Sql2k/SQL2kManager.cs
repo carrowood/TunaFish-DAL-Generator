@@ -77,9 +77,9 @@ namespace Cybertivity.Data.Management.Sql2k
 		string IDBManager.ConnectionString
 		{get{return this.ConnectionString;}}
 
-		string[] IDBManager.EnumerateTables()
+		DBTableInfoCollection IDBManager.EnumerateTables()
 		{return this.EnumerateTables();}
-		string[] IDBManager.EnumerateTables(string[] IgnoreExact)
+		DBTableInfoCollection IDBManager.EnumerateTables(string[] IgnoreExact)
 		{return this.EnumerateTables(true, true, IgnoreExact);}
 		
 		IDBTableInfo IDBManager.GetTableInfo(string TableName)
@@ -178,18 +178,18 @@ namespace Cybertivity.Data.Management.Sql2k
 			}
 		}
 
-		public string[] EnumerateTables()
+		public Sql2kTableInfoCollection EnumerateTables()
 		{
 			return this.EnumerateTables(true,true);
 		}
-		public string[] EnumerateTables(
+		public Sql2kTableInfoCollection EnumerateTables(
 			bool Tables,
 			bool Views
 			)
 		{
 			return this.EnumerateTables(Tables, Views, null);
 		}
-		public string[] EnumerateTables(
+		public Sql2kTableInfoCollection EnumerateTables(
 			bool Tables,
 			bool Views,
 			string[] IgnoreExact
@@ -197,7 +197,7 @@ namespace Cybertivity.Data.Management.Sql2k
 		{
 			return this.EnumerateTables(Tables, Views, IgnoreExact, null);
 		}
-		public string[] EnumerateTables(
+		public Sql2kTableInfoCollection EnumerateTables(
 			bool Tables,
 			bool Views,
 			string[] IgnoreExact,
@@ -243,7 +243,8 @@ namespace Cybertivity.Data.Management.Sql2k
 						return null;
 
 					ArrayList ignExact = new ArrayList(IgnoreExact);
-					ArrayList a = new ArrayList();
+					Sql2kTableInfoCollection tic = new Sql2kTableInfoCollection();
+					Sql2kTableInfo ti;
 
 					try
 					{
@@ -253,21 +254,34 @@ namespace Cybertivity.Data.Management.Sql2k
 							   and automatically filter out any tables with
 							   a signature that matches that of a replication
 							   table */
-							if (ignExact.IndexOf(rdr["TABLE_NAME"]) < 0)
-							{
+							if (ignExact.IndexOf(rdr["TABLE_NAME"]) < 0) {
 								bool add = true;
 
-								foreach (string igLike in IgnoreLike)
-								{
-									if (rdr["TABLE_NAME"].ToString().StartsWith(igLike))
-									{
+								foreach (string igLike in IgnoreLike) {
+									if (rdr["TABLE_NAME"].ToString().StartsWith(igLike)) {
 										add = false;
 										break;
 									}
 								}
 
-								if (add)
-									a.Add(rdr["TABLE_NAME"]);
+								if (add){
+									ti = new Sql2kTableInfo(rdr["TABLE_NAME"].ToString());
+									tic.Add(rdr["TABLE_NAME"].ToString(), ti);
+
+									string sType = rdr["TABLE_TYPE"].ToString();
+
+									if(sType=="SYSTEM TABLE"){
+										ti.Type = TableType.SystemTable;
+									}else if(sType=="TABLE"){
+										ti.Type = TableType.Table;
+									}else if(sType=="VIEW"){
+										ti.Type = TableType.View;
+									}else{
+										ti.Type = TableType.Unknown;
+									}
+								}
+
+								
 							}
 						}
 					}
@@ -276,10 +290,7 @@ namespace Cybertivity.Data.Management.Sql2k
 						rdr.Close();
 					}
 
-					string[] sa = new string[a.Count];
-					a.ToArray(typeof(string)).CopyTo(sa, 0);
-
-					return sa.Length > 0 ? sa : null;
+					return tic.Count > 0 ? tic : null;
 				}
 				finally
 				{
@@ -309,10 +320,25 @@ namespace Cybertivity.Data.Management.Sql2k
 			}
 		}
 
-		public Sql2kTableInfoCollection GetTableInfos()
-		{
-			return GetTableInfos(this.EnumerateTables());
+//		public Sql2kTableInfoCollection GetTableInfos()
+//		{
+//			return GetTableInfos(this.EnumerateTables());
+//		}
+
+		public Sql2kTableInfoCollection GetTableInfos() {
+			Sql2kTableInfoCollection tic = this.EnumerateTables();
+			string[] sa = new string[tic.Count];
+			int i = 0;
+
+			IEnumerator enumerator = tic.GetEnumerator();
+			while(enumerator.MoveNext()){
+				Sql2kTableInfo table = (Sql2kTableInfo) enumerator.Current;
+				sa[i] = table.TableName;
+			}
+
+			return GetTableInfos(sa);
 		}
+
 		public Sql2kTableInfoCollection GetTableInfos(ArrayList TableNames) {
 			Sql2kTableInfoCollection tic = new Sql2kTableInfoCollection();
 
