@@ -879,13 +879,13 @@ namespace Cybertivity.TunaFish.CodeGen
 
 			BuildDeleteByMethods();
 
-/*
-			_sb.Append("		protected void CreateNewForInsert(){\r\n");
-			_sb.Append("			if (this._data == null)\r\n");
-			_sb.Append("				this._data = new " + _dataClassName + "();\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("		\r\n");
-			_sb.Append("\r\n");*/
+			/*
+						_sb.Append("		protected void CreateNewForInsert(){\r\n");
+						_sb.Append("			if (this._data == null)\r\n");
+						_sb.Append("				this._data = new " + _dataClassName + "();\r\n");
+						_sb.Append("		}\r\n");
+						_sb.Append("		\r\n");
+						_sb.Append("\r\n");*/
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// Creates a non-presistable, non-cached class;  Calling any\r\n");
 			_sb.Append("		/// database related methods will now immediately return.\r\n");
@@ -907,90 +907,92 @@ namespace Cybertivity.TunaFish.CodeGen
 
 
 
-			IDictionaryEnumerator enumPKColumns = _primaryKey.Columns.GetEnumerator();
+			if(_primaryKey!=null){
+				IDictionaryEnumerator enumPKColumns = _primaryKey.Columns.GetEnumerator();
 
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Determines whether or not an object is in the cache.  It does NOT populate\r\n");
-			_sb.Append("		/// this objects data from the cache.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			//add a param for each column of this unique key
-			enumPKColumns.Reset();
-			while(enumPKColumns.MoveNext()){
-				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-				_sb.Append("		/// <param name=\"l" + StringUtils.DBTableNameToTitleCase(c.Name) + "\"></param>\r\n");
-			}
-			_sb.Append("		public static bool QueryCache(");
-			
-			enumPKColumns.Reset();
-			int tmpCounter = 0;
-			while(enumPKColumns.MoveNext()){
-				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-				if(tmpCounter>0) _sb.Append(", ");
-				_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
-					" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
-				tmpCounter++;
-			}
-			_sb.Append(") {\r\n");
-			_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
-			_sb.Append("				ICachedObject cached = _cacheManager.QueryCache(_cacheType,");
-			enumPKColumns.Reset();
-			tmpCounter = 0;
-			while(enumPKColumns.MoveNext()){
-				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-				if(tmpCounter>0) _sb.Append(", ");
-				_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
-				tmpCounter++;
-			}
-			_sb.Append(");\r\n");
-
-			_sb.Append("				return cached != null;\r\n");
-			_sb.Append("			}else{\r\n");
-			_sb.Append("				return false;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Determines whether or not an object is in the cache.  If a cached value is\r\n");
-			_sb.Append("		/// found, the data from this class is replaced with the cached data.  This can be used\r\n");
-			_sb.Append("		/// to \"reset\" an object is if has been altered and not updated to the db or cache yet.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			//add a param for each column of this unique key
-			enumPKColumns.Reset();
-			while(enumPKColumns.MoveNext()){
-				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-				_sb.Append("		/// <param name=\"l" + StringUtils.DBTableNameToTitleCase(c.Name) + "\"></param>\r\n");
-			}
-			_sb.Append("		/// <returns>A bool indicating success</returns>\r\n");
-			_sb.Append("		public bool PopulateFromCache(");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Determines whether or not an object is in the cache.  It does NOT populate\r\n");
+				_sb.Append("		/// this objects data from the cache.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				//add a param for each column of this unique key
 				enumPKColumns.Reset();
-			tmpCounter = 0;
-			while(enumPKColumns.MoveNext()){
-				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-				if(tmpCounter>0) _sb.Append(", ");
-				_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
-					" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
-				tmpCounter++;
-			}
-			_sb.Append(") {\r\n");
-			_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
-			_sb.Append("				ICachedObject cached = _cacheManager.QueryCache(_cacheType,");
+				while(enumPKColumns.MoveNext()){
+					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+					_sb.Append("		/// <param name=\"l" + StringUtils.DBTableNameToTitleCase(c.Name) + "\"></param>\r\n");
+				}
+				_sb.Append("		public static bool QueryCache(");
+			
+				enumPKColumns.Reset();
+				int tmpCounter = 0;
+				while(enumPKColumns.MoveNext()){
+					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+					if(tmpCounter>0) _sb.Append(", ");
+					_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
+						" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
+					tmpCounter++;
+				}
+				_sb.Append(") {\r\n");
+				_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
+				_sb.Append("				ICachedObject cached = _cacheManager.QueryCache(_cacheType,");
+				enumPKColumns.Reset();
+				tmpCounter = 0;
+				while(enumPKColumns.MoveNext()){
+					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+					if(tmpCounter>0) _sb.Append(", ");
+					_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
+					tmpCounter++;
+				}
+				_sb.Append(");\r\n");
 
-			enumPKColumns.Reset();
-			tmpCounter = 0;
-			while(enumPKColumns.MoveNext()){
-				IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-				if(tmpCounter>0) _sb.Append(", ");
-				_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
-				tmpCounter++;
+				_sb.Append("				return cached != null;\r\n");
+				_sb.Append("			}else{\r\n");
+				_sb.Append("				return false;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Determines whether or not an object is in the cache.  If a cached value is\r\n");
+				_sb.Append("		/// found, the data from this class is replaced with the cached data.  This can be used\r\n");
+				_sb.Append("		/// to \"reset\" an object is if has been altered and not updated to the db or cache yet.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				//add a param for each column of this unique key
+				enumPKColumns.Reset();
+				while(enumPKColumns.MoveNext()){
+					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+					_sb.Append("		/// <param name=\"l" + StringUtils.DBTableNameToTitleCase(c.Name) + "\"></param>\r\n");
+				}
+				_sb.Append("		/// <returns>A bool indicating success</returns>\r\n");
+				_sb.Append("		public bool PopulateFromCache(");
+				enumPKColumns.Reset();
+				tmpCounter = 0;
+				while(enumPKColumns.MoveNext()){
+					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+					if(tmpCounter>0) _sb.Append(", ");
+					_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
+						" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
+					tmpCounter++;
+				}
+				_sb.Append(") {\r\n");
+				_sb.Append("			if(_cacheManager.GetEnabled(_cacheType)){\r\n");
+				_sb.Append("				ICachedObject cached = _cacheManager.QueryCache(_cacheType,");
+
+				enumPKColumns.Reset();
+				tmpCounter = 0;
+				while(enumPKColumns.MoveNext()){
+					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
+					if(tmpCounter>0) _sb.Append(", ");
+					_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
+					tmpCounter++;
+				}
+				_sb.Append(");\r\n");
+				_sb.Append("				bool success = cached != null;\r\n");
+				_sb.Append("				if(success) _data = ("+_dataClassName+") cached;\r\n");
+				_sb.Append("				return success;\r\n");
+				_sb.Append("			}else{\r\n");
+				_sb.Append("				return false;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
 			}
-			_sb.Append(");\r\n");
-			_sb.Append("				bool success = cached != null;\r\n");
-			_sb.Append("				if(success) _data = ("+_dataClassName+") cached;\r\n");
-			_sb.Append("				return success;\r\n");
-			_sb.Append("			}else{\r\n");
-			_sb.Append("				return false;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
 
 			_sb.Append("\r\n");
 			_sb.Append("		#endregion Methods\r\n");

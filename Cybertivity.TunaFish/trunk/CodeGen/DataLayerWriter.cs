@@ -77,6 +77,8 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("using System.Data;\r\n");
 			_sb.Append("using System.Data.SqlClient;\r\n");
 			_sb.Append("using System.Data.SqlTypes;\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("using Cybertivity.CacheLib;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects.BaseClasses;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects;\r\n");
 			_sb.Append("\r\n");
@@ -156,7 +158,9 @@ namespace Cybertivity.TunaFish.CodeGen
 				_tableOptions = _toCol.GetByIndex(i);
 				if(_tableOptions.GenBaseClass){
 					_table = _tableInfoCol[_tableOptions.Name];
-					_sb.Append("			list.Add(\""+_table+"Base\");\r\n");
+					_sb.Append("			list.Add(\""+
+						StringUtils.DBTableNameToTitleCase(_table.TableName)
+						+"Base\");\r\n");
 				}
 			}
 			_sb.Append("\r\n");
