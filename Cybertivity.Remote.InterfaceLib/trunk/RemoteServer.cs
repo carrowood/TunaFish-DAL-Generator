@@ -20,7 +20,7 @@ namespace Cybertivity.Remote.InterfaceLib
 
 		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
 		private string _URL;
-		private string _useBinaryFormatter = false;
+		private bool _useBinaryFormatter = false;
 		private float _weight;
 		private bool _useIntegratedAuth = false;
 		private ulong _useCount = 0;
