@@ -1,7 +1,7 @@
 to do
-- remove app name counters at shutdown?
-- remove dboject cache from tt
-- enable machine metrics, disableAllMetrics, etc
+-- DONE: remove app name counters at shutdown?
+-- DONE: remove dboject cache from tt
+-- DONE: enable machine metrics, disableAllMetrics, etc
 - make test generation optional
 - SQL: Create a create test-db script, only columns, for testing.
 - CREATE a test db script and make prototype use it.  (ie, a table w 1 pk, 
@@ -12,11 +12,11 @@ to do
 
 TunaFish / Output
 -- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
--- do not include SET properties for computed columns in DataClass or Base
 -- Finish the test classes
 -- Respect _useCaching in the base writer;  If false, it has no db options.
 -- use isDefualt setDefault (or Unspecified) to set a bool indicating whether to pass in param.  If
    you call a get and this is true, throw exception?
+-- Upgrades should handle deleted columns gracefully.
 
 
 NOTES:
@@ -48,16 +48,16 @@ CACHELIB
 -- the cached objects are actually references to the object.  This reference prevents it from being GC'ed.  Does this open up other problems?
 -- Add metrics! per cache and total?
 -- keep track of size in cache in metrics
--- allow config file to en/disable total metrics
--- allow config file to en/disable defaults for all classes metrics
--- allow config file to en/disable for each class metrics, overriding defaults
+-- DONE: allow config file to en/disable total metrics
+-- DONE: allow config file to en/disable defaults for all classes metrics
+-- DONE: allow config file to en/disable for each class metrics, overriding defaults
 
 Metrics
 --------
--- have datalayer constructor sends a list of classes into the CounterManager counstructor;  It iterates
+-- DONE: have datalayer constructor sends a list of classes into the CounterManager counstructor;  It iterates
 the list and creates counters for each one IF it is enabled (config file defaults and overrides?).  Deletes category, adds category,
 adds counters.
--- NOTE: Starting a 2nd app using the datalayer on the same machine will restart statitics (?) PREVENT THIS by usind a 
+-- DONE: Starting a 2nd app using the datalayer on the same machine will restart statitics (?) PREVENT THIS by usind a 
 seperate category like getExecutingAssembly()GetAppName(?)+'Caches'
 
 
@@ -89,16 +89,6 @@ Cache Total
 - removals/min
 - hit %
 
-
-
--- metrics EXPLAIN?
-
--- metrics configuarable via XML?
-<MetricsConfig>
-	<add key="CacheTotalsEnabled" value="1" />
-	<add key="ClassCachesEnabled" value="0" />
-	<add key="AddressCacheMetricsEnabled" value="1" />
-</MetricsConfig>
 
 
 
