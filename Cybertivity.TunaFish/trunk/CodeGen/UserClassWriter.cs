@@ -137,121 +137,56 @@ namespace Cybertivity.TunaFish.CodeGen {
 							_sb.Append("		/// database with the specified parameters. It may return a\r\n");
 							_sb.Append("		/// cached item if caching is enabled.\r\n");
 							_sb.Append("		/// </summary>\r\n");
-							_sb.Append("		/// <param name=\"Data\">The DataLayer whose connection we should use</param>\r\n");
+							_sb.Append("		/// <param name=\"dataLayer\">The DataLayer whose connection we should use</param>\r\n");
+
+							string sParams = string.Empty;
+							string sParamsWithType = string.Empty;
 
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
 								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
+								sParams = sParams + StringUtils.DBTableNameToTitleCase(c.Name) + ", " ;
+								sParamsWithType = sParamsWithType + CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) 
+									+ " " + StringUtils.DBTableNameToTitleCase(c.Name) + ", " ;
+
 								_sb.Append("		/// <param name=\""+ StringUtils.DBTableNameToTitleCase(c.Name) 
 									+ "\">The " + StringUtils.DBTableNameToTitleCase(c.Name) 
 									+ " that we should use when we populate this from the database</param>\r\n");
 							}
+							sParams = sParams.Substring(0,sParams.Length-2); //remove extra ", "
+							sParamsWithType = sParamsWithType.Substring(0,sParamsWithType.Length-2); //remove extra ", "
 
-							_sb.Append("		public " + _tableOptions.ClassName + " (DataLayer Data, ");						
-							enumKeyColumns.Reset();
-							int colCounter = 0;
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(colCounter>0) _sb.Append(", ");
-								_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) 
-									+" "+ StringUtils.DBTableNameToTitleCase(c.Name) );
-								colCounter ++;
-							}
-							_sb.Append(") \r\n");
-
-
-							//_sb.Append("			:this(Data.Connection,	AddressId)\r\n");
-							_sb.Append("			:this(Data.Connection,	");
-							enumKeyColumns.Reset();
-							colCounter = 0;
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(colCounter>0) _sb.Append(", ");
-								_sb.Append(StringUtils.DBTableNameToTitleCase(c.Name) );
-								colCounter ++;
-							}
-							_sb.Append(")\r\n");
-
+							_sb.Append("		public " + _tableOptions.ClassName + " (DataLayer dataLayer, "
+								+ sParamsWithType + ") : base(dataLayer)\r\n");
 
 							_sb.Append("		{\r\n");
-							_sb.Append("		}\r\n");
-							_sb.Append("\r\n");
-							_sb.Append("		/// <summary>\r\n");
-							_sb.Append("		/// Creates a " + _tableOptions.ClassName + " object and tries to populate it from the\r\n");
-							_sb.Append("		/// database with the specified parameters.  It may return a\r\n");
-							_sb.Append("		/// cached item if caching is enabled.\r\n");
-							_sb.Append("		/// </summary>\r\n");
-							_sb.Append("		/// <param name=\"Connection\">The connection we should use</param>\r\n");
-							enumKeyColumns.Reset();
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								_sb.Append("		/// <param name=\""+ StringUtils.DBTableNameToTitleCase(c.Name) 
-									+ "\">The " + StringUtils.DBTableNameToTitleCase(c.Name) 
-									+ " that we should use when we populate this from the database</param>\r\n");
-							}
-							//_sb.Append("		public Address(SqlConnection Connection, Int32 AddressId) \r\n");
-
-							_sb.Append("		public " + _tableOptions.ClassName + "(SqlConnection Connection, ");						
-							enumKeyColumns.Reset();
-							colCounter = 0;
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(colCounter>0) _sb.Append(", ");
-								_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) 
-									+" "+ StringUtils.DBTableNameToTitleCase(c.Name) );
-								colCounter ++;
-							}
-							_sb.Append(") \r\n");
-
-							_sb.Append("		{\r\n");
-							_sb.Append("			this._conn = Connection;\r\n");
-
-							//_sb.Append("			this.Populate(AddressId);\r\n");
 							_sb.Append("			this.Populate");
 							if(k.Type != UniqueKeyTypeEnum.PrimaryKey) _sb.Append("By" + keyNameFromColumns);
-							_sb.Append("(");
-							enumKeyColumns.Reset();
-							colCounter = 0;
-							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								if(colCounter>0) _sb.Append(", ");
-								_sb.Append(StringUtils.DBTableNameToTitleCase(c.Name));
-								colCounter ++;
-							}
-							_sb.Append(");\r\n");
-						
+							_sb.Append("(" + sParams + ");\r\n");
 							_sb.Append("		}\r\n");
+							_sb.Append("\r\n");
+
 							_sb.Append("\r\n");
 						}
 					}
 				}
 			}
 
-
-
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// Use this constructor to create a new object that you intend to insert\r\n");
 			_sb.Append("		/// into the database from scratch.\r\n");
 			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		/// <param name=\"Data\">The DataLayer whose connection we should use</param>\r\n");
-			_sb.Append("		public  " + _tableOptions.ClassName + "(DataLayer Data) \r\n");
-			_sb.Append("			:this(Data.Connection)\r\n");
+			_sb.Append("		/// <param name=\"dataLayer\">The DataLayer whose connection we should use</param>\r\n");
+			_sb.Append("		public  " + _tableOptions.ClassName + "(DataLayer dataLayer) \r\n");
+			_sb.Append("			:base(dataLayer)\r\n");
 			_sb.Append("		{\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Use this constructor to create a new object that you intend to insert\r\n");
-			_sb.Append("		/// into the database from scratch.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		/// <param name=\"Connection\">The connection we should use</param>\r\n");
-			_sb.Append("		public " + _tableOptions.ClassName + "(SqlConnection Connection): base(Connection) {\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
+
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// Creates a " + _tableOptions.ClassName + " class with no database support (Non-persistant)\r\n");
 			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public " + _tableOptions.ClassName + "() {\r\n");
+			_sb.Append("		public " + _tableOptions.ClassName + "() : base() {\r\n");
 			_sb.Append("			this.CreateNonPersistable();\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");

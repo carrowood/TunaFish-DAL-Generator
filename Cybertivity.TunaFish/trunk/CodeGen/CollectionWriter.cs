@@ -83,15 +83,25 @@ namespace Cybertivity.TunaFish.CodeGen {
 			_sb.Append("using System.Data.SqlClient;\r\n");
 			_sb.Append("using System.Data.SqlTypes;\r\n");
 			_sb.Append("using System.Collections;\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("using Cybertivity.CacheLib;\r\n");
+			_sb.Append("using "+_nameSpace+".DBObjects;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects.BaseClasses;\r\n");
+			_sb.Append("using Microsoft.ApplicationBlocks.Data;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("namespace "+_nameSpace+"\r\n");
 			_sb.Append("{ \r\n");
 			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Holds a collection of " + _tableOptions.ClassName + "instances\r\n");
+			_sb.Append("		/// Holds a collection of " + _tableOptions.ClassName + " instances\r\n");
 			_sb.Append("		/// You also can populate this class using a SQL query\r\n");
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("	public class " + _tableOptions.ClassName + "Collection : CollectionBase {\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		#region Members\r\n");
+			_sb.Append("		private static CacheManager _cacheManager = CacheManager.GetInstance();\r\n");
+			if(_primaryKey!=null)
+				_sb.Append("		private static string _cacheName = \"" + _tableOptions.ClassName + "\";\r\n");
+			_sb.Append("		#endregion Members\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Constructors\r\n");
 			_sb.Append("		// Prevent direct instantiation of this class\r\n");
@@ -132,22 +142,81 @@ namespace Cybertivity.TunaFish.CodeGen {
 		private static void WriteMethods(IDBUniqueKey key){
 			if(key!=null){
 				_sb.Append("		/// <summary>\r\n");
-				_sb.Append("		/// Runs the specified SqlCommand and returns a collection of " + _tableOptions.ClassName + " objects.  The collection may be empty but will not be null;\r\n");
+				_sb.Append("		/// Runs the specified stored procedure and returns a collection of " + _tableOptions.ClassName + " objects.  \r\n");
+				_sb.Append("		/// The collection may be empty but will not be null; This will not pull from the\r\n");
+				_sb.Append("		/// cache, although if the cache is enabled it may populate it.\r\n");
 				_sb.Append("		/// </summary>\r\n");
-				_sb.Append("		/// <param name=\"sqlQuery\">The SQL to execute.  The result set MUST contain all of the columns that make up the primary key!  This can be a stored procedure if prefixed by \"exec\".</param>\r\n");
+				
+
 				_sb.Append("		/// <param name=\"dataLayer\">The datalayer whose connection we are using.</param>\r\n");
-				_sb.Append("		/// <returns>A collection of address objects (" + _tableOptions.ClassName + "Collection)</returns>\r\n");
-				_sb.Append("		public static " + _tableOptions.ClassName + "Collection GetBySqlCommand(string sqlQuery, DataLayer dataLayer){\r\n");
-				_sb.Append("			SqlCommand cmd = new SqlCommand(sqlQuery,dataLayer.Connection);\r\n");
-				_sb.Append("			return GetBySqlCommand(cmd, dataLayer);\r\n");
+				_sb.Append("		/// <returns>A collection of " + _tableOptions.ClassName + " objects (" + _tableOptions.ClassName + "Collection)</returns>\r\n");
+				_sb.Append("		/// <param name=\"spName\">The name of the stored procedure to run. The result set MUST contain all \r\n");
+				_sb.Append("		/// of the columns that make up the primary key!</param>\r\n");
+				_sb.Append("		/// <param name=\"spParams\">an object array containing the parameters for the stored procedure.\r\n");
+				_sb.Append("		/// The must be in order that the stored procedure expects to recieve them.</param>\r\n");
+				_sb.Append("		/// <returns></returns>\r\n");
+				_sb.Append("		public static " + _tableOptions.ClassName + "Collection GetByStoredProc(DataLayer dataLayer, string spName, object[] spParams){\r\n");
+				_sb.Append("			" + _tableOptions.ClassName + "Collection collection = null;\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("			if(! dataLayer.UseDatabase) return null;\r\n");
+				_sb.Append("			if(dataLayer.ConnectionString!=string.Empty){\r\n");
+				_sb.Append("				collection = GetByStoredProcWithLocalDBConnection(dataLayer, spName, spParams);\r\n");
+				_sb.Append("			}else if(dataLayer.RemoteServers!=null){\r\n");
+				_sb.Append("				collection = GetByStoredProcWithRemoteServer(dataLayer, spName, spParams);\r\n");
+				_sb.Append("			}else{\r\n");
+				_sb.Append("				return null;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			//no need to cache here.\r\n");
+				_sb.Append("			return collection;\r\n");
+				_sb.Append("\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
+				_sb.Append("		private static " + _tableOptions.ClassName + "Collection GetByStoredProcWithLocalDBConnection(DataLayer dataLayer, string spName, object[] spParams){\r\n");
+				_sb.Append("			DataSet data = SqlHelper.ExecuteDataset(dataLayer.ConnectionString,spName,spParams);\r\n");
+				_sb.Append("			return BuildCollectionFromDataSet(data);\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		private static " + _tableOptions.ClassName + "Collection GetByStoredProcWithRemoteServer(DataLayer dataLayer, string spName, object[] spParams){\r\n");
+				_sb.Append("			DataSet data = dataLayer.RemoteServers.ExecuteDataset(spName,spParams);\r\n");
+				_sb.Append("			\r\n");
+				_sb.Append("			return BuildCollectionFromDataSet(data);\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		private static " + _tableOptions.ClassName + "Collection BuildCollectionFromDataSet(DataSet data){\r\n");
+				_sb.Append("			" + _tableOptions.ClassName + "Collection collection = new " + _tableOptions.ClassName + "Collection();\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("			if(data==null) return collection;\r\n");
+				_sb.Append("			if(data.Tables.Count<1) return collection;\r\n");
+				_sb.Append("			\r\n");
+				_sb.Append("			if(data!=null && data.Tables.Count>0){\r\n");
+				_sb.Append("				DataTable table = data.Tables[0];\r\n");
+				_sb.Append("				foreach(DataRow dr in data.Tables[0].Rows){\r\n");
+				_sb.Append("					" + _nameSpace + ".DBObjects." + _tableOptions.ClassName + " c = new " + _nameSpace + ".DBObjects." + _tableOptions.ClassName + "();\r\n");
+				_sb.Append("					c.SetPopulatedFromDatabase(true);\r\n");
+				_sb.Append("					" + _nameSpace + ".DBObjects." + _tableOptions.ClassName + ".PopulateFromDataRow(dr,c.DBFields);\r\n");
+				_sb.Append("					collection.List.Add(c);\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("					//add or update cache\r\n");
+				_sb.Append("					if(_cacheManager.GetCacheConfig(_cacheName).Enabled){\r\n");
+				_sb.Append("						_cacheManager.Cache(_cacheName, c.DBFields);\r\n");
+				_sb.Append("					}\r\n");
+				_sb.Append("				}\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			return collection;\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+
+
+
+				_sb.Append("\r\n");
 				_sb.Append("		/// <summary>\r\n");
-				_sb.Append("		/// Runs the specified SqlCommand and returns a collection of " + _tableOptions.ClassName + " objects.  The collection may be empty but will not be null;\r\n");
+				_sb.Append("		/// Runs the specified SqlCommand and returns a collection of " + _tableOptions.ClassName + " objects.  \r\n");
+				_sb.Append("		/// The collection may be empty but will not be null;\r\n");
 				_sb.Append("		/// </summary>\r\n");
-				_sb.Append("		/// <param name=\"cmd\">The SQLCommand to execute.  The result set MUST contain all of the columns that make up the primary key!</param>\r\n");
+				_sb.Append("		/// <param name=\"cmd\">The SQLCommand to execute.  The result set MUST contain all \r\n");
+				_sb.Append("		/// of the columns that make up the primary key!</param>\r\n");
 				_sb.Append("		/// <param name=\"dataLayer\">The datalayer whose connection we are using.</param>\r\n");
-				_sb.Append("		/// <returns>A collection of address objects (" + _tableOptions.ClassName + "Collection)</returns>\r\n");
+				_sb.Append("		/// <returns>A collection of " + _tableOptions.ClassName + " objects (" + _tableOptions.ClassName + "Collection)</returns>\r\n");
 				_sb.Append("		public static " + _tableOptions.ClassName + "Collection GetBySqlCommand(SqlCommand cmd, DataLayer dataLayer)\r\n");
 				_sb.Append("		{\r\n");
 				_sb.Append("			SqlConnection conn = cmd.Connection;\r\n");
@@ -200,8 +269,9 @@ namespace Cybertivity.TunaFish.CodeGen {
 				_sb.Append("					new " + _tableOptions.ClassName + "Collection();\r\n");
 				_sb.Append("			\r\n");
 				_sb.Append("				for (Int32 keyIndex = 0;keyIndex < keys0.Count;keyIndex++){\r\n");
-				_sb.Append("					coll.List.Add(\r\n");
-				_sb.Append("						dataLayer." + _tableOptions.ClassName + "(\r\n");
+				_sb.Append("					"+ _nameSpace + ".DBObjects." + _tableOptions.ClassName + " c = dataLayer." + _tableOptions.ClassName + "(\r\n");
+				//_sb.Append("					coll.List.Add(\r\n");
+				//_sb.Append("						dataLayer." + _tableOptions.ClassName + "(\r\n");
 				//_sb.Append("							(Int32)keys0[keyIndex]\r\n");
 
 				//loop keys in primary key
@@ -210,15 +280,17 @@ namespace Cybertivity.TunaFish.CodeGen {
 				while(enumKeyColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
 					if(tmpCounter>0) _sb.Append(", "); 
-					_sb.Append("							(" 
+					_sb.Append("						(" 
 						+ CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name)
 						+ ") keys" + tmpCounter + "[keyIndex]\r\n");
 					tmpCounter++;
 				}
 				_sb.Append("\r\n");
 
-				_sb.Append("						)\r\n");
+				//_sb.Append("						)\r\n");
 				_sb.Append("					);\r\n");
+				_sb.Append("					c.Recache();\r\n");
+				_sb.Append("					coll.List.Add(c);\r\n");
 				_sb.Append("				}\r\n");
 				_sb.Append("				return coll;\r\n");
 				_sb.Append("			}\r\n");

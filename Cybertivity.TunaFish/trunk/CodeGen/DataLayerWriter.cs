@@ -79,120 +79,57 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("using System.Data.SqlTypes;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("using Cybertivity.CacheLib;\r\n");
+			_sb.Append("using Cybertivity.Remote.InterfaceLib;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects.BaseClasses;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects;\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("namespace "+_nameSpace+" { \r\n");
+			_sb.Append("\r\n");
+			_sb.Append("	/// <summary>\r\n");
+			_sb.Append("	/// Convienence class; Contains information on whether to use a db remote, locally, or not at all\r\n");
+			_sb.Append("	/// </summary>\r\n");
 			_sb.Append("	public class DataLayer {\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Local Members\r\n");
-			_sb.Append("		private static String _exClass = System.Reflection.MethodInfo.GetCurrentMethod().DeclaringType.ToString();\r\n");
-			_sb.Append("		private static string _connString = string.Empty;\r\n");
-			_sb.Append("		private static bool _connStringAlreadyRead = false;\r\n");
-			_sb.Append("		private static bool _metricsInitialized = false;\r\n");
+			_sb.Append("		private string _connString = string.Empty;\r\n");
+			_sb.Append("		private RemoteServers _remoteServers = null;\r\n");
+			_sb.Append("		private bool _usesDatabase = true;\r\n");
+			_sb.Append("		private bool _neverUseLocalCache = false;\r\n");
 			_sb.Append("		#endregion Local Members\r\n");
 			_sb.Append("\r\n");
+
 			_sb.Append("		#region Constructors\r\n");
 			_sb.Append("\r\n");
-
-
-			_sb.Append("		static DataLayer(){\r\n");
-			_sb.Append("			InitCacheMetrics();\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Use this constructor if you do not intend to use any db connections,\r\n");
+			_sb.Append("		/// remote servers or caching\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		public DataLayer(){\r\n");
+			_sb.Append("			_usesDatabase = false;\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
-
 			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Use this constructor if your Connection String is defined in\r\n");
-			_sb.Append("		/// the config file in the AppSettings section under a key called\r\n");
-			_sb.Append("		/// \"ConnectionString\"\r\n");
+			_sb.Append("		/// Use this constructor to use a local db connection with or without caching\r\n");
 			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public DataLayer(): this((string)null) {\r\n");
-			_sb.Append("\r\n");
+			_sb.Append("		/// <param name=\"connString\"></param>\r\n");
+			_sb.Append("		public DataLayer(string connString){\r\n");
+			_sb.Append("			_connString = connString;\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
-
 			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Use this constructor when you want to provide your own\r\n");
-			_sb.Append("		/// SQLConnection.  If it is NULL, a NullReferenceException is thrown.\r\n");
+			_sb.Append("		/// Use this constructor when you want to use remote servers for dbconnections\r\n");
 			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public DataLayer(System.Data.SqlClient.SqlConnection Connection) {\r\n");
-			_sb.Append("			if (Connection == null)\r\n");
-			_sb.Append("				throw new NullReferenceException(\"Connection can not be NULL.\");\r\n");
-			_sb.Append("		\r\n");
-			_sb.Append("			_connString = Connection.ConnectionString;\r\n");
-			_sb.Append("		} \r\n");
-
-
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Use this constructor when you want to provide your own\r\n");
-			_sb.Append("		/// connection string.  If it is null, it will try the Config File.\r\n");
-			_sb.Append("		/// If it is still NULL, a NullReferenceException is thrown.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public DataLayer(string ConnectionString) {\r\n");
-			_sb.Append("			_connString = ConnectionString;\r\n");
-			_sb.Append("			if (_connString == null)\r\n");
-			_sb.Append("				ReadConnStringFromConfigFile();\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			if (_connString == null)\r\n");
-			_sb.Append("				throw new NullReferenceException(\"The ConnectionString can not be NULL\");\r\n");
+			_sb.Append("		/// <param name=\"remoteServers\"></param>\r\n");
+			_sb.Append("		/// <param name=\"neverUseLocalCache\"></param>\r\n");
+			_sb.Append("		public DataLayer(RemoteServers remoteServers, bool neverUseLocalCache){\r\n");
+			_sb.Append("			_remoteServers = remoteServers;\r\n");
+			_sb.Append("			_neverUseLocalCache = neverUseLocalCache;\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#endregion Constructors\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		#region Methods\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Initializes the statistics/metrics for the caches. This automatically called when\r\n");
-			_sb.Append("		/// the first DBOjectCache is created. To prevent users from being able to configure the \r\n");
-			_sb.Append("		/// metrics in the config file, the developer needs to call this with a value of \"FALSE\"\r\n");
-			_sb.Append("		/// very early in the application, before any DataLayer base or user classes are created.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		/// <param name=\"enableUserMetricsConfig\">If true, rhis will allow users to determine which\r\n");
-			_sb.Append("		/// counters exist in the config file.</param>\r\n");
-			_sb.Append("		public static void InitCacheMetrics(bool enableUserMetricsConfig){\r\n");
-			_sb.Append("			if (_metricsInitialized) return;\r\n");
-			_sb.Append("			ArrayList list = new ArrayList();\r\n");
-			_sb.Append("\r\n");
-//			_sb.Append("			list.Add(\"AddressBase\");\r\n");
-			for(int i=0; i<_toCol.Count; i++){
-				_tableOptions = _toCol.GetByIndex(i);
-				if(_tableOptions.GenBaseClass){
-					IDBTableInfo t = _tableInfoCol[_tableOptions.Name];
-					_primaryKey = CodeGenerationManager.FindPrimaryKey(t.UniqueKeys);
-					if(_primaryKey!=null){
-						_sb.Append("			list.Add(\""+
-							StringUtils.DBTableNameToTitleCase(t.TableName)
-							+"\");\r\n");
-					}
-				}
-			}
-			_sb.Append("\r\n");
-			_sb.Append("			CounterManager.InitializeCounters(list,enableUserMetricsConfig);\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("			_metricsInitialized = true;\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Initializes the statistics/metrics for the caches.  This automatically called when\r\n");
-			_sb.Append("		/// the first DBOjectCache is created. This will allow users to determine which\r\n");
-			_sb.Append("		/// counters exist in the config file.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static void InitCacheMetrics(){\r\n");
-			_sb.Append("			InitCacheMetrics(true);\r\n");
-			_sb.Append("		}\r\n");
 
 			_sb.Append("\r\n");
-			_sb.Append("		private static void ReadConnStringFromConfigFile(){\r\n");
-			_sb.Append("			try{\r\n");
-			_sb.Append("				if(!_connStringAlreadyRead){\r\n");
-			_sb.Append("					String s = System.Configuration.ConfigurationSettings.AppSettings.Get(\"ConnectionString\");\r\n");
-			_sb.Append("					if(s!=null){\r\n");
-			_sb.Append("						_connString = s;\r\n");
-			_sb.Append("					}\r\n");
-			_sb.Append("					_connStringAlreadyRead = true;\r\n");
-			_sb.Append("				}\r\n");
-			_sb.Append("			}catch{}\r\n");
-			_sb.Append("		}\r\n");
+			_sb.Append("		#region Methods\r\n");
 			_sb.Append("\r\n");
 
 			//for each table
@@ -254,7 +191,7 @@ namespace Cybertivity.TunaFish.CodeGen
 								_sb.Append("			}\r\n");
 								_sb.Append("			catch (Exception ex) {\r\n");
 								//_sb.Append("				throw new DataLayerException(_exClass + \".Address(Int32): \" + ex.Message,ex);\r\n");
-								_sb.Append("				throw new "+_nameSpace+".DataLayerException(_exClass + \"." + _tableOptions.ClassName + "(");
+								_sb.Append("				throw new "+_nameSpace+".DataLayerException(GetType().Name + \"." + _tableOptions.ClassName + "(");
 
 								tmpCounter = 0;
 								enumPrimaryKeyColumns.Reset();
@@ -283,7 +220,7 @@ namespace Cybertivity.TunaFish.CodeGen
 								_sb.Append("				return new "+_nameSpace+".DBObjects."+_tableOptions.ClassName+"(this );\r\n");
 								_sb.Append("			}\r\n");
 								_sb.Append("			catch (Exception ex) {\r\n");
-								_sb.Append("				throw new "+_nameSpace+".DataLayerException(_exClass + \"."+_tableOptions.ClassName+"(): \" + ex.Message, ex);\r\n");
+								_sb.Append("				throw new "+_nameSpace+".DataLayerException(GetType().Name + \"."+_tableOptions.ClassName+"(): \" + ex.Message, ex);\r\n");
 								_sb.Append("			}\r\n");
 								_sb.Append("		}\r\n");
 								_sb.Append("\r\n");
@@ -296,25 +233,56 @@ namespace Cybertivity.TunaFish.CodeGen
 			}
 		
 
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Reads the config file looking for any RemoteServers defined; If\r\n");
+			_sb.Append("		/// RemoteServers.AllowUserConfiguration is not true then a null is\r\n");
+			_sb.Append("		/// returned.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		public static RemoteServers ReadRemoteServers(){\r\n");
+			_sb.Append("			RemoteServers remoteServers = null;\r\n");
+			_sb.Append("			if(remoteServers==null & RemoteServers.AllowUserConfiguration){\r\n");
+			_sb.Append("				remoteServers = (RemoteServers) System.Configuration.ConfigurationSettings.GetConfig(\"RemoteServers\");\r\n");
+			_sb.Append("			}\r\n");
+			_sb.Append("			return remoteServers;\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
 
 			_sb.Append("		#endregion Methods\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Properties\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Returns a new SQLConnection using the cached connection string.\r\n");
-			_sb.Append("		/// Connection caching occurs automatically and can be controlled by\r\n");
-			_sb.Append("		/// the end user by modifying the connection string. See:\r\n");
-			_sb.Append("		/// http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpguide/html/cpconConnectionPoolingForSQLServerNETDataProvider.asp\r\n");
+			_sb.Append("		/// Indicates whether this datalayer uses a db (remote of local connections)\r\n");
 			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public SqlConnection Connection {\r\n");
-			_sb.Append("			get {\r\n");
-			_sb.Append("				try{\r\n");
-			_sb.Append("					return new SqlConnection(_connString);\r\n");
-			_sb.Append("				}catch (Exception Ex) {\r\n");
-			_sb.Append("					throw new DataLayerException(_exClass + \"(SqlConnection): \" + Ex.Message,Ex);\r\n");
-			_sb.Append("				}\r\n");
-			_sb.Append("			}\r\n");
+			_sb.Append("		public bool UseDatabase{\r\n");
+			_sb.Append("			get{return _usesDatabase;}\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Indicates the connection string that this datalayer holds.  It may be an\r\n");
+			_sb.Append("		/// empty string which indicates that either this datalayer does not use the \r\n");
+			_sb.Append("		/// database or that it uses remote db connections\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		public string ConnectionString{\r\n");
+			_sb.Append("			get{return _connString;}\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// The remote servers that this datalayer should use for dbconnections\r\n");
+			_sb.Append("		/// It may be null which indicates that either this datalayer does not \r\n");
+			_sb.Append("		/// use the database or that it uses a local database in which case the \r\n");
+			_sb.Append("		/// ConnectionString should be defined.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		public RemoteServers RemoteServers{\r\n");
+			_sb.Append("			get{return _remoteServers;}\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// If this is true, cacheing will never happen locally regardless of the \r\n");
+			_sb.Append("		/// cache settings. It may happen on the remote server depending on its configuration.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		public bool NeverUseLocalCache{\r\n");
+			_sb.Append("			get{return _neverUseLocalCache;}\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#endregion Properties\r\n");
