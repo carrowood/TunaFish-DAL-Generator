@@ -219,6 +219,8 @@ namespace Cybertivity.TunaFish.CodeGen {
 				_sb.Append("			}\r\n");
 				_sb.Append("			catch (Exception ex) {\r\n");
 				_sb.Append("				throw new DataLayerException(\"Failed to populate the " + _tableOptions.ClassName + "Collection: \" + ex.Message) ;\r\n");
+				_sb.Append("			}finally{\r\n");
+				_sb.Append("				conn.Close();\r\n");
 				_sb.Append("			}\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
