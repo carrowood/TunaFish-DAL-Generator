@@ -1,9 +1,8 @@
 to do
-- send app.config
-- xxx writer, update proto
 - remove app name counters at shutdown?
 - remove dboject cache from tt
 - enable machine metrics, disableAllMetrics, etc
+- make test generation optional
 
 
 TunaFish / Output
