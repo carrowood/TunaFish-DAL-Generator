@@ -15,18 +15,6 @@
     {
         "Entry"
         {
-        "MsmKey" = "8:_01C811BEF1B048569D62D38BE06A37B1"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_1AE8EFB8408B4419B5F6F972BCB4BF7B"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_1B8147708F03490B9595F510A4A40548"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
@@ -39,19 +27,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_282DA7951BEE4F7192EE661BD840355D"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_38E190DFB28749468803AB5057B80204"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -63,8 +39,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_63E51416D52D4B9CB4F719E9DB58AF80"
+        "MsmKey" = "8:_5B5BAA36C7E045BFBAFA85C67301E0CD"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_5F6A2FC52C18A2FE03C2CF2770E3BB15"
+        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -81,14 +63,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_69420A6B4BCC41524E4B76AFD4AA179E"
+        "MsmKey" = "8:_6C07D3AD0CEAC0381651AD680334B55B"
         "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_6C07D3AD0CEAC0381651AD680334B55B"
-        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
+        "MsmKey" = "8:_6E7B2AA3BD574C90B665F1A9D0D03850"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -123,85 +105,13 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_A7B3ED800BBF437C8F7312ED8C73104E"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_BFC7F438FD244048BDB7DE2776D647FD"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_21177B473C1445F1850A59E37E78CA98"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_DB9013CD65234E109BDF67A8B3FFF40D"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_682178CA8BD64F0DA1EC9BB1226AB5EC"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_728DB2CAE15C7F1897E750B1FF8B42FE"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_69420A6B4BCC41524E4B76AFD4AA179E"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_73B568162805C32B5645FD9D7AF485F0"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_6C07D3AD0CEAC0381651AD680334B55B"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
-        "OwnerKey" = "8:_71557062D5E74736AD44D4A1DFD4A560"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C298C32E030841B3B82F45C6535F1A8B"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_C4C3701A52FB44329FA8DE9B88924295"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_D286DABFF0744CB1A2D68010812D32FB"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -209,6 +119,66 @@
         {
         "MsmKey" = "8:_DB9013CD65234E109BDF67A8B3FFF40D"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_21177B473C1445F1850A59E37E78CA98"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_DB9013CD65234E109BDF67A8B3FFF40D"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_682178CA8BD64F0DA1EC9BB1226AB5EC"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_728DB2CAE15C7F1897E750B1FF8B42FE"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_5F6A2FC52C18A2FE03C2CF2770E3BB15"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_73B568162805C32B5645FD9D7AF485F0"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_6C07D3AD0CEAC0381651AD680334B55B"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_EBAB5F5DC87044E2996EF16353275362"
+        "OwnerKey" = "8:_71557062D5E74736AD44D4A1DFD4A560"
         "MsmSig" = "8:_UNDEFINED"
         }
     }
@@ -276,90 +246,10 @@
         }
         "File"
         {
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_01C811BEF1B048569D62D38BE06A37B1"
-            {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish\\bin\\Release\\Cybertivity.TunaFish.chm"
-            "TargetName" = "8:Cybertivity.TunaFish.chm"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_1AE8EFB8408B4419B5F6F972BCB4BF7B"
-            {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish.Common\\bin\\Release\\Cybertivity.TunaFish.Common.HxS"
-            "TargetName" = "8:Cybertivity.TunaFish.Common.HxS"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_1B8147708F03490B9595F510A4A40548"
             {
             "SourcePath" = "8:..\\Cybertivity.CacheLib\\bin\\Release\\Cybertivity.CacheLib.chm"
             "TargetName" = "8:Cybertivity.CacheLib.chm"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_282DA7951BEE4F7192EE661BD840355D"
-            {
-            "SourcePath" = "8:..\\Cybertivity.DataLib\\bin\\Release\\Cybertivity.Data.HxS"
-            "TargetName" = "8:Cybertivity.Data.HxS"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_38E190DFB28749468803AB5057B80204"
-            {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish\\bin\\Release\\Cybertivity.TunaFish.HxS"
-            "TargetName" = "8:Cybertivity.TunaFish.HxS"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
             "Condition" = "8:"
@@ -396,10 +286,10 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_63E51416D52D4B9CB4F719E9DB58AF80"
+            "{A582A373-4685-4296-BEFE-614B80A702C3}:_5B5BAA36C7E045BFBAFA85C67301E0CD"
             {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish.Common\\bin\\Release\\Cybertivity.TunaFish.Common.chm"
-            "TargetName" = "8:Cybertivity.TunaFish.Common.chm"
+            "SourcePath" = "8:..\\OutputPrototype\\EXAMPLE.App.config"
+            "TargetName" = "8:EXAMPLE.App.config"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
             "Condition" = "8:"
@@ -414,6 +304,37 @@
             "Register" = "3:1"
             "Exclude" = "11:FALSE"
             "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_5F6A2FC52C18A2FE03C2CF2770E3BB15"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.DAL.Generator.Project, Version=1.1.1628.25502, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+                "ScatterAssemblies"
+                {
+                    "_5F6A2FC52C18A2FE03C2CF2770E3BB15"
+                    {
+                    "Name" = "8:Cybertivity.DAL.Generator.Project.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:Cybertivity.DAL.Generator.Project.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_DADAF73CA2784F1F92151EBF4688A560"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
             "{A582A373-4685-4296-BEFE-614B80A702C3}:_672A152137BC4219BF5A3709DD89319F"
@@ -436,42 +357,11 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_69420A6B4BCC41524E4B76AFD4AA179E"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Project, Version=1.0.1499.22349, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
-                "ScatterAssemblies"
-                {
-                    "_69420A6B4BCC41524E4B76AFD4AA179E"
-                    {
-                    "Name" = "8:Cybertivity.TunaFish.Project.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:Cybertivity.TunaFish.Project.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_DADAF73CA2784F1F92151EBF4688A560"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_6C07D3AD0CEAC0381651AD680334B55B"
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.0.25732, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.0.24300, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_6C07D3AD0CEAC0381651AD680334B55B"
@@ -498,11 +388,31 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
+            "{A582A373-4685-4296-BEFE-614B80A702C3}:_6E7B2AA3BD574C90B665F1A9D0D03850"
+            {
+            "SourcePath" = "8:..\\DevelopersGuide.html"
+            "TargetName" = "8:DevelopersGuide.html"
+            "Tag" = "8:"
+            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
             "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_71557062D5E74736AD44D4A1DFD4A560"
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.24478, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.24271, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_71557062D5E74736AD44D4A1DFD4A560"
@@ -564,7 +474,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.0.1621.25721, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.0.1630.24278, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_73B568162805C32B5645FD9D7AF485F0"
@@ -591,10 +501,10 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_BFC7F438FD244048BDB7DE2776D647FD"
+            "{A582A373-4685-4296-BEFE-614B80A702C3}:_A7B3ED800BBF437C8F7312ED8C73104E"
             {
-            "SourcePath" = "8:..\\Cybertivity.Remote.InterfaceLib\\bin\\Release\\Cybertivity.Remote.InterfaceLib.chm"
-            "TargetName" = "8:Cybertivity.Remote.InterfaceLib.chm"
+            "SourcePath" = "8:..\\DALOverview.html"
+            "TargetName" = "8:DALOverview.html"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
             "Condition" = "8:"
@@ -611,10 +521,10 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_C4C3701A52FB44329FA8DE9B88924295"
+            "{A582A373-4685-4296-BEFE-614B80A702C3}:_BFC7F438FD244048BDB7DE2776D647FD"
             {
-            "SourcePath" = "8:..\\Cybertivity.DataLib\\bin\\Release\\Cybertivity.Data.chm"
-            "TargetName" = "8:Cybertivity.Data.chm"
+            "SourcePath" = "8:..\\Cybertivity.Remote.InterfaceLib\\bin\\Release\\Cybertivity.Remote.InterfaceLib.chm"
+            "TargetName" = "8:Cybertivity.Remote.InterfaceLib.chm"
             "Tag" = "8:"
             "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
             "Condition" = "8:"
@@ -698,6 +608,17 @@
                             "Property" = "8:_290814F6C58846358502D2E3B8849E1D"
                                 "Folders"
                                 {
+                                    "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_2E32CC11D5E34C14B7A022BC0ADD7204"
+                                    {
+                                    "Name" = "8:Docs"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "Condition" = "8:"
+                                    "Transitive" = "11:FALSE"
+                                    "Property" = "8:_71E1A51A8A50435EBF457505BF7A0B43"
+                                        "Folders"
+                                        {
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -845,6 +766,34 @@
         }
         "Shortcut"
         {
+            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_02074DCD35EC471B8311F934907D9F2A"
+            {
+            "Name" = "8:EXAMPLE.App.config"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_5B5BAA36C7E045BFBAFA85C67301E0CD"
+            "Folder" = "8:_2E32CC11D5E34C14B7A022BC0ADD7204"
+            "WorkingFolder" = "8:_1A7B2D5221054FAC971902001757F2BF"
+            "Icon" = "8:"
+            "Feature" = "8:"
+            }
+            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_29B0F3D28B9D41B18CDEED3FFA334835"
+            {
+            "Name" = "8:Cybertivity.CacheLib"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_1B8147708F03490B9595F510A4A40548"
+            "Folder" = "8:_2E32CC11D5E34C14B7A022BC0ADD7204"
+            "WorkingFolder" = "8:_1A7B2D5221054FAC971902001757F2BF"
+            "Icon" = "8:"
+            "Feature" = "8:"
+            }
             "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_4DB982E7A1AE45EC9B71F9BBBD15C3ED"
             {
             "Name" = "8:DAL Generator"
@@ -856,6 +805,48 @@
             "Target" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
             "Folder" = "8:_893EC58D13514A0A9ADEB983EE17592B"
             "WorkingFolder" = "8:_DADAF73CA2784F1F92151EBF4688A560"
+            "Icon" = "8:"
+            "Feature" = "8:"
+            }
+            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_7BF368AA756543F48DA47E7D17E04722"
+            {
+            "Name" = "8:Cybertivity.Remote.InterfaceLib"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_BFC7F438FD244048BDB7DE2776D647FD"
+            "Folder" = "8:_2E32CC11D5E34C14B7A022BC0ADD7204"
+            "WorkingFolder" = "8:_1A7B2D5221054FAC971902001757F2BF"
+            "Icon" = "8:"
+            "Feature" = "8:"
+            }
+            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_93471E8A88BA43AE9F796C45A83D967B"
+            {
+            "Name" = "8:DAL Overview"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_A7B3ED800BBF437C8F7312ED8C73104E"
+            "Folder" = "8:_2E32CC11D5E34C14B7A022BC0ADD7204"
+            "WorkingFolder" = "8:_1A7B2D5221054FAC971902001757F2BF"
+            "Icon" = "8:"
+            "Feature" = "8:"
+            }
+            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_BF8B6EDE50284B9393FDC6FE2D17DC52"
+            {
+            "Name" = "8:Developers Guide"
+            "Arguments" = "8:"
+            "Description" = "8:"
+            "ShowCmd" = "3:1"
+            "IconIndex" = "3:0"
+            "Transitive" = "11:FALSE"
+            "Target" = "8:_6E7B2AA3BD574C90B665F1A9D0D03850"
+            "Folder" = "8:_2E32CC11D5E34C14B7A022BC0ADD7204"
+            "WorkingFolder" = "8:_1A7B2D5221054FAC971902001757F2BF"
             "Icon" = "8:"
             "Feature" = "8:"
             }
@@ -1242,7 +1233,7 @@
         }
         "MergeModule"
         {
-            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_C0AC39EC45084D06896BE5A87E6A8ADB"
+            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_EBAB5F5DC87044E2996EF16353275362"
             {
             "UseDynamicProperties" = "11:TRUE"
             "IsDependency" = "11:TRUE"
@@ -1282,34 +1273,6 @@
             "OutputConfiguration" = "8:Release"
             "OutputGroupCanonicalName" = "8:LocalizedResourceDlls"
             "OutputProjectGuid" = "8:{57FA38DC-3F83-4A00-8EC3-C02FC178B2FF}"
-            "ShowKeyOutput" = "11:TRUE"
-                "ExcludeFilters"
-                {
-                }
-            }
-            "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_20EE2348A21E455891307232E8B45DDE"
-            {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish\\Cybertivity.TunaFish.xml"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            "ProjectOutputGroupRegister" = "3:1"
-            "OutputConfiguration" = "8:"
-            "OutputGroupCanonicalName" = "8:Documentation"
-            "OutputProjectGuid" = "8:{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}"
             "ShowKeyOutput" = "11:TRUE"
                 "ExcludeFilters"
                 {
@@ -1401,7 +1364,7 @@
             }
             "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_36E4591735FB433AAF4FF8DB37935C4E"
             {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish\\obj\\Release\\Cybertivity.TunaFish.exe"
+            "SourcePath" = "8:..\\Cybertivity.TunaFish\\obj\\Release\\Cybertivity.DAL.Generator.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_DADAF73CA2784F1F92151EBF4688A560"
@@ -1511,34 +1474,6 @@
                 {
                 }
             }
-            "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_C298C32E030841B3B82F45C6535F1A8B"
-            {
-            "SourcePath" = "8:..\\Cybertivity.DataLib\\Cybertivity.Data.xml"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            "ProjectOutputGroupRegister" = "3:1"
-            "OutputConfiguration" = "8:Release"
-            "OutputGroupCanonicalName" = "8:Documentation"
-            "OutputProjectGuid" = "8:{B8F7989F-4358-4A00-A170-494799F1924A}"
-            "ShowKeyOutput" = "11:TRUE"
-                "ExcludeFilters"
-                {
-                }
-            }
             "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_C41510789278489EA76AA73A1BCF323E"
             {
             "SourcePath" = "8:"
@@ -1589,34 +1524,6 @@
             "ProjectOutputGroupRegister" = "3:1"
             "OutputConfiguration" = "8:Release"
             "OutputGroupCanonicalName" = "8:LocalizedResourceDlls"
-            "OutputProjectGuid" = "8:{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
-            "ShowKeyOutput" = "11:TRUE"
-                "ExcludeFilters"
-                {
-                }
-            }
-            "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_D286DABFF0744CB1A2D68010812D32FB"
-            {
-            "SourcePath" = "8:..\\Cybertivity.TunaFish.Common\\Cybertivity.TunaFish.Common.xml"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_1A7B2D5221054FAC971902001757F2BF"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            "ProjectOutputGroupRegister" = "3:1"
-            "OutputConfiguration" = "8:Release"
-            "OutputGroupCanonicalName" = "8:Documentation"
             "OutputProjectGuid" = "8:{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
             "ShowKeyOutput" = "11:TRUE"
                 "ExcludeFilters"
