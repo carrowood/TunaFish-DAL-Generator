@@ -431,11 +431,13 @@ namespace Cybertivity.CacheLib {
 		/// To be called when an application exits.  This should remove any categories/counters that need to be removed.
 		/// </summary>
 		public static void CleanUpCategories(){
-			for(int i=0; i<_names.Count; i++){  //for each name
-				string name = (string) _names[i];
-				DeleteCategory(_category + ":" +  name);
+			if(_names!=null){
+				for(int i=0; i<_names.Count; i++){  //for each name
+					string name = (string) _names[i];
+					DeleteCategory(_category + ":" +  name);
+				}
 			}
-
+		
 			if ( PerformanceCounterCategory.Exists(_category) ){
 				DeleteCategory(_category);
 			}
