@@ -1,5 +1,5 @@
 Microsoft Visual Studio Solution File, Format Version 8.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.TunaFish", "Cybertivity.TunaFish\Cybertivity.TunaFish.csproj", "{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.DAL.Generator", "Cybertivity.TunaFish\Cybertivity.DAL.Generator.csproj", "{F3A173F1-99FA-4E9A-B6E1-F6A062AB3B5B}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.Data", "Cyberti
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.TunaFish.Common", "Cybertivity.TunaFish.Common\Cybertivity.TunaFish.Common.csproj", "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.DAL.Generator.Common", "Cybertivity.TunaFish.Common\Cybertivity.DAL.Generator.Common.csproj", "{C9BF1ABF-D178-4BFC-8F5A-FC203ED57520}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
@@ -55,54 +55,54 @@ Global
 		SccProvider0 = MSSCCI:Microsoft\u0020Visual\u0020SourceSafe
 		CanCheckoutShared = false
 		SolutionUniqueID = {7C02D5B2-1A0F-4F84-BCB1-A06B8F76BB7C}
-		SccProjectUniqueName1 = Cybertivity.TunaFish\\Cybertivity.TunaFish.csproj
-		SccProjectName1 = \u0022$/DotNet/TunaFish/Cybertivity.TunaFish\u0022,\u0020QWKAAAAA
-		SccLocalPath1 = Cybertivity.TunaFish
+		SccProjectUniqueName1 = Cybertivity.DataLib\\Cybertivity.Data.csproj
+		SccProjectName1 = \u0022$/DotNet/TunaFish/Cybertivity.DataLib\u0022,\u0020QVKAAAAA
+		SccLocalPath1 = Cybertivity.DataLib
 		CanCheckoutShared = false
-		SccProjectUniqueName2 = Cybertivity.DataLib\\Cybertivity.Data.csproj
-		SccProjectName2 = \u0022$/DotNet/TunaFish/Cybertivity.DataLib\u0022,\u0020QVKAAAAA
-		SccLocalPath2 = Cybertivity.DataLib
+		SccProjectUniqueName2 = Cybertivity.CacheLib\\Cybertivity.CacheLib.csproj
+		SccLocalPath2 = .
 		CanCheckoutShared = false
-		SccProjectUniqueName3 = Cybertivity.TunaFish.Common\\Cybertivity.TunaFish.Common.csproj
+		SccProjectFilePathRelativizedFromConnection2 = Cybertivity.CacheLib\\
+		SccProjectUniqueName3 = Cybertivity.CacheLib.Test\\Cybertivity.CacheLib.Test.csproj
 		SccLocalPath3 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection3 = Cybertivity.TunaFish.Common\\
-		SccProjectUniqueName4 = Cybertivity.CacheLib\\Cybertivity.CacheLib.csproj
+		SccProjectFilePathRelativizedFromConnection3 = Cybertivity.CacheLib.Test\\
+		SccProjectUniqueName4 = OutputPrototype\\OutputPrototype.csproj
 		SccLocalPath4 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection4 = Cybertivity.CacheLib\\
-		SccProjectUniqueName5 = Cybertivity.CacheLib.Test\\Cybertivity.CacheLib.Test.csproj
+		SccProjectFilePathRelativizedFromConnection4 = OutputPrototype\\
+		SccProjectUniqueName5 = OutputPrototypeTest\\OutputPrototypeTest.csproj
 		SccLocalPath5 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection5 = Cybertivity.CacheLib.Test\\
-		SccProjectUniqueName6 = OutputPrototype\\OutputPrototype.csproj
+		SccProjectFilePathRelativizedFromConnection5 = OutputPrototypeTest\\
+		SccProjectUniqueName6 = DataLayerGenerationUtility\\DataLayerGenerationUtility.vdproj
 		SccLocalPath6 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection6 = OutputPrototype\\
-		SccProjectUniqueName7 = OutputPrototypeTest\\OutputPrototypeTest.csproj
-		SccLocalPath7 = .
+		SccProjectFilePathRelativizedFromConnection6 = DataLayerGenerationUtility\\
+		SccProjectUniqueName7 = ConsoleApplication1\\TestConsoleApp.csproj
+		SccProjectName7 = \u0022$/DotNet/TunaFish/ConsoleApplication1\u0022,\u0020GALAAAAA
+		SccLocalPath7 = ConsoleApplication1
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection7 = OutputPrototypeTest\\
-		SccProjectUniqueName8 = DataLayerGenerationUtility\\DataLayerGenerationUtility.vdproj
+		SccProjectUniqueName8 = Cybertivity.Remote.InterfaceLib\\Cybertivity.Remote.InterfaceLib.csproj
 		SccLocalPath8 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection8 = DataLayerGenerationUtility\\
-		SccProjectUniqueName9 = ConsoleApplication1\\TestConsoleApp.csproj
-		SccProjectName9 = \u0022$/DotNet/TunaFish/ConsoleApplication1\u0022,\u0020GALAAAAA
-		SccLocalPath9 = ConsoleApplication1
+		SccProjectFilePathRelativizedFromConnection8 = Cybertivity.Remote.InterfaceLib\\
+		SccProjectUniqueName9 = Cybertivity.Remote.Server\\Cybertivity.Remote.Server.csproj
+		SccLocalPath9 = .
 		CanCheckoutShared = false
-		SccProjectUniqueName10 = Cybertivity.Remote.InterfaceLib\\Cybertivity.Remote.InterfaceLib.csproj
+		SccProjectFilePathRelativizedFromConnection9 = Cybertivity.Remote.Server\\
+		SccProjectUniqueName10 = SetupRemoteServer\\SetupRemoteServer.vdproj
 		SccLocalPath10 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection10 = Cybertivity.Remote.InterfaceLib\\
-		SccProjectUniqueName11 = Cybertivity.Remote.Server\\Cybertivity.Remote.Server.csproj
-		SccLocalPath11 = .
+		SccProjectFilePathRelativizedFromConnection10 = SetupRemoteServer\\
+		SccProjectUniqueName11 = Cybertivity.TunaFish\\Cybertivity.DAL.Generator.csproj
+		SccProjectName11 = \u0022$/DotNet/TunaFish/Cybertivity.TunaFish\u0022,\u0020QWKAAAAA
+		SccLocalPath11 = Cybertivity.TunaFish
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection11 = Cybertivity.Remote.Server\\
-		SccProjectUniqueName12 = SetupRemoteServer\\SetupRemoteServer.vdproj
+		SccProjectUniqueName12 = Cybertivity.TunaFish.Common\\Cybertivity.DAL.Generator.Common.csproj
 		SccLocalPath12 = .
 		CanCheckoutShared = false
-		SccProjectFilePathRelativizedFromConnection12 = SetupRemoteServer\\
+		SccProjectFilePathRelativizedFromConnection12 = Cybertivity.TunaFish.Common\\
 	EndGlobalSection
 	GlobalSection(SolutionConfiguration) = preSolution
 		Debug = Debug
@@ -156,7 +156,7 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionItems) = postSolution
 		ChangeLog.txt = ChangeLog.txt
-		Cybertivity.TunaFish.snk = Cybertivity.TunaFish.snk
+		Cybertivity.DAL.snk = Cybertivity.DAL.snk
 		DevelopersGuide.html = DevelopersGuide.html
 		FAQ.txt = FAQ.txt
 		Remoting_tips.txt = Remoting_tips.txt
