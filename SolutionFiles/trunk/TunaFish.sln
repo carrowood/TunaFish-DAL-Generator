@@ -99,6 +99,7 @@ Global
 		{E6232D10-110E-443A-B010-BB8B163A149B}.Release.Build.0 = Release|.NET
 	EndGlobalSection
 	GlobalSection(SolutionItems) = postSolution
+		Cybertivity.TunaFish.snk = Cybertivity.TunaFish.snk
 		todo.txt = todo.txt
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
