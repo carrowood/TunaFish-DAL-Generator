@@ -1,8 +1,14 @@
-
+- In the base class, I was not creating a "IsNullxxx" for char, varchar, etc, 
+because you should be able to tell if a string is null without this method. 
+Unfortunately this confused people.  I decided to leave it in for strings to 
+be consistent.
+- Now checks for SQL2k isRowGUID property and doesn't try to update/insert that 
+col; before this, updating a column with the IsEowGuid SQL2k property set would
+fail IF the server had replication enabled.
 - Tests no longer try to set computed columns
 - Fixed error on "save as" where file path might be blank
-- You can now get yes/no/cancel on app shutdown if changes are dirty
-- opening a saved file now sets chkAll* checkboxes appropriately.
+- You now get yes/no/cancel on app shutdown if changes are dirty
+- opening a saved file now sets chkAll* checkboxes more appropriately.
 
 Version: 0.3.1501.14440              Date: 02-10-2004
 - Computed columns are now read only.
