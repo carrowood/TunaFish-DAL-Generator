@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Diagnostics;
 using Cybertivity.CacheLib;
@@ -12,12 +13,16 @@ namespace ConsoleApplication1
 	/// </summary>
 	class Class1
 	{
+		private static ConfigFileWatcher _configWatcher = ConfigFileWatcher.GetInstance();
+
 		/// <summary>
 		/// The main entry point for the application.
 		/// </summary>
 		[STAThread]
 		static void Main(string[] args) {
 			try{
+				SetupFileWatcher();
+
 				//if ( PerformanceCounterCategory.Exists("ConsoleApplication1") ){
 					//PerformanceCounterCategory.Delete("ConsoleApplication1");
 				//}				
@@ -40,11 +45,11 @@ namespace ConsoleApplication1
 				
 				//DataLayer.InitCacheMetrics(true);
 
-				CacheConfiguration.EnableUserCacheConfiguration = true;
-				Address.CacheEnabled = true;
-				Address.MaxLifeOfUnusedCachedObjects = 10; 
-				Address.MaxItemsCached = 10;
-				Address.UsePopularCaching = false;
+				CacheConfig.EnableUserCacheConfiguration = true;
+//				Address.CacheConfiguration.Enabled = true;
+//				Address.CacheConfiguration.MaxLife = 10; 
+//				Address.CacheConfiguration.MaxItems = 10;
+//				Address.CacheConfiguration.UsePopularCaching = false;
 /*
 				Bankruptcy.CacheEnabled = true;
 				Bankruptcy.MaxLifeOfUnusedCachedObjects = 10; 
@@ -63,7 +68,7 @@ namespace ConsoleApplication1
 				bool x = Address.QueryCache(98765432);
 
 				DateTime start = DateTime.Now;
-				for(int i=0;i<500;i++){
+				for(int i=0;i<50000;i++){
 
 					Address add2 = _dl.Address();
 					PopulateMembers(add2,DateTime.Now.Second);
@@ -76,11 +81,11 @@ namespace ConsoleApplication1
 
 					//Console.WriteLine("Seconds: "+ DateTime.Now.Second + " Iteration: " + i);
 
-					if(DateTime.Now.Second==30) Address.MaxItemsCached = 5;
+					if(DateTime.Now.Second==30) Address.CacheConfiguration.MaxItems = 5;
 
 					//test to see if counters reset when category is dropped/added
 					
-					if(DateTime.Now.Second>30){
+					if(DateTime.Now.Second>30){/*
 						Bankruptcy b = _dl.Bankruptcy();
 						PopulateMembers(b,1);
 						success = b.Commit();
@@ -91,7 +96,7 @@ namespace ConsoleApplication1
 						Bankruptcy b6 = _dl.Bankruptcy(b.BkrptcyId);
 
 						Bankruptcy.QueryCache(b.BkrptcyId);
-						Bankruptcy.QueryCache(b.BkrptcyId);
+						Bankruptcy.QueryCache(b.BkrptcyId);*/
 					}
 
 					Address.QueryCache(add1.AddressId);
@@ -180,7 +185,7 @@ namespace ConsoleApplication1
 			add1.Wkstate = intString;
 			add1.Zip = intString;
 		}
-
+/*
 		private static void PopulateMembers( Teletrack.Common.DataLayer.DBObjects.Bankruptcy  c1, int i){
 			string intString = Convert.ToString(i);
 			//c1.StatusDate = DateTime.Now;
@@ -200,8 +205,16 @@ namespace ConsoleApplication1
 			//c1.Status = intString;
 
 		}
+*/
+		private static void SetupFileWatcher(){
+			_configWatcher.Changed += new FileSystemEventHandler(OnChanged);
+		}
 
 
+		private static void OnChanged(object source, FileSystemEventArgs e) {
+			// Specify what is done when a file is changed
+			Debug.WriteLine("CacheConfig.OnChanged: Config file has changed; Reloading...");
+		}
 	}
 
 	public class MockCachedObject : ICachedObject{
@@ -218,13 +231,6 @@ namespace ConsoleApplication1
 		}
 
 		#region ICachedObject Impl
-		/// <summary>
-		/// Returns "Teletrack.Common.DataLayer.BaseClasses.AddressData"
-		/// </summary>
-		/// <returns></returns>
-		public string GetCacheObjectType(){
-			return this.GetType().ToString();
-		}
 
 		/// <summary>
 		/// Returns the name of the class for whom it is storing config information
