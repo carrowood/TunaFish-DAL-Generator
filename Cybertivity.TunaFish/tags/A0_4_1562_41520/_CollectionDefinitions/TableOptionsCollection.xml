@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<typeSafeCollections>
+	<typeSafeCollection>
+		<templateKind>SortedList</templateKind>
+		<keyType>string</keyType>
+		<itemType>TableOptions</itemType>
+		<collectionName>TableOptionsCollection</collectionName>
+		<collectionNamespace>Cybertivity.TunaFish</collectionNamespace>
+	</typeSafeCollection>
+</typeSafeCollections>
