@@ -1203,14 +1203,6 @@ namespace Cybertivity.TunaFish.CodeGen
 			BuildInnerClassProperties();
 
 			_sb.Append("			#region ICachedObject Impl\r\n");
-			_sb.Append("			/// <summary>\r\n");
-			_sb.Append("			/// Returns \"" + _nameSpace + ".BaseClasses." + _dataClassName + "\"\r\n");
-			_sb.Append("			/// </summary>\r\n");
-			_sb.Append("			/// <returns></returns>\r\n");
-			_sb.Append("			public string GetCacheObjectType(){\r\n");
-			_sb.Append("				return this.GetType().Name.Substring(0,this.GetType().Name.Length-4);\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("\r\n");
 			
 			BuildGetCacheKeyMethod();
 
