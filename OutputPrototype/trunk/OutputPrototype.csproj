@@ -122,12 +122,32 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "DBObjects\Bankruptcy.cs"
+                    RelPath = "DBObjects\AppLog.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "DBObjects\BankruptcyCollection.cs"
+                    RelPath = "DBObjects\AppLogCollection.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\CdsInquiry.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\CdsInquiryCollection.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\CountryLocation.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\CountryLocationCollection.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
@@ -137,7 +157,17 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "DBObjects\BaseClasses\BankruptcyBase.cs"
+                    RelPath = "DBObjects\BaseClasses\AppLogBase.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\BaseClasses\CdsInquiryBase.cs"
+                    SubType = "Code"
+                    BuildAction = "Compile"
+                />
+                <File
+                    RelPath = "DBObjects\BaseClasses\CountryLocationBase.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
