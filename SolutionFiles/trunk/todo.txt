@@ -3,12 +3,16 @@ to do
 - remove dboject cache from tt
 - enable machine metrics, disableAllMetrics, etc
 - make test generation optional
+- SQL: Create a create test-db script, only columns, for testing.
+- CREATE a test db script and make prototype use it.  (ie, a table w 1 pk, 
+  no pk, uk-only, 2col-pk, 3colpk, 3colpk-w-comp-col, etc)
 
 
 TunaFish / Output
 -- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
 -- do not include SET properties for computed columns in DataClass or Base
 -- Finish the test classes
+-- Respect _useCaching in the base writeer
 
 
 NOTES:
