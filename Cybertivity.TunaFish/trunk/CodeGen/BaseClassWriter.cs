@@ -241,7 +241,7 @@ namespace Cybertivity.TunaFish.CodeGen
 								tmpCounter = 0;
 								while(enumPrimaryKeyColumns.MoveNext()){
 									IDBColumnInfo c = (IDBColumnInfo) enumPrimaryKeyColumns.Value;
-									if(tmpCounter>0) _sb.Append(" + ");
+									if(tmpCounter>0) _sb.Append(", ");
 									_sb.Append("l"+StringUtils.DBTableNameToTitleCase(c.Name));
 									tmpCounter++;
 								}
@@ -814,13 +814,17 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		protected internal SqlConnection _conn = null;\r\n");
 			_sb.Append("		private " + _dataClassName + " _data = new " + _dataClassName + "();\r\n");
-			_sb.Append("		private static CacheManager _cacheManager = CacheManager.GetInstance();\r\n");
-			_sb.Append("		private static CacheConfiguration _cacheProps = null;\r\n");
-			_sb.Append("		private static bool _cacheInitialized = false;\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("		private static CacheManager _cacheManager = CacheManager.GetInstance();\r\n");
+				_sb.Append("		private static CacheConfiguration _cacheProps = null;\r\n");
+				_sb.Append("		private static bool _cacheInitialized = false;\r\n");
+			}
 			_sb.Append("		private bool _bIsPersistable = true;  //can de saved to db;\r\n");
 			_sb.Append("		private bool _bPopulatedFromDB = false;\r\n");
-			_sb.Append("		//the next var is used to get the correct cache from the cache manager in static methods\r\n");
-			_sb.Append("		private static "+_dataClassName+" _cacheType = new "+_dataClassName+"();\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("		//the next var is used to get the correct cache from the cache manager in static methods\r\n");
+				_sb.Append("		private static "+_dataClassName+" _cacheType = new "+_dataClassName+"();\r\n");
+			}
 			_sb.Append("		#endregion Local Members\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Constructors\r\n");
@@ -828,7 +832,9 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		/// Creates a " + _baseClassName + " object to use without a database\r\n");
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		protected " + _baseClassName + "() {\r\n");
-			_sb.Append("			InitCacheConfiguration();\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("			InitCacheConfiguration();\r\n");
+			}
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		/// <summary>\r\n");
@@ -836,7 +842,9 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		protected " + _baseClassName + "(SqlConnection Connection) {\r\n");
 			_sb.Append("			this._conn = Connection;\r\n");
-			_sb.Append("			InitCacheConfiguration();\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("			InitCacheConfiguration();\r\n");
+			}
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#endregion Constructors\r\n");
@@ -847,24 +855,26 @@ namespace Cybertivity.TunaFish.CodeGen
 
 			BuildGetByMethods();
 
-			_sb.Append("\r\n");
-			_sb.Append("		private static void InitCacheConfiguration(){\r\n");
-			_sb.Append("			if( ! _cacheInitialized ){\r\n");
-			_sb.Append("				_cacheProps = CacheConfiguration.GetInstance(\"" + _tableOptions.ClassName + "\");\r\n");
-			_sb.Append("				SetCacheConfiguration();\r\n");
-			_sb.Append("				_cacheInitialized = true;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		private static void SetCacheConfiguration(){\r\n");
-			_sb.Append("			if(_cacheProps !=null){\r\n");
-			_sb.Append("				_cacheManager.SetEnabled(_cacheType,_cacheProps.Enabled);\r\n");
-			_sb.Append("				_cacheManager.SetUsePopularCaching(_cacheType,_cacheProps.UsePopularCaching);\r\n");
-			_sb.Append("				_cacheManager.SetMaxItems(_cacheType,_cacheProps.MaxItems);\r\n");
-			_sb.Append("				_cacheManager.SetUnusedThreshold(_cacheType,_cacheProps.UnusedThreshold);\r\n");
-			_sb.Append("				_cacheManager.SetMaxLife(_cacheType,_cacheProps.MaxLife);\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("\r\n");
+				_sb.Append("		private static void InitCacheConfiguration(){\r\n");
+				_sb.Append("			if( ! _cacheInitialized ){\r\n");
+				_sb.Append("				_cacheProps = CacheConfiguration.GetInstance(\"" + _tableOptions.ClassName + "\");\r\n");
+				_sb.Append("				SetCacheConfiguration();\r\n");
+				_sb.Append("				_cacheInitialized = true;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		private static void SetCacheConfiguration(){\r\n");
+				_sb.Append("			if(_cacheProps !=null){\r\n");
+				_sb.Append("				_cacheManager.SetEnabled(_cacheType,_cacheProps.Enabled);\r\n");
+				_sb.Append("				_cacheManager.SetUsePopularCaching(_cacheType,_cacheProps.UsePopularCaching);\r\n");
+				_sb.Append("				_cacheManager.SetMaxItems(_cacheType,_cacheProps.MaxItems);\r\n");
+				_sb.Append("				_cacheManager.SetUnusedThreshold(_cacheType,_cacheProps.UnusedThreshold);\r\n");
+				_sb.Append("				_cacheManager.SetMaxLife(_cacheType,_cacheProps.MaxLife);\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+			}
 
 
 			BuildSetNullMethods();
@@ -897,13 +907,15 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("				this._data = new " + _dataClassName + "();\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Empties the cache of all objects.  No counters are reset.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static void FlushCache(){\r\n");
-			_sb.Append("			_cacheManager.FlushCache(_cacheType,false,false);\r\n");
-			_sb.Append("		}\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Empties the cache of all objects.  No counters are reset.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static void FlushCache(){\r\n");
+				_sb.Append("			_cacheManager.FlushCache(_cacheType,false,false);\r\n");
+				_sb.Append("		}\r\n");
+			}
 
 
 
@@ -926,7 +938,11 @@ namespace Cybertivity.TunaFish.CodeGen
 				int tmpCounter = 0;
 				while(enumPKColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-					if(tmpCounter>0) _sb.Append(", ");
+					if(tmpCounter==1){
+						_sb.Append(", ");
+					}else if(tmpCounter>1){
+						_sb.Append("+ ");
+					}
 					_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
 						" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
 					tmpCounter++;
@@ -938,7 +954,7 @@ namespace Cybertivity.TunaFish.CodeGen
 				tmpCounter = 0;
 				while(enumPKColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-					if(tmpCounter>0) _sb.Append(", ");
+					if(tmpCounter>0) _sb.Append("+ ");
 					_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
 					tmpCounter++;
 				}
@@ -967,7 +983,11 @@ namespace Cybertivity.TunaFish.CodeGen
 				tmpCounter = 0;
 				while(enumPKColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-					if(tmpCounter>0) _sb.Append(", ");
+					if(tmpCounter==1){
+						_sb.Append(", ");
+					}else if(tmpCounter>1){
+						_sb.Append("+ ");
+					}
 					_sb.Append(CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name) +
 						" l" + StringUtils.DBTableNameToTitleCase(c.Name) );
 					tmpCounter++;
@@ -980,7 +1000,7 @@ namespace Cybertivity.TunaFish.CodeGen
 				tmpCounter = 0;
 				while(enumPKColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumPKColumns.Value;
-					if(tmpCounter>0) _sb.Append(", ");
+					if(tmpCounter>0) _sb.Append("+ ");
 					_sb.Append(" Convert.ToString(l" + StringUtils.DBTableNameToTitleCase(c.Name) + ")" );
 					tmpCounter++;
 				}
@@ -1010,114 +1030,116 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("			}\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Gets or sets a value determinig if caching is enabled for this class.  This can be overridden by the user\r\n");
-			_sb.Append("		/// if CacheConfiguration.EnableUserConfiguration is true.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static bool CacheEnabled{\r\n");
-			//maybe here i need to return false if there is no primary or unique keys
-			_sb.Append("			get { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				return _cacheProps.Enabled;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("			set { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				_cacheProps.Enabled = value;\r\n");
-			_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
-			_sb.Append("				SetCacheConfiguration();\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Gets or sets a value limiting the number of objects in the cache for this class.  \r\n");
-			_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static int MaxItemsCached{\r\n");
-			_sb.Append("			get { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				return _cacheProps.MaxItems;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("			set { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				_cacheProps.MaxItems = value;\r\n");
-			_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
-			_sb.Append("				SetCacheConfiguration();\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Gets or sets a value limiting the number of minutes a instance of this class can\r\n");
-			_sb.Append("		/// remain in the cache.  \r\n");
-			_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static int MaxLifeOfCachedObjects{\r\n");
-			_sb.Append("			get { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				return _cacheProps.MaxLife;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("			set { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				_cacheProps.MaxLife = value;\r\n");
-			_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
-			_sb.Append("				SetCacheConfiguration();\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Gets or sets a value limiting the number of minutes a instance of this class can\r\n");
-			_sb.Append("		/// remain in the cache WITHOUT any cache hits.  \r\n");
-			_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static int MaxLifeOfUnusedCachedObjects{\r\n");
-			_sb.Append("			get { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				return _cacheProps.UnusedThreshold;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("			set { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				_cacheProps.UnusedThreshold = value;\r\n");
-			_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
-			_sb.Append("				SetCacheConfiguration();\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Gets or sets a value defining whether or not popularity (the number of queries on\r\n");
-			_sb.Append("		/// an object) should be a factor in determing what is cached.\r\n");
-			_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static bool UsePopularCaching{\r\n");
-			_sb.Append("			get { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				return _cacheProps.UsePopularCaching;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("			set { \r\n");
-			_sb.Append("				InitCacheConfiguration();\r\n");
-			_sb.Append("				_cacheProps.UsePopularCaching = value;\r\n");
-			_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
-			_sb.Append("				SetCacheConfiguration();\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Gets the Cacheobject to view metrics\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		public static CacheMetrics CacheMetrics{\r\n");
-			_sb.Append("			get { \r\n");
-			_sb.Append("				return _cacheManager.GetMetrics(_cacheType);\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
-			_sb.Append("		/// <summary>\r\n");
-			_sb.Append("		/// Indicates if this is a database object or a stand alone object\r\n");
-			_sb.Append("		/// </summary>\r\n");
-			_sb.Append("		protected bool Persistable{\r\n");
-			_sb.Append("			get { \r\n");
-			_sb.Append("				return _bIsPersistable;\r\n");
-			_sb.Append("			}\r\n");
-			_sb.Append("		}\r\n");
-			_sb.Append("\r\n");
+			if(_primaryKey!=null){
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Gets or sets a value determining if caching is enabled for this class.  This can be overridden by the user\r\n");
+				_sb.Append("		/// if CacheConfiguration.EnableUserConfiguration is true.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static bool CacheEnabled{\r\n");
+				//maybe here i need to return false if there is no primary or unique keys
+				_sb.Append("			get { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				return _cacheProps.Enabled;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			set { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				_cacheProps.Enabled = value;\r\n");
+				_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
+				_sb.Append("				SetCacheConfiguration();\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Gets or sets a value limiting the number of objects in the cache for this class.  \r\n");
+				_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static int MaxItemsCached{\r\n");
+				_sb.Append("			get { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				return _cacheProps.MaxItems;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			set { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				_cacheProps.MaxItems = value;\r\n");
+				_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
+				_sb.Append("				SetCacheConfiguration();\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Gets or sets a value limiting the number of minutes a instance of this class can\r\n");
+				_sb.Append("		/// remain in the cache.  \r\n");
+				_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static int MaxLifeOfCachedObjects{\r\n");
+				_sb.Append("			get { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				return _cacheProps.MaxLife;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			set { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				_cacheProps.MaxLife = value;\r\n");
+				_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
+				_sb.Append("				SetCacheConfiguration();\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Gets or sets a value limiting the number of minutes a instance of this class can\r\n");
+				_sb.Append("		/// remain in the cache WITHOUT any cache hits.  \r\n");
+				_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static int MaxLifeOfUnusedCachedObjects{\r\n");
+				_sb.Append("			get { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				return _cacheProps.UnusedThreshold;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			set { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				_cacheProps.UnusedThreshold = value;\r\n");
+				_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
+				_sb.Append("				SetCacheConfiguration();\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Gets or sets a value defining whether or not popularity (the number of queries on\r\n");
+				_sb.Append("		/// an object) should be a factor in determing what is cached.\r\n");
+				_sb.Append("		/// This can be overridden by the user if CacheConfiguration.EnableUserConfiguration is true.\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static bool UsePopularCaching{\r\n");
+				_sb.Append("			get { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				return _cacheProps.UsePopularCaching;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("			set { \r\n");
+				_sb.Append("				InitCacheConfiguration();\r\n");
+				_sb.Append("				_cacheProps.UsePopularCaching = value;\r\n");
+				_sb.Append("				//make sure and reset the cache properties from the CacheConfiguration\r\n");
+				_sb.Append("				SetCacheConfiguration();\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Gets the Cacheobject to view metrics\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		public static CacheMetrics CacheMetrics{\r\n");
+				_sb.Append("			get { \r\n");
+				_sb.Append("				return _cacheManager.GetMetrics(_cacheType);\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+				_sb.Append("		/// <summary>\r\n");
+				_sb.Append("		/// Indicates if this is a database object or a stand alone object\r\n");
+				_sb.Append("		/// </summary>\r\n");
+				_sb.Append("		protected bool Persistable{\r\n");
+				_sb.Append("			get { \r\n");
+				_sb.Append("				return _bIsPersistable;\r\n");
+				_sb.Append("			}\r\n");
+				_sb.Append("		}\r\n");
+				_sb.Append("\r\n");
+			}
 			_sb.Append("\r\n");
 
 

@@ -157,10 +157,13 @@ namespace Cybertivity.TunaFish.CodeGen
 			for(int i=0; i<_toCol.Count; i++){
 				_tableOptions = _toCol.GetByIndex(i);
 				if(_tableOptions.GenBaseClass){
-					_table = _tableInfoCol[_tableOptions.Name];
-					_sb.Append("			list.Add(\""+
-						StringUtils.DBTableNameToTitleCase(_table.TableName)
-						+"Base\");\r\n");
+					IDBTableInfo t = _tableInfoCol[_tableOptions.Name];
+					_primaryKey = CodeGenerationManager.FindPrimaryKey(t.UniqueKeys);
+					if(_primaryKey!=null){
+						_sb.Append("			list.Add(\""+
+							StringUtils.DBTableNameToTitleCase(t.TableName)
+							+"Base\");\r\n");
+					}
 				}
 			}
 			_sb.Append("\r\n");
