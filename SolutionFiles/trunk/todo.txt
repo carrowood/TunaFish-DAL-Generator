@@ -1,12 +1,12 @@
-
-CacheLib
--- can we make the cached objects references instead of 
-	copies?  ..no, i dont we should
--- Finish the test classes
+to do
+- send app.config
+- writer, update proto
+- app name
 
 TunaFish / Output
 -- test connection pooling;  It should be working; Use profiler (not SQLProfiler)
 -- do not include SET properties for computed columns in DataClass or Base
+-- Finish the test classes
 
 
 NOTES:
@@ -19,3 +19,73 @@ the primary key value(s), even if it was populated with the contents of another
 record.
 - A table with defaults for every column will not have a correct SQL insert 
 stored proc, unless it also has a guid column.
+
+
+CACHESERVER
+----------------------------------
+Create a cache server that many apps using the datalayer could share
+- config file has options to
+--- sets location (ip/port)
+--- enable cache server (all caching params ignored)
+--- update metrics locally even when cache server is on (default off)
+
+
+
+CACHELIB
+----------------------------------
+-- can we make the cached objects references instead of 
+	copies?  ..no, i dont we should
+-- the cached objects are actually references to the object.  This reference prevents it from being GC'ed.  Does this open up other problems?
+-- Add metrics! per cache and total?
+-- keep track of size in cache in metrics
+-- allow config file to en/disable total metrics
+-- allow config file to en/disable defaults for all classes metrics
+-- allow config file to en/disable for each class metrics, overriding defaults
+
+Metrics
+--------
+-- have datalayer constructor sends a list of classes into the CounterManager counstructor;  It iterates
+the list and creates counters for each one IF it is enabled (config file defaults and overrides?).  Deletes category, adds category,
+adds counters.
+-- NOTE: Starting a 2nd app using the datalayer on the same machine will restart statitics (?) PREVENT THIS by usind a 
+seperate category like getExecutingAssembly()GetAppName(?)+'Caches'
+
+
+Cache Total
+- Total cache instances xx
+- Total objects cached
+- total hits
+- total misses
+- total queries
+- total flushes
+- total removals
+- hits/min
+- misses/min
+- queries/min
+- removals/min
+- hit %
+
+
+(Class) Cache
+- Total objects cached
+- total hits
+- total misses
+- total queries
+- total removals
+- total flushes
+- hits/min
+- misses/min
+- queries/min
+- removals/min
+- hit %
+
+
+
+-- metrics EXPLAIN?
+
+-- metrics configuarable via XML?
+<MetricsConfig>
+	<add key="CacheTotalsEnabled" value="1" />
+	<add key="ClassCachesEnabled" value="0" />
+	<add key="AddressCacheMetricsEnabled" value="1" />
+</MetricsConfig>
