@@ -113,7 +113,12 @@ namespace Cybertivity.TunaFish.CodeGen
 				enumColumns.Reset();
 				while(enumColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
-					_sb.Append("			spParams["+i+"] =  this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ";\r\n");
+					//spParams[0] = _data.FirstName.IsNull ? (object) "SqlString.Null" : (object) _data.FirstName.Value;
+					_sb.Append("			spParams["+i+"] =  _data." 
+						+ StringUtils.DBTableNameToTitleCase(c.Name) 
+						+ "? (object) \""+c.DataType.Name+".Null\" : (object) _data." 
+						+ StringUtils.DBTableNameToTitleCase(c.Name) + ".Value;\r\n");
+					//_sb.Append("			spParams["+i+"] =  this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ";\r\n");
 					i++;
 				}
 
@@ -126,13 +131,20 @@ namespace Cybertivity.TunaFish.CodeGen
 				_sb.Append("				cmd = \"" + _storedProcText + _tableOptions.ClassName + "_insert\";			\r\n");
 				_sb.Append("			}\r\n");
 				_sb.Append("\r\n");
-				_sb.Append("			int iResult = _dataLayer.RemoteServers.ExecuteNonQuery(\r\n");
+
+				_sb.Append("			DataSet data = _dataLayer.RemoteServers.ExecuteDataset(\r\n");
 				_sb.Append("				_cacheName,cmd,spParams\r\n");
-				_sb.Append("				);\r\n");
-				_sb.Append("			if(iResult!=int.MinValue) {\r\n");
-				_sb.Append("				return true;\r\n");
-				_sb.Append("			}else{\r\n");
-				_sb.Append("				return false;\r\n");
+				_sb.Append("			);\r\n\r\n");
+
+				_sb.Append("			bool success = false;\r\n\r\n");
+
+				_sb.Append("			if(data.Tables.Count>0){\r\n");
+				_sb.Append("				if(data.Tables[0].Rows.Count>0){\r\n");
+				_sb.Append("					PopulateFromDataSet(data);\r\n");
+				_sb.Append("					_bPopulatedFromDB = true;\r\n");
+				_sb.Append("					success = true;\r\n\r\n");
+				_sb.Append("					return success;\r\n");
+				_sb.Append("				}\r\n");
 				_sb.Append("			}\r\n");
 				_sb.Append("		}\r\n");
 				_sb.Append("\r\n");
@@ -715,6 +727,9 @@ namespace Cybertivity.TunaFish.CodeGen
 					+ "(("+CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name)+") dr[\"" + c.Name + "\"]);\r\n");
 				_sb.Append("			}\r\n\r\n");
 			}
+			_sb.Append("\r\n");
+			_sb.Append("			_bPopulatedFromDB = true;\r\n");
+			_sb.Append("\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 
