@@ -97,10 +97,21 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		/// \"ConnectionString\"\r\n");
 			_sb.Append("		/// </summary>\r\n");
 			_sb.Append("		/// <param name=\"ConnectionString\"></param>\r\n");
-			_sb.Append("		public DataLayer(): this(null) {\r\n");
+			_sb.Append("		public DataLayer(): this((string)null) {\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
+
+
+			_sb.Append("public DataLayer(System.Data.SqlClient.SqlConnection Connection) {\r\n");
+			_sb.Append("	if (Connection == null)\r\n");
+			_sb.Append("		throw new NullReferenceException(\"Connection can not be NULL.\");\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("	_connString = Connection.ConnectionString;\r\n");
+			_sb.Append("} \r\n");
+
+
+
 			_sb.Append("		public DataLayer(string ConnectionString) {\r\n");
 			_sb.Append("			_connString = ConnectionString;\r\n");
 			_sb.Append("			ReadConnStringFromConfigFile();\r\n");
