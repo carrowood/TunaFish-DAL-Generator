@@ -537,11 +537,11 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 
 
 		/// <summary>
-		/// Gets the Cacheobject to view metrics
+		/// Gets the Cacheobject to view statistics
 		/// </summary>
-		public static CacheMetrics CacheMetrics{
+		public static CacheStatistics CacheStatistics{
 			get { 
-				return _cacheManager.GetMetrics(_cacheType);
+				return _cacheManager.GetStatistics(_cacheType);
 			}
 		}
 
