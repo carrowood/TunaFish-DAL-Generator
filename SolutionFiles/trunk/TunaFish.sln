@@ -111,6 +111,7 @@ Global
 		{8B94649E-0EE2-4BFF-94B9-AD48900AED43}.Release.Build.0 = Release|.NET
 	EndGlobalSection
 	GlobalSection(SolutionItems) = postSolution
+		ChangeLog.txt = ChangeLog.txt
 		Cybertivity.TunaFish.snk = Cybertivity.TunaFish.snk
 		FAQ.txt = FAQ.txt
 		todo.txt = todo.txt
