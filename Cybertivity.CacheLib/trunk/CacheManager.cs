@@ -15,7 +15,7 @@ namespace Cybertivity.CacheLib {
 		private static Hashtable caches = new Hashtable();
 
 		/// <summary>
-		/// Singleton patteren; may not be thread safe!
+		/// Singleton patteren;
 		/// </summary>
 		private CacheManager() {
 

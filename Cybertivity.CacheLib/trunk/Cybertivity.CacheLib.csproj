@@ -127,10 +127,6 @@
                     SubType = "Code"
                     BuildAction = "Compile"
                 />
-                <File
-                    RelPath = "todo.txt"
-                    BuildAction = "Content"
-                />
             </Include>
         </Files>
     </CSHARP>
