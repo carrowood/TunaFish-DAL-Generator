@@ -803,8 +803,6 @@ namespace Cybertivity.DAL.Generator {
 			// 
 			// chkSQLTime
 			// 
-			this.chkSQLTime.Checked = true;
-			this.chkSQLTime.CheckState = System.Windows.Forms.CheckState.Checked;
 			this.chkSQLTime.Location = new System.Drawing.Point(192, 16);
 			this.chkSQLTime.Name = "chkSQLTime";
 			this.chkSQLTime.Size = new System.Drawing.Size(160, 24);
