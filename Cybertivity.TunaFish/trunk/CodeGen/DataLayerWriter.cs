@@ -123,7 +123,6 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("			_connString = ConnectionString;\r\n");
 			_sb.Append("			if (_connString == null)\r\n");
 			_sb.Append("				ReadConnStringFromConfigFile();\r\n");
-			_sb.Append("		}\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("			if (_connString == null)\r\n");
 			_sb.Append("				throw new NullReferenceException(\"The ConnectionString can not be NULL\");\r\n");
