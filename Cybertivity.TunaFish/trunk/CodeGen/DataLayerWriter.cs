@@ -73,11 +73,10 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("using System;\r\n");
+			_sb.Append("using System.Collections;\r\n");
 			_sb.Append("using System.Data;\r\n");
 			_sb.Append("using System.Data.SqlClient;\r\n");
 			_sb.Append("using System.Data.SqlTypes;\r\n");
-			_sb.Append("using System.Reflection;\r\n");
-			_sb.Append("using System.Runtime.CompilerServices;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects.BaseClasses;\r\n");
 			_sb.Append("using "+_nameSpace+".DBObjects;\r\n");
 			_sb.Append("\r\n");
@@ -88,10 +87,18 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		private static String _exClass = System.Reflection.MethodInfo.GetCurrentMethod().DeclaringType.ToString();\r\n");
 			_sb.Append("		private static string _connString = string.Empty;\r\n");
 			_sb.Append("		private static bool _connStringAlreadyRead = false;\r\n");
+			_sb.Append("		private static bool _metricsInitialized = false;\r\n");
 			_sb.Append("		#endregion Local Members\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Constructors\r\n");
 			_sb.Append("\r\n");
+
+
+			_sb.Append("		static DataLayer(){\r\n");
+			_sb.Append("			InitCacheMetrics();\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
+
 			_sb.Append("		/// <summary>\r\n");
 			_sb.Append("		/// Use this constructor if your Connection String is defined in\r\n");
 			_sb.Append("		/// the config file in the AppSettings section under a key called\r\n");
@@ -131,6 +138,42 @@ namespace Cybertivity.TunaFish.CodeGen
 			_sb.Append("		#endregion Constructors\r\n");
 			_sb.Append("\r\n");
 			_sb.Append("		#region Methods\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Initializes the statistics/metrics for the caches. This automatically called when\r\n");
+			_sb.Append("		/// the first DBOjectCache is created. To prevent users from being able to cofigure the \r\n");
+			_sb.Append("		/// metrics in the config file, the developer needs to call this with a value of \"FALSE\"\r\n");
+			_sb.Append("		/// very early in the application, before any DataLayer base or user classes are created.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		/// <param name=\"enableUserMetricsConfig\">If true, rhis will allow users to determine which\r\n");
+			_sb.Append("		/// counters exist in the config file.</param>\r\n");
+			_sb.Append("		public static void InitCacheMetrics(bool enableUserMetricsConfig){\r\n");
+			_sb.Append("			if (_metricsInitialized) return;\r\n");
+			_sb.Append("			ArrayList list = new ArrayList();\r\n");
+			_sb.Append("\r\n");
+//			_sb.Append("			list.Add(\"AddressBase\");\r\n");
+			for(int i=0; i<_toCol.Count; i++){
+				_tableOptions = _toCol.GetByIndex(i);
+				if(_tableOptions.GenBaseClass){
+					_table = _tableInfoCol[_tableOptions.Name];
+					_sb.Append("			list.Add(\""+_table+"Base\");\r\n");
+				}
+			}
+			_sb.Append("\r\n");
+			_sb.Append("			CounterManager.InitializeCounters(list,enableUserMetricsConfig);\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("			_metricsInitialized = true;\r\n");
+			_sb.Append("		}\r\n");
+			_sb.Append("\r\n");
+			_sb.Append("		/// <summary>\r\n");
+			_sb.Append("		/// Initializes the statistics/metrics for the caches.  This automatically called when\r\n");
+			_sb.Append("		/// the first DBOjectCache is created. This will allow users to determine which\r\n");
+			_sb.Append("		/// counters exist in the config file.\r\n");
+			_sb.Append("		/// </summary>\r\n");
+			_sb.Append("		public static void InitCacheMetrics(){\r\n");
+			_sb.Append("			InitCacheMetrics(true);\r\n");
+			_sb.Append("		}\r\n");
+
 			_sb.Append("\r\n");
 			_sb.Append("		private static void ReadConnStringFromConfigFile(){\r\n");
 			_sb.Append("			try{\r\n");
