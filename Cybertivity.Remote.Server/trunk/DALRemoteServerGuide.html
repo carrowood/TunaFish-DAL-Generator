@@ -4,34 +4,24 @@
 		<title></title>
 		<meta content="Microsoft Visual Studio .NET 7.1" name="GENERATOR">
 		<meta content="http://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema">
-		<STYLE>P {
-	TEXT-INDENT: 1cm
-}
-.DefTerm {
-	BORDER-TOP-WIDTH: thin; BORDER-LEFT-WIDTH: thin; BORDER-BOTTOM-WIDTH: thin; MARGIN-BOTTOM: 0px; TEXT-INDENT: 0px; BACKGROUND-COLOR: whitesmoke; BORDER-RIGHT-WIDTH: thin
-}
-.Def {
-	MARGIN-TOP: 0px; MARGIN-LEFT: 1cm; TEXT-INDENT: 0px; MARGIN-RIGHT: 20px
-}
-H1 {
-	PADDING-BOTTOM: 1cm; FONT-FAMILY: Arial
-}
-H3 {
-	BORDER-TOP: mediumpurple thin solid; FONT-FAMILY: Arial; BACKGROUND-COLOR: lavender
-}
-BODY {
-	FONT-FAMILY: Arial, Tahoma, 'Times New Roman'
-}
-H4 {
-	MARGIN-RIGHT: 25%; BORDER-BOTTOM: thin double
-}
+		<STYLE>
+	P { TEXT-INDENT: 1cm }
+	.DefTerm { BORDER-TOP-WIDTH: thin; BORDER-LEFT-WIDTH: thin; BORDER-BOTTOM-WIDTH: thin; MARGIN-BOTTOM: 0px; TEXT-INDENT: 0px; BACKGROUND-COLOR: whitesmoke; BORDER-RIGHT-WIDTH: thin }
+	.Def { MARGIN-TOP: 0px; MARGIN-LEFT: 1cm; TEXT-INDENT: 0px; MARGIN-RIGHT: 20px }
+	H3 { BORDER-TOP: mediumpurple thin solid; FONT-FAMILY: Arial; BACKGROUND-COLOR: lavender }
+	BODY { FONT-FAMILY: Arial, Tahoma, 'Times New Roman' }
+	H4 { MARGIN-RIGHT: 25%; BORDER-BOTTOM: thin double }
+	H1 { PADDING-BOTTOM: 0.5cm; MARGIN: 0.75cm 10% 1cm; COLOR: darkslateblue; BORDER-TOP-STYLE: double; TEXT-INDENT: 0cm; PADDING-TOP: 0.5cm; BORDER-RIGHT-STYLE: double; BORDER-LEFT-STYLE: double; BACKGROUND-COLOR: whitesmoke; TEXT-ALIGN: center; BORDER-BOTTOM-STYLE: double }
+	P.Warning { BORDER-RIGHT: thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: thin solid; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: thin solid; FONT-STYLE: italic; BACKGROUND-COLOR: peachpuff }
+	P.Tip { BORDER-RIGHT: thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 25%; BORDER-LEFT: thin solid; TEXT-INDENT: 0cm; MARGIN-RIGHT: 25%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: thin solid; FONT-STYLE: italic; BACKGROUND-COLOR: lightyellow }
+	P.Code { BORDER-RIGHT: olive thin solid; PADDING-RIGHT: 0.25cm; BORDER-TOP: olive thin solid; PADDING-LEFT: 0.25cm; FONT-SIZE: x-small; PADDING-BOTTOM: 0.25cm; MARGIN-LEFT: 10%; BORDER-LEFT: olive thin solid; COLOR: green; TEXT-INDENT: 0cm; MARGIN-RIGHT: 10%; PADDING-TOP: 0.25cm; BORDER-BOTTOM: olive thin solid; FONT-FAMILY: Monospace, Serif, Sans-Serif; BACKGROUND-COLOR: ivory }
 		</STYLE>
 	</head>
 	<body>
 		<TABLE id="Table1" cellSpacing="1" cellPadding="1" width="775" align="center" border="0">
 			<TR>
 				<TD>
-					<H1 align="center">DAL Remote Servers Guide</H1>
+					<H1>DAL Remote Servers Guide</H1>
 					<H3>About this Document</H3>
 					<P>This document is intended to help an administrator get started&nbsp;running 
 						a&nbsp;DAL Remote Server.&nbsp; The intended audience is&nbsp;system 
@@ -83,13 +73,10 @@ H4 {
 						Pooling with Connection String Keywords. See&nbsp;<A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpguide/html/cpconConnectionPoolingForSQLServerNETDataProvider.asp">Microsoft's 
 							MSDN Article</A>&nbsp;for more information about this.<BR>
 						<BR>
-						Examples:<BR>
-						<FONT color="#006600">server=127.0.0.1;database=Northwind;integrated security= 
-							SSPI;<BR>
-							server=192.168.0.50;database=Northwind;UID=sa;PWD=secret;<BR>
-							<BR>
+						Examples:</P>
+					<P class="Code">server=127.0.0.1;database=Northwind;integrated security= SSPI; 
+						server=192.168.0.50;database=Northwind;UID=sa;PWD=secret;
 					</P>
-					</FONT>
 					<P class="DefTerm">appSettings:TimeOut
 					</P>
 					<P class="Def">This is optional and determines the timeout value in milliseconds 
@@ -112,14 +99,14 @@ H4 {
 						system.runtime.remoting section is respected.&nbsp;.&nbsp; This value is 
 						ignored when running under IIS.<BR>
 						<BR>
-						<FONT color="#ff0000">This should be "0" in production</FONT>&nbsp;to prevent 
-						memory leaks and to prevent sensitive error details from being returned to the 
-						client.&nbsp; If this is "1" then a standard "system.runtime.remoting" section 
-						should be defined containing ONLY the value for custom errors.&nbsp; See this 
-						link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
+						This should be "0" in production to prevent memory leaks and to prevent 
+						sensitive error details from being returned to the client.&nbsp; If this is "1" 
+						then a standard "system.runtime.remoting" section should be defined containing 
+						ONLY the value for custom errors.&nbsp; See this link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
 							Microsoft's MSDN website</A>&nbsp;for details on the remoting section
-						<BR>
-						<BR>
+					</P>
+					<P class="Warning">Warning:<BR>
+						This should always be set to "0" in production!
 					</P>
 					<P class="DefTerm">appSettings:ChannelType
 					</P>
@@ -160,11 +147,11 @@ H4 {
 							bin directory created in step 2 above
 							<UL>
 								<LI>
-								Cybertivity.CacheLib
+								Cybertivity.CacheLib.dll
 								<LI>
-								Cybertivity.Remote.InterfaceLib
+								Cybertivity.Remote.InterfaceLib.dll
 								<LI>
-									log4net</LI></UL>
+									log4net.dll</LI></UL>
 						<LI>
 						Copy the&nbsp;web.config file&nbsp;from the DAL Remote Server install directory 
 						to the directory created in step&nbsp;1 above.&nbsp; Do NOT place this in the 
@@ -187,7 +174,7 @@ H4 {
 						on the <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconsystemruntimeremotingelement.asp">
 							MSDN</A> site.&nbsp; The other sections should all be covered above in the 
 						stand alone application section.&nbsp; Everything in the AppSettings section, 
-						except for the ConnectionString is ignored in tihs operation mode.</P>
+						except for the ConnectionString is ignored in this operation mode.</P>
 					<P>Changes to the configuration file are read automatically.</P>
 					<P>The URL that client will need to connect to is: <A href="http://ip_address_of_IIS/VirtualDirName/DBHelper.soap">
 							http://ip_address_of_IIS/VirtualDirName/DBHelper.soap</A></P>
