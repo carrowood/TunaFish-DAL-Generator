@@ -54,6 +54,9 @@
 						functionality that any applications running against this DAL Remote Server may 
 						need.&nbsp; It is also recommended that this application run in a trusted 
 						network without any direct public access.</P>
+					<P>&nbsp;&nbsp;&nbsp; Another drawback is that the stand alone application only 
+						supports "soap over http" type connections.&nbsp; Binary data is not supported 
+						in this mode of operation.</P>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; To configure the appilcation, open the 
 						Cybertivity.Remote.Server.exe.config file that resides in the same directory as 
 						the application in your favorite text editor, such as Notepad.&nbsp; Configure 
@@ -82,40 +85,29 @@
 										wait&nbsp; indefinintely.&nbsp; This is not recommended. .&nbsp; This value is 
 										ignored when running under IIS; instead it should be configured in the remoting 
 										section.<BR>
-										<BR>
-									</DD>
-									<DT>appSettings:FormatterType
 										<DD>
-											This determines whether the data is transmitted as binary or soap (xml). Values 
-											should be either "binary" or "soap". Any other value will be treated as "soap". 
-											NOTE 1: The url will change based on this value. It will either be 
-											DBHelper.soap or DBHelper.bin. Make sure and change any clients URL 
-											appropriately.&nbsp; This value is ignored when running under IIS; instead it 
-											should be configured in the remoting section.
-											<BR>
-											<DD>
-												<DT>appSettings:Port
-													<DD>
-														This is optional and determines which port the application listens on for 
-														incoming connections from the client.&nbsp; The default value is 1234. .&nbsp; 
-														This value is ignored when running under IIS; instead it should be configured 
-														in the remoting section.
-														<BR>
-														<BR>
-														<DT>appSettings:UseRemoteErrorsSettingsFromConfig
+											<DT>appSettings:Port
+												<DD>
+													This is optional and determines which port the application listens on for 
+													incoming connections from the client.&nbsp; The default value is 1234. .&nbsp; 
+													This value is ignored when running under IIS; instead it should be configured 
+													in the remoting section.
+													<BR>
+													<BR>
+													<DT>appSettings:UseRemoteErrorsSettingsFromConfig
+														<DD>
+															This determines whether the custom errors value in the system.runtime.remoting 
+															section is respected.&nbsp;.&nbsp; This value is ignored when running under 
+															IIS.<BR>
+															<BR>
+															<FONT color="#ff0000">This should be "0" in production</FONT>&nbsp;to prevent 
+															memory leaks and to prevent sensitive error details from being returned to the 
+															client.&nbsp; If this is "1" then a standard "system.runtime.remoting" section 
+															should be defined containing ONLY the value for custom errors.&nbsp; See this 
+															link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
+																Microsoft's MSDN website</A>&nbsp;for details on the remoting section
 															<DD>
-																This determines whether the custom errors value in the system.runtime.remoting 
-																section is respected.&nbsp;.&nbsp; This value is ignored when running under 
-																IIS.<BR>
-																<BR>
-																<FONT color="#ff0000">This should be "0" in production</FONT>&nbsp;to prevent 
-																memory leaks and to prevent sensitive error details from being returned to the 
-																client.&nbsp; If this is "1" then a standard "system.runtime.remoting" section 
-																should be defined containing ONLY the value for custom errors.&nbsp; See this 
-																link at <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconcustomerrorselement.asp">
-																	Microsoft's MSDN website</A>&nbsp;for details on the remoting section
-																<DD>
-																</DD>
+															</DD>
 					</DL>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; Also, the CacheDefaults section and the log4net 
 						sections should be configured.&nbsp; They are explained in the DAL 
@@ -127,11 +119,13 @@
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; You can also run a DAL Remote Server simply by dropping 
 						a few files in a properly configured IIS site and editing the configuration 
 						file.</P>
-					<P>
-						&nbsp;&nbsp;&nbsp;&nbsp; One of the chief benefits of this is that you get all 
+					<P>&nbsp;&nbsp;&nbsp;&nbsp; One of the chief benefits of this is that you get all 
 						of the security offered by IIS.&nbsp; You can restrict clients by IP address or 
-						even use Windows Integrated Authentication.&nbsp; The main downside is that 
-						there is no console to monitor traffic.</P>
+						even use Windows Integrated Authentication.&nbsp; Another benefit is that IIS 
+						listens for both SOAP and binary requests.&nbsp;&nbsp; It listens for both and 
+						responds with whichever is requested by the client.</P>
+					<P>&nbsp;&nbsp;&nbsp; The main downside is that there is no console to monitor 
+						traffic, although logging can be configured.</P>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; To set this up follow the following steps:</P>
 					<OL>
 						<LI>
@@ -169,7 +163,8 @@
 						more information.&nbsp; This is a standard remoting configuration 
 						section.&nbsp; Details can be found on the <A href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/gnconsystemruntimeremotingelement.asp">
 							MSDN</A> site.&nbsp; The other sections should all be covered above in the 
-						stand alone application section.</P>
+						stand alone application section.&nbsp; Everything in the AppSettings section, 
+						except for the ConnectionString is ignored in tihs operation mode.</P>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; Changes to the configuration file are read 
 						automatically.</P>
 					<P>&nbsp;&nbsp;&nbsp;&nbsp; The URL that client will need to connect to is: <A href="http://ip_address_of_IIS/VirtualDirName/DBHelper.soap">
