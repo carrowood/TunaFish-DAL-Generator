@@ -92,10 +92,6 @@
                     BuildAction = "Compile"
                 />
                 <File
-                    RelPath = "_deps\log4net.dll"
-                    BuildAction = "Content"
-                />
-                <File
                     RelPath = "Management\Common\DBColumnInfoCollection.cs"
                     SubType = "Code"
                     BuildAction = "Compile"
