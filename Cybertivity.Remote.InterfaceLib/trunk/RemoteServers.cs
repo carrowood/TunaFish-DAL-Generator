@@ -272,8 +272,8 @@ namespace Cybertivity.Remote.InterfaceLib
 					HandleServerConnectionException(ex, server);
 				}catch(System.Net.WebException ex){
 					HandleServerConnectionException(ex, server);
-				}catch(Exception ex){
-					HandleServerConnectionException(ex, server);
+				//}catch(Exception ex){
+				//	HandleServerConnectionException(ex, server);
 				}
 			}
 			return null;//we will never make it here
