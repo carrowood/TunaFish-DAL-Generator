@@ -111,66 +111,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_21177B473C1445F1850A59E37E78CA98"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_DB9013CD65234E109BDF67A8B3FFF40D"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_682178CA8BD64F0DA1EC9BB1226AB5EC"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_728DB2CAE15C7F1897E750B1FF8B42FE"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_69420A6B4BCC41524E4B76AFD4AA179E"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_73B568162805C32B5645FD9D7AF485F0"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_6C07D3AD0CEAC0381651AD680334B55B"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_72F7F5031A0D4F35A23C28353C089B3A"
-        "OwnerKey" = "8:_71557062D5E74736AD44D4A1DFD4A560"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_73B568162805C32B5645FD9D7AF485F0"
         "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
         "MsmSig" = "8:_UNDEFINED"
@@ -185,6 +125,66 @@
         {
         "MsmKey" = "8:_BFC7F438FD244048BDB7DE2776D647FD"
         "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_21177B473C1445F1850A59E37E78CA98"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_DB9013CD65234E109BDF67A8B3FFF40D"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_8A0261F503554706918DD5B70DB2D23C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_682178CA8BD64F0DA1EC9BB1226AB5EC"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_728DB2CAE15C7F1897E750B1FF8B42FE"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_36E4591735FB433AAF4FF8DB37935C4E"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_69420A6B4BCC41524E4B76AFD4AA179E"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_73B568162805C32B5645FD9D7AF485F0"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_6C07D3AD0CEAC0381651AD680334B55B"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_C0AC39EC45084D06896BE5A87E6A8ADB"
+        "OwnerKey" = "8:_71557062D5E74736AD44D4A1DFD4A560"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -471,7 +471,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.0.17352, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Data, Version=0.1.0.25732, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_6C07D3AD0CEAC0381651AD680334B55B"
@@ -502,7 +502,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.17969, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.0.24478, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_71557062D5E74736AD44D4A1DFD4A560"
@@ -564,7 +564,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.0.1584.17343, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.TunaFish.Common, Version=1.0.1621.25721, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
                 "ScatterAssemblies"
                 {
                     "_73B568162805C32B5645FD9D7AF485F0"
@@ -730,13 +730,13 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:DataLayer Generation Utility"
-        "ProductCode" = "8:{127E21FF-ACAE-4224-92F0-2FA1C63625D5}"
-        "PackageCode" = "8:{C15378CE-7FAF-4BBB-B7E7-8FF3C92D16E2}"
+        "ProductCode" = "8:{FB87FF06-C670-41D7-AF81-6E9A97082886}"
+        "PackageCode" = "8:{14823493-8C12-4FBF-92FF-58829A735913}"
         "UpgradeCode" = "8:{B1B6C956-378F-4EBC-8962-FDB96ACEE403}"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:FALSE"
-        "ProductVersion" = "8:0.4"
+        "ProductVersion" = "8:0.5"
         "Manufacturer" = "8:Cybertivity"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -1242,7 +1242,7 @@
         }
         "MergeModule"
         {
-            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_72F7F5031A0D4F35A23C28353C089B3A"
+            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_C0AC39EC45084D06896BE5A87E6A8ADB"
             {
             "UseDynamicProperties" = "11:TRUE"
             "IsDependency" = "11:TRUE"
