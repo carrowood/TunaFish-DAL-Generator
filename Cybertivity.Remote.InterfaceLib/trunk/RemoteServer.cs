@@ -276,6 +276,7 @@ namespace Cybertivity.Remote.InterfaceLib
 			_log.Debug("Retrieving remote object: Timeout=" + _timeoutMs 
 				+ "; UseIntegratedAuth=" + _useIntegratedAuth
 				+ "; URL=" + _URL
+				+ "; BinaryFormatter=" + _useBinaryFormatter
 				);
 
 			IDBHelper remoteDBHelper = (IDBHelper) Activator.GetObject(
