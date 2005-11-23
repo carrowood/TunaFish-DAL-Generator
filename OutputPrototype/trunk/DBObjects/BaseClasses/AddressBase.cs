@@ -109,7 +109,7 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 
 					cmd.CommandType = CommandType.StoredProcedure;
 					cmd.CommandText = "dl_Address_get_by_Rowguid";
-					cmd.Parameters.Add("@Rowguid", Rowguid);
+                    cmd.Parameters.AddWithValue("@Rowguid", Rowguid);
 			
 					SqlDataReader rdr = cmd.ExecuteReader();
 					if (rdr.Read()) {
@@ -452,7 +452,7 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 			using (SqlCommand cmd = connection.CreateCommand()) {
 				cmd.CommandType = CommandType.StoredProcedure;
 				//Unique Key PK_address
-				cmd.Parameters.Add("@AddressId", lAddressId);
+                cmd.Parameters.AddWithValue("@AddressId", lAddressId);
 			
 				cmd.CommandText = "dl_Address_get_by_AddressId";
 			
@@ -559,7 +559,7 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 			using (SqlCommand cmd = connection.CreateCommand()) {
 				cmd.CommandType = CommandType.StoredProcedure;
 				//Unique Key address_rowguid
-				cmd.Parameters.Add("@Rowguid", lRowguid);
+                cmd.Parameters.AddWithValue("@Rowguid", lRowguid);
 			
 				cmd.CommandText = "dl_Address_get_by_Rowguid";
 			
@@ -721,35 +721,35 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 					}else{
 						cmd.CommandText = "dl_Address_insert";			
 					}
-					cmd.Parameters.Add("@AddressId", this._data.AddressId);
-					cmd.Parameters.Add("@FirstName", this._data.FirstName);
-					cmd.Parameters.Add("@StreetName", this._data.StreetName);
-					cmd.Parameters.Add("@StreetDirection", this._data.StreetDirection);
-					cmd.Parameters.Add("@DriverLicState", this._data.DriverLicState);
-					cmd.Parameters.Add("@Generation", this._data.Generation);
-					cmd.Parameters.Add("@StreetNumber", this._data.StreetNumber);
-					cmd.Parameters.Add("@Occupation", this._data.Occupation);
-					cmd.Parameters.Add("@SocialNum", this._data.SocialNum);
-					cmd.Parameters.Add("@TransNum", this._data.TransNum);
-					cmd.Parameters.Add("@Wkplace", this._data.Wkplace);
-					cmd.Parameters.Add("@Zip", this._data.Zip);
-					cmd.Parameters.Add("@Pager", this._data.Pager);
-					cmd.Parameters.Add("@Suite", this._data.Suite);
-					cmd.Parameters.Add("@Wkstate", this._data.Wkstate);
-					cmd.Parameters.Add("@StreetType", this._data.StreetType);
-					cmd.Parameters.Add("@DateOfBirth", this._data.DateOfBirth);
-					cmd.Parameters.Add("@Rowguid", this._data.Rowguid);
-					cmd.Parameters.Add("@OtherPhone", this._data.OtherPhone);
-					cmd.Parameters.Add("@Wkcity", this._data.Wkcity);
-					cmd.Parameters.Add("@MiddleName", this._data.MiddleName);
-					cmd.Parameters.Add("@Datetime", this._data.Datetime);
-					cmd.Parameters.Add("@DriverLicNum", this._data.DriverLicNum);
-					cmd.Parameters.Add("@LastName", this._data.LastName);
-					cmd.Parameters.Add("@Hmphone", this._data.Hmphone);
-					cmd.Parameters.Add("@City", this._data.City);
-					cmd.Parameters.Add("@Wkphone", this._data.Wkphone);
-					cmd.Parameters.Add("@State", this._data.State);
-					cmd.Parameters.Add("@CellPhone", this._data.CellPhone);
+                    cmd.Parameters.AddWithValue("@AddressId", this._data.AddressId);
+                    cmd.Parameters.AddWithValue("@FirstName", this._data.FirstName);
+                    cmd.Parameters.AddWithValue("@StreetName", this._data.StreetName);
+                    cmd.Parameters.AddWithValue("@StreetDirection", this._data.StreetDirection);
+                    cmd.Parameters.AddWithValue("@DriverLicState", this._data.DriverLicState);
+                    cmd.Parameters.AddWithValue("@Generation", this._data.Generation);
+                    cmd.Parameters.AddWithValue("@StreetNumber", this._data.StreetNumber);
+                    cmd.Parameters.AddWithValue("@Occupation", this._data.Occupation);
+                    cmd.Parameters.AddWithValue("@SocialNum", this._data.SocialNum);
+                    cmd.Parameters.AddWithValue("@TransNum", this._data.TransNum);
+                    cmd.Parameters.AddWithValue("@Wkplace", this._data.Wkplace);
+                    cmd.Parameters.AddWithValue("@Zip", this._data.Zip);
+                    cmd.Parameters.AddWithValue("@Pager", this._data.Pager);
+                    cmd.Parameters.AddWithValue("@Suite", this._data.Suite);
+                    cmd.Parameters.AddWithValue("@Wkstate", this._data.Wkstate);
+                    cmd.Parameters.AddWithValue("@StreetType", this._data.StreetType);
+                    cmd.Parameters.AddWithValue("@DateOfBirth", this._data.DateOfBirth);
+                    cmd.Parameters.AddWithValue("@Rowguid", this._data.Rowguid);
+                    cmd.Parameters.AddWithValue("@OtherPhone", this._data.OtherPhone);
+                    cmd.Parameters.AddWithValue("@Wkcity", this._data.Wkcity);
+                    cmd.Parameters.AddWithValue("@MiddleName", this._data.MiddleName);
+                    cmd.Parameters.AddWithValue("@Datetime", this._data.Datetime);
+                    cmd.Parameters.AddWithValue("@DriverLicNum", this._data.DriverLicNum);
+                    cmd.Parameters.AddWithValue("@LastName", this._data.LastName);
+                    cmd.Parameters.AddWithValue("@Hmphone", this._data.Hmphone);
+                    cmd.Parameters.AddWithValue("@City", this._data.City);
+                    cmd.Parameters.AddWithValue("@Wkphone", this._data.Wkphone);
+                    cmd.Parameters.AddWithValue("@State", this._data.State);
+                    cmd.Parameters.AddWithValue("@CellPhone", this._data.CellPhone);
 
 					if(_bPopulatedFromDB){ //was an update
 						rowsAffected =  cmd.ExecuteNonQuery();
@@ -1102,7 +1102,7 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 			
 				using (SqlCommand cmd = connection.CreateCommand()) {
 					cmd.CommandType = CommandType.StoredProcedure;
-					cmd.Parameters.Add("@AddressId", this._data.AddressId);
+                    cmd.Parameters.AddWithValue("@AddressId", this._data.AddressId);
 					cmd.CommandText = "dl_Address_delete_by_AddressId";
 			
 					rowsAffected =  cmd.ExecuteNonQuery();
@@ -1180,7 +1180,7 @@ namespace Teletrack.Common.DataLayer.DBObjects.BaseClasses {
 			
 				using (SqlCommand cmd = connection.CreateCommand()) {
 					cmd.CommandType = CommandType.StoredProcedure;
-					cmd.Parameters.Add("@Rowguid", this._data.Rowguid);
+                    cmd.Parameters.AddWithValue("@Rowguid", this._data.Rowguid);
 					cmd.CommandText = "dl_Address_delete_by_Rowguid";
 			
 					rowsAffected =  cmd.ExecuteNonQuery();
