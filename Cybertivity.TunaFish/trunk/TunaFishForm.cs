@@ -1387,9 +1387,10 @@ namespace Cybertivity.DAL.Generator {
 
 		private Sql2kTableInfoCollection GetSQL2KTableInfoCollection(){
 			Sql2kManager Sql2kMgr = GetSql2kManager();
-			//			string[] tableNames = GetSQL2KTableNames(Sql2kMgr);
+            Sql2kMgr.LogMsg += LogMsgEventHandler;
 			ArrayList tableNames = GetSelectedTableNames();
 			Sql2kTableInfoCollection inCol = Sql2kMgr.GetTableInfos(tableNames);
+            Sql2kMgr.LogMsg -= LogMsgEventHandler;
 			return inCol;
 		}
 
@@ -1638,8 +1639,12 @@ namespace Cybertivity.DAL.Generator {
 			Cursor.Current = originalCursor;
 		}
 
+        private void LogMsgEventHandler(object sender, Cybertivity.Data.Utility.LogMsgEventArg e) {
+            AppendResultsText(e.message);
+        }
+
 		private void GenerateCodeSQL2k(){
-			try{
+			try{                
 				txtOutputResults.Clear();
 				AppendResultsText("Starting code generation against a SQL2k database");
 				AppendResultsText("Retrieving table information from the database");
@@ -1670,8 +1675,6 @@ namespace Cybertivity.DAL.Generator {
 				AppendResultsText("Generating code...");
 				coder.GenerateCode();
 
-
-
 				AppendResultsText("Done!");
 			}catch(Exception ex){
 				MessageBox.Show(this,"An error occured while generating the code.  Details: " + ex.Message,"Error",MessageBoxButtons.OK, MessageBoxIcon.Stop);
@@ -1693,7 +1696,7 @@ namespace Cybertivity.DAL.Generator {
 		}
 		public void AppendResultsText(string s){
 			if(txtOutputResults.Text.Length>1){
-				txtOutputResults.Text = txtOutputResults.Text + "\r\n" + s ;
+                txtOutputResults.Text = s + "\r\n" + txtOutputResults.Text;
 			}else{
 				txtOutputResults.Text = s ;
 			}

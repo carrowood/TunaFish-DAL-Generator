@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Data.SqlTypes;
 using System.Text;
 
+using Cybertivity.Data.Utility;
 using Cybertivity.Data.Management;
 using Cybertivity.Data.Management.Common;
 
@@ -16,6 +17,8 @@ namespace Cybertivity.Data.Management.Sql2k
 	[Serializable]
 	public class Sql2kManager : IDBManager
 	{
+        public delegate void LogMsgHandler(object sender, LogMsgEventArg e);
+        public event LogMsgHandler LogMsg;
 		string _server = "(local)";
 		string _database = null;
 		bool _trustedConnection = true;
@@ -340,6 +343,8 @@ namespace Cybertivity.Data.Management.Sql2k
 		}
 
 		public Sql2kTableInfoCollection GetTableInfos(ArrayList TableNames) {
+            LogMsgEventArg args;
+            string currentTableName = string.Empty;
 			Sql2kTableInfoCollection tic = new Sql2kTableInfoCollection();
 
 			SqlConnection conn = new SqlConnection(this.ConnectionString);
@@ -347,8 +352,12 @@ namespace Cybertivity.Data.Management.Sql2k
 			conn.Open();
 
 			try {
-				foreach (string s in TableNames)
-					tic.Add(s, new Sql2kTableInfo(s, conn));
+                foreach (string s in TableNames) {
+                    currentTableName = s;
+                    args = new LogMsgEventArg("Examining table: " + currentTableName);
+                    LogMsg(this, args);
+                    tic.Add(currentTableName, new Sql2kTableInfo(currentTableName, conn));
+                }
 			}
 			finally {
 				conn.Close();

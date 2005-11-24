@@ -132,6 +132,7 @@
     <Compile Include="Management\Sql2k\SQL2kUniqueKeyCollection.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utility\LogMsgEventArg.cs" />
     <Content Include="dotfuscate.xml" />
     <None Include="Cybertivity.DAL.snk" />
     <None Include="project.ndoc" />
