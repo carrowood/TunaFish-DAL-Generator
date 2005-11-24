@@ -312,6 +312,9 @@ namespace Cybertivity.DAL.Generator {
             this.tabDatabaseOptions = new System.Windows.Forms.TabPage();
             this.tabCodeOptions = new System.Windows.Forms.TabPage();
             this.pnlCodeOptions = new System.Windows.Forms.Panel();
+            this.grpTargetFramework = new System.Windows.Forms.GroupBox();
+            this.radioFramework2_0 = new System.Windows.Forms.RadioButton();
+            this.radioFramework1_1 = new System.Windows.Forms.RadioButton();
             this.grpSQLOptions = new System.Windows.Forms.GroupBox();
             this.lblSQLNameExampleValue = new System.Windows.Forms.Label();
             this.lblSQLNameExample = new System.Windows.Forms.Label();
@@ -345,9 +348,6 @@ namespace Cybertivity.DAL.Generator {
             this.mnuHelpAbout = new System.Windows.Forms.MenuItem();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-            this.grpTargetFramework = new System.Windows.Forms.GroupBox();
-            this.radioFramework1_1 = new System.Windows.Forms.RadioButton();
-            this.radioFramework2_0 = new System.Windows.Forms.RadioButton();
             this.tbctlServerTypes.SuspendLayout();
             this.tabSql2k.SuspendLayout();
             this.pnlSql2kTablesViews.SuspendLayout();
@@ -361,13 +361,13 @@ namespace Cybertivity.DAL.Generator {
             this.tabDatabaseOptions.SuspendLayout();
             this.tabCodeOptions.SuspendLayout();
             this.pnlCodeOptions.SuspendLayout();
+            this.grpTargetFramework.SuspendLayout();
             this.grpSQLOptions.SuspendLayout();
             this.tabOutput.SuspendLayout();
             this.pnlOutput.SuspendLayout();
             this.pnlOutputControls.SuspendLayout();
             this.panel1.SuspendLayout();
             this.pnlMain.SuspendLayout();
-            this.grpTargetFramework.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnSQL2kLockingHints
@@ -476,12 +476,10 @@ namespace Cybertivity.DAL.Generator {
             // 
             // rbSql2kTablesAndViews
             // 
-            this.rbSql2kTablesAndViews.Checked = true;
             this.rbSql2kTablesAndViews.Location = new System.Drawing.Point(160, 0);
             this.rbSql2kTablesAndViews.Name = "rbSql2kTablesAndViews";
             this.rbSql2kTablesAndViews.Size = new System.Drawing.Size(56, 20);
             this.rbSql2kTablesAndViews.TabIndex = 2;
-            this.rbSql2kTablesAndViews.TabStop = true;
             this.rbSql2kTablesAndViews.Text = "Both";
             this.rbSql2kTablesAndViews.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
             // 
@@ -496,10 +494,12 @@ namespace Cybertivity.DAL.Generator {
             // 
             // rbSql2kTables
             // 
+            this.rbSql2kTables.Checked = true;
             this.rbSql2kTables.Location = new System.Drawing.Point(8, 0);
             this.rbSql2kTables.Name = "rbSql2kTables";
             this.rbSql2kTables.Size = new System.Drawing.Size(56, 20);
             this.rbSql2kTables.TabIndex = 0;
+            this.rbSql2kTables.TabStop = true;
             this.rbSql2kTables.Text = "Tables";
             this.rbSql2kTables.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
             // 
@@ -751,6 +751,39 @@ namespace Cybertivity.DAL.Generator {
             this.pnlCodeOptions.Name = "pnlCodeOptions";
             this.pnlCodeOptions.Size = new System.Drawing.Size(616, 373);
             this.pnlCodeOptions.TabIndex = 0;
+            // 
+            // grpTargetFramework
+            // 
+            this.grpTargetFramework.Controls.Add(this.radioFramework2_0);
+            this.grpTargetFramework.Controls.Add(this.radioFramework1_1);
+            this.grpTargetFramework.Location = new System.Drawing.Point(16, 158);
+            this.grpTargetFramework.Name = "grpTargetFramework";
+            this.grpTargetFramework.Size = new System.Drawing.Size(584, 52);
+            this.grpTargetFramework.TabIndex = 6;
+            this.grpTargetFramework.TabStop = false;
+            this.grpTargetFramework.Text = "Target Framework";
+            // 
+            // radioFramework2_0
+            // 
+            this.radioFramework2_0.AutoSize = true;
+            this.radioFramework2_0.Checked = true;
+            this.radioFramework2_0.Location = new System.Drawing.Point(72, 20);
+            this.radioFramework2_0.Name = "radioFramework2_0";
+            this.radioFramework2_0.Size = new System.Drawing.Size(40, 17);
+            this.radioFramework2_0.TabIndex = 1;
+            this.radioFramework2_0.TabStop = true;
+            this.radioFramework2_0.Text = "2.0";
+            this.radioFramework2_0.UseVisualStyleBackColor = true;
+            // 
+            // radioFramework1_1
+            // 
+            this.radioFramework1_1.AutoSize = true;
+            this.radioFramework1_1.Location = new System.Drawing.Point(24, 20);
+            this.radioFramework1_1.Name = "radioFramework1_1";
+            this.radioFramework1_1.Size = new System.Drawing.Size(40, 17);
+            this.radioFramework1_1.TabIndex = 0;
+            this.radioFramework1_1.Text = "1.1";
+            this.radioFramework1_1.UseVisualStyleBackColor = true;
             // 
             // grpSQLOptions
             // 
@@ -1014,39 +1047,6 @@ namespace Cybertivity.DAL.Generator {
             this.mnuHelpAbout.Index = 0;
             this.mnuHelpAbout.Text = "&About";
             // 
-            // grpTargetFramework
-            // 
-            this.grpTargetFramework.Controls.Add(this.radioFramework2_0);
-            this.grpTargetFramework.Controls.Add(this.radioFramework1_1);
-            this.grpTargetFramework.Location = new System.Drawing.Point(16, 158);
-            this.grpTargetFramework.Name = "grpTargetFramework";
-            this.grpTargetFramework.Size = new System.Drawing.Size(584, 52);
-            this.grpTargetFramework.TabIndex = 6;
-            this.grpTargetFramework.TabStop = false;
-            this.grpTargetFramework.Text = "Target Framework";
-            // 
-            // radioFramework1_1
-            // 
-            this.radioFramework1_1.AutoSize = true;
-            this.radioFramework1_1.Location = new System.Drawing.Point(24, 20);
-            this.radioFramework1_1.Name = "radioFramework1_1";
-            this.radioFramework1_1.Size = new System.Drawing.Size(40, 17);
-            this.radioFramework1_1.TabIndex = 0;
-            this.radioFramework1_1.Text = "1.1";
-            this.radioFramework1_1.UseVisualStyleBackColor = true;
-            // 
-            // radioFramework2_0
-            // 
-            this.radioFramework2_0.AutoSize = true;
-            this.radioFramework2_0.Checked = true;
-            this.radioFramework2_0.Location = new System.Drawing.Point(72, 20);
-            this.radioFramework2_0.Name = "radioFramework2_0";
-            this.radioFramework2_0.Size = new System.Drawing.Size(40, 17);
-            this.radioFramework2_0.TabIndex = 1;
-            this.radioFramework2_0.TabStop = true;
-            this.radioFramework2_0.Text = "2.0";
-            this.radioFramework2_0.UseVisualStyleBackColor = true;
-            // 
             // TunaFishForm
             // 
             this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
@@ -1064,6 +1064,7 @@ namespace Cybertivity.DAL.Generator {
             this.tabSql2k.ResumeLayout(false);
             this.pnlSql2kTablesViews.ResumeLayout(false);
             this.pnlSql2kLoginOptions.ResumeLayout(false);
+            this.pnlSql2kLoginOptions.PerformLayout();
             this.pnlDatabaseOptionsLeft.ResumeLayout(false);
             this.pnlDatabaseGeneral.ResumeLayout(false);
             this.pnlDatabaseOptionsRight.ResumeLayout(false);
@@ -1074,6 +1075,8 @@ namespace Cybertivity.DAL.Generator {
             this.tabCodeOptions.ResumeLayout(false);
             this.pnlCodeOptions.ResumeLayout(false);
             this.pnlCodeOptions.PerformLayout();
+            this.grpTargetFramework.ResumeLayout(false);
+            this.grpTargetFramework.PerformLayout();
             this.grpSQLOptions.ResumeLayout(false);
             this.grpSQLOptions.PerformLayout();
             this.tabOutput.ResumeLayout(false);
@@ -1083,8 +1086,6 @@ namespace Cybertivity.DAL.Generator {
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.pnlMain.ResumeLayout(false);
-            this.grpTargetFramework.ResumeLayout(false);
-            this.grpTargetFramework.PerformLayout();
             this.ResumeLayout(false);
 
 		}
