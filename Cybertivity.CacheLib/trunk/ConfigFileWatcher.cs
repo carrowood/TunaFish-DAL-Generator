@@ -39,7 +39,7 @@ namespace Cybertivity.CacheLib
 				watcher.EnableRaisingEvents = true;
 
 			}catch (Exception ex){
-				throw new System.Configuration.ConfigurationException( 
+				throw new System.Configuration.ConfigurationErrorsException( 
 					"Unable to initialize FileSystemWatcher for configuration file", 
 					ex);
 			}

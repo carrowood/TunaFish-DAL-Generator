@@ -15,7 +15,8 @@ namespace Cybertivity.Remote.InterfaceLib {
 
 		#region Local Members
 		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
-		private static string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
+		//private static string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
+        private static string _connString = System.Configuration.ConfigurationManager.AppSettings[("ConnectionString")];		
 		private static CacheManager _cacheManager = CacheManager.GetInstance();
 		private static bool _isConfigured = false;
 		private int InstanceHash;

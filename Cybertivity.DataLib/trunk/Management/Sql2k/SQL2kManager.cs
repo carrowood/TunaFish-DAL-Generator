@@ -235,7 +235,7 @@ namespace Cybertivity.Data.Management.Sql2k
 					cmd.Connection = conn;
 					cmd.CommandType = CommandType.StoredProcedure;
 					cmd.CommandText = "sp_tables";
-					cmd.Parameters.Add("@table_type", tableTypes);
+                    cmd.Parameters.AddWithValue("@table_type", tableTypes);
 
 					SqlDataReader rdr = cmd.ExecuteReader();
 

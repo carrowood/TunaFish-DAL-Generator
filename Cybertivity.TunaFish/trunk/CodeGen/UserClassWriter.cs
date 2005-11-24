@@ -55,7 +55,7 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 			}
 			if(_table is Sql2kTableInfo){
 				Sql2kTableInfo sqltable = (Sql2kTableInfo) _table;
-				if(sqltable.Type==TableType.View){
+				if(sqltable.Type==TableType.View || _readOnly){
 					_readOnly = true;
 				}
 			}

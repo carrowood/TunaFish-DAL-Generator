@@ -213,11 +213,10 @@
 			internal static IDBUniqueKey GetFirstUniqueKey(DBUniqueKeyCollection uniqueKeys){
 				if(uniqueKeys!=null){
 					IDictionaryEnumerator enumUniqueKeys = uniqueKeys.GetEnumerator();
-					for(int j=0; j<uniqueKeys.Count; j++){
-						enumUniqueKeys.MoveNext();
-						IDBUniqueKey k = (IDBUniqueKey) enumUniqueKeys.Value;
+                    if(enumUniqueKeys.MoveNext()){
+                        IDBUniqueKey k = (IDBUniqueKey) enumUniqueKeys.Value;
 						return k;
-					}
+                    }
 				}
 				return null;
 			}

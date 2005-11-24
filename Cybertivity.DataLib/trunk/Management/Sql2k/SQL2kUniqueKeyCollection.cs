@@ -22,7 +22,7 @@ namespace Cybertivity.Data.Management.Sql2k
 			cmd.Connection = Connection;
 			cmd.CommandType = CommandType.StoredProcedure;
 			cmd.CommandText = "sp_helpindex";
-			cmd.Parameters.Add("@objname", TableName);
+			cmd.Parameters.AddWithValue("@objname", TableName);
 
 			try
 			{

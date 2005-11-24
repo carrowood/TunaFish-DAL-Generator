@@ -45,6 +45,11 @@ namespace Teletrack.Common.DataLayer
 		{
 		}
 
+        /// <summary>
+        /// Initializes a new instance of the DataLayerException class with serialized data
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="context"></param>
 		protected DataLayerException(SerializationInfo info, StreamingContext context) 
 			:base(info, context)
 		{

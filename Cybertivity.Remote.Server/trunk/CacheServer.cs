@@ -46,12 +46,12 @@ namespace BareServer1
 				if(_useRemoteErrorsSettingsFromConfig=="1"){
 					//WARNING: These 2 lines may cause a memory leak!
 					string fileName = System.Reflection.Assembly.GetExecutingAssembly().Location + ".config";
-					RemotingConfiguration.Configure(fileName);
+                    RemotingConfiguration.Configure(fileName, false);
 				}
 
 				IChannel chnl = GetChannel();
 
-				ChannelServices.RegisterChannel(chnl);
+                ChannelServices.RegisterChannel(chnl, false);
 				RemotingConfiguration.RegisterWellKnownServiceType(
 					typeof(Cybertivity.Remote.InterfaceLib.DBHelper),
 					_uri + _uriExtension,
@@ -108,13 +108,19 @@ namespace BareServer1
 			return chnl;
 		}
 
+        private static string GetAppSetting(string key)
+        {
+            System.Collections.Specialized.NameValueCollection appSettings = System.Configuration.ConfigurationManager.AppSettings;
+            return appSettings[key];
+        }
+
 		private static void ReadConfig(){
-			_useRemoteErrorsSettingsFromConfig = System.Configuration.ConfigurationSettings.AppSettings.Get("UseRemoteErrorsSettingsFromConfig");
-			string timeoutMs = System.Configuration.ConfigurationSettings.AppSettings.Get("TimeOut");
-			string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
-			string port = System.Configuration.ConfigurationSettings.AppSettings.Get("Port");
-			string channelType = System.Configuration.ConfigurationSettings.AppSettings.Get("ChannelType");
-			string formatterType = System.Configuration.ConfigurationSettings.AppSettings.Get("FormatterType");
+            _useRemoteErrorsSettingsFromConfig = GetAppSetting("UseRemoteErrorsSettingsFromConfig");
+            string timeoutMs = GetAppSetting("TimeOut");
+            string _connString = GetAppSetting("ConnectionString");
+            string port = GetAppSetting("Port");
+            string channelType = GetAppSetting("ChannelType");
+            string formatterType = GetAppSetting("FormatterType");
 
 			if(timeoutMs!=null) _timeoutMs = Convert.ToUInt64(timeoutMs);
 			if(port!=null) _port = Convert.ToInt32(port);

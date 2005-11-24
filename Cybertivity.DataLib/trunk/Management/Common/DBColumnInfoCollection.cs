@@ -34,30 +34,6 @@ namespace Cybertivity.Data.Management.Common {
 			innerHash = new Hashtable(dictionary, loadFactor);
 		}
 
-		public DBColumnInfoCollection(IHashCodeProvider codeProvider, IComparer comparer) {
-			innerHash = new Hashtable (codeProvider, comparer);
-		}
-
-		public DBColumnInfoCollection(int capacity, int loadFactor) {
-			innerHash = new Hashtable(capacity, loadFactor);
-		}
-
-		public DBColumnInfoCollection(IDictionary dictionary, IHashCodeProvider codeProvider, IComparer comparer) {
-			innerHash = new Hashtable (dictionary, codeProvider, comparer);
-		}
-		
-		public DBColumnInfoCollection(int capacity, IHashCodeProvider codeProvider, IComparer comparer) {
-			innerHash = new Hashtable (capacity, codeProvider, comparer);
-		}
-
-		public DBColumnInfoCollection(IDictionary dictionary, float loadFactor, IHashCodeProvider codeProvider, IComparer comparer) {
-			innerHash = new Hashtable (dictionary, loadFactor, codeProvider, comparer);
-		}
-
-		public DBColumnInfoCollection(int capacity, float loadFactor, IHashCodeProvider codeProvider, IComparer comparer) {
-			innerHash = new Hashtable (capacity, loadFactor, codeProvider, comparer);
-		}
-
 		
 #endregion
 

@@ -299,7 +299,7 @@ namespace Cybertivity.Remote.InterfaceLib
 				}
 
 
-				ChannelServices.RegisterChannel(chnl);
+				ChannelServices.RegisterChannel(chnl,false);
 				/*RemotingConfiguration.RegisterActivatedClientType(
 					typeof(DBHelper),
 					_URL);*/

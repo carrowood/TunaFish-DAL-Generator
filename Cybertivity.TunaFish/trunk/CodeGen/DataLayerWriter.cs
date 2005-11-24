@@ -242,6 +242,8 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			_sb.Append("			RemoteServers remoteServers = null;\r\n");
 			_sb.Append("			if(remoteServers==null & RemoteServers.AllowUserConfiguration){\r\n");
 			_sb.Append("				remoteServers = (RemoteServers) System.Configuration.ConfigurationSettings.GetConfig(\"RemoteServers\");\r\n");
+            //For 2.0 the above line is deprecated and we should use this nxt one instead...
+            _sb.Append("				//remoteServers = (RemoteServers) System.Configuration.ConfigurationManager.GetSection(\"RemoteServers\") as RemoteServers;\r\n");
 			_sb.Append("			}\r\n");
 			_sb.Append("			return remoteServers;\r\n");
 			_sb.Append("		}\r\n");
