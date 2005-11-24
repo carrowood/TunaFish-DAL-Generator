@@ -32,9 +32,6 @@ namespace Cybertivity.DAL.Generator {
 			System.Diagnostics.FileVersionInfo.GetVersionInfo
 			(System.Reflection.Assembly.GetExecutingAssembly().Location);
 		private Settings _settings = null;
-		private string _storedProcNameCustom = string.Empty;
-		private string _storedProcNameDate = "20040131_";
-		private string _storedProcNameTime = "1630_";
 
 		static private string _appTitle =
 			_appVersionInfo.ProductName.Trim();
@@ -190,6 +187,7 @@ namespace Cybertivity.DAL.Generator {
 			this.rbSql2kTrustedConnection.CheckedChanged += new EventHandler(this.SqlLoginAuthenticationChanged);
 
 			this.Text = _appTitle + " (v " + _appVersion + ") [New]";
+            UpdateSQLExampleName();
 
 			_dataTable = CreateDataTable();
 
@@ -1996,71 +1994,47 @@ namespace Cybertivity.DAL.Generator {
 
 		private void chkSQLCustomText_CheckedChanged(object sender, System.EventArgs e) {
 			txtSQLNameExample.Enabled = chkSQLCustomText.Checked;
-			if(chkSQLCustomText.Checked){
-				_storedProcNameCustom = txtSQLNameExample.Text;
-				if(_storedProcNameCustom.Length>0) _storedProcNameCustom += "_";
-			}else{
-				_storedProcNameCustom = "";
-			}
 			UpdateSQLExampleName();	
 		}
 
 		private void chkSQLDate_CheckedChanged(object sender, System.EventArgs e) {
-			if(chkSQLDate.Checked){
-				_storedProcNameDate = "20040131_";
-			}else{
-				_storedProcNameDate = "";
-			}
 			UpdateSQLExampleName();
 		}
 
 		private void chkSQLTime_CheckedChanged(object sender, System.EventArgs e) {
-			if(chkSQLTime.Checked){
-				_storedProcNameTime = "1630_";
-			}else{
-				_storedProcNameTime = "";
-			}
 			UpdateSQLExampleName();		
 		}
 
 		private void UpdateSQLExampleName(){
-			lblSQLNameExampleValue.Text = "dl_" 
-				+ _storedProcNameDate
-				+ _storedProcNameTime 
-				+ _storedProcNameCustom 
-				+ "GetByPrimaryKey";
+            lblSQLNameExampleValue.Text = GetFinalStoredProcText() + "GetByPrimaryKey"; ;
 		}
 
 		private string GetFinalStoredProcText(){
 			DateTime now = DateTime.Now;
-			_storedProcNameDate = string.Empty;
-			_storedProcNameTime = string.Empty;
-			if(chkSQLDate.Checked) _storedProcNameDate = now.ToString("yyMMdd_");
-			if(chkSQLTime.Checked) _storedProcNameTime = now.ToString("HHmm_");
-			string rtnString = "dl_" 
-				+ _storedProcNameDate
-				+ _storedProcNameTime 
-				+ _storedProcNameCustom;
+			string storedProcNameDate = string.Empty;
+            string storedProcNameTime = string.Empty;
+			if(chkSQLDate.Checked) storedProcNameDate = now.ToString("yyMMdd_");
+			if(chkSQLTime.Checked) storedProcNameTime = now.ToString("HHmm_");
+            string rtnString = "dl_"
+                + storedProcNameDate
+                + storedProcNameTime;
+            if (chkSQLCustomText.Checked && txtSQLNameExample.Text.Length>0) {
+                rtnString += (txtSQLNameExample.Text + "_");
+            }
 			return rtnString;
 		}
 
 		private void txtSQLNameExample_TextChanged(object sender, System.EventArgs e) {
+            txtSQLNameExample.Text = txtSQLNameExample.Text.Trim();
 			if(! Regex.IsMatch(txtSQLNameExample.Text, @"^([a-zA-Z\d_\-]+)$") ) {
 				if(txtSQLNameExample.Text.Length>0){
 					txtSQLNameExample.Text = txtSQLNameExample.Text.Substring(0,txtSQLNameExample.Text.Length-1);
-					MessageBox.Show("The Custome Text part of a stored procedure name can only include letters, numbers, underscores and dashes.");
+					MessageBox.Show("The Custom Text part of a stored procedure name can only include letters, numbers, underscores and dashes.");
 					txtSQLNameExample.Select(txtSQLNameExample.Text.Length,0);
 					return;
 				}
 			}
-		
-			if(chkSQLCustomText.Enabled){
-				_storedProcNameCustom = txtSQLNameExample.Text;
-				if(_storedProcNameCustom.Length>0) _storedProcNameCustom += "_";
-			}else{
-				_storedProcNameCustom = "";
-			}
-			UpdateSQLExampleName();	
+            UpdateSQLExampleName();	
 		}
 
 		private void mnuFileSave_Click(object sender, System.EventArgs e) {
