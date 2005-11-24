@@ -152,6 +152,9 @@ namespace Cybertivity.DAL.Generator {
 		private System.Windows.Forms.SaveFileDialog saveFileDialog1;
 		private System.Windows.Forms.OpenFileDialog openFileDialog1;
 		private System.Windows.Forms.Button btnSQL2kLockingHints;
+        private GroupBox grpTargetFramework;
+        private RadioButton radioFramework2_0;
+        private RadioButton radioFramework1_1;
 	
 		private enum DBType : byte {
 			SQL2K = 0
@@ -268,784 +271,821 @@ namespace Cybertivity.DAL.Generator {
 		/// the contents of this method with the code editor.
 		/// </summary>
 		private void InitializeComponent() {
-			this.components = new System.ComponentModel.Container();
-			this.ttTunaFishForm = new System.Windows.Forms.ToolTip(this.components);
-			this.btnSQL2kLockingHints = new System.Windows.Forms.Button();
-			this.mnuGrid = new System.Windows.Forms.ContextMenu();
-			this.mnuGridBaseOn = new System.Windows.Forms.MenuItem();
-			this.mnuGridUserOn = new System.Windows.Forms.MenuItem();
-			this.mnuGridLine1 = new System.Windows.Forms.MenuItem();
-			this.mnuGridCollectionOn = new System.Windows.Forms.MenuItem();
-			this.mnuGridCollectionOff = new System.Windows.Forms.MenuItem();
-			this.mnuGridLine2 = new System.Windows.Forms.MenuItem();
-			this.mnuGridSelectAll = new System.Windows.Forms.MenuItem();
-			this.tbctlServerTypes = new System.Windows.Forms.TabControl();
-			this.tabSql2k = new System.Windows.Forms.TabPage();
-			this.chkIgnoreSQL2KReplicationObjects = new System.Windows.Forms.CheckBox();
-			this.pnlSql2kTablesViews = new System.Windows.Forms.Panel();
-			this.rbSql2kTablesAndViews = new System.Windows.Forms.RadioButton();
-			this.rbSql2kViews = new System.Windows.Forms.RadioButton();
-			this.rbSql2kTables = new System.Windows.Forms.RadioButton();
-			this.pnlSql2kLoginOptions = new System.Windows.Forms.Panel();
-			this.txtSql2kPassword = new System.Windows.Forms.TextBox();
-			this.lblSql2kPassword = new System.Windows.Forms.Label();
-			this.lblSql2kLoginName = new System.Windows.Forms.Label();
-			this.txtSql2kLoginName = new System.Windows.Forms.TextBox();
-			this.rbSql2kSqlLogin = new System.Windows.Forms.RadioButton();
-			this.rbSql2kTrustedConnection = new System.Windows.Forms.RadioButton();
-			this.btnSql2kEnumerateServers = new System.Windows.Forms.Button();
-			this.cmbSql2kServer = new System.Windows.Forms.ComboBox();
-			this.lblSql2kDatabase = new System.Windows.Forms.Label();
-			this.cmbSql2kDatabase = new System.Windows.Forms.ComboBox();
-			this.chkAllCollections = new System.Windows.Forms.CheckBox();
-			this.chkAllExtended = new System.Windows.Forms.CheckBox();
-			this.chkAllBases = new System.Windows.Forms.CheckBox();
-			this.pnlDatabaseOptionsLeft = new System.Windows.Forms.Panel();
-			this.pnlDatabaseGeneral = new System.Windows.Forms.Panel();
-			this.pnlDatabaseOptionsRight = new System.Windows.Forms.Panel();
-			this._grid = new System.Windows.Forms.DataGrid();
-			this.pnlDatabaseOptions = new System.Windows.Forms.Panel();
-			this.tbctlMain = new System.Windows.Forms.TabControl();
-			this.tabDatabaseOptions = new System.Windows.Forms.TabPage();
-			this.tabCodeOptions = new System.Windows.Forms.TabPage();
-			this.pnlCodeOptions = new System.Windows.Forms.Panel();
-			this.grpSQLOptions = new System.Windows.Forms.GroupBox();
-			this.lblSQLNameExampleValue = new System.Windows.Forms.Label();
-			this.lblSQLNameExample = new System.Windows.Forms.Label();
-			this.txtSQLNameExample = new System.Windows.Forms.TextBox();
-			this.chkSQLCustomText = new System.Windows.Forms.CheckBox();
-			this.chkSQLTime = new System.Windows.Forms.CheckBox();
-			this.chkSQLDate = new System.Windows.Forms.CheckBox();
-			this.txtNamespace = new System.Windows.Forms.TextBox();
-			this.lblNamespace = new System.Windows.Forms.Label();
-			this.tabOutput = new System.Windows.Forms.TabPage();
-			this.pnlOutput = new System.Windows.Forms.Panel();
-			this.txtOutputResults = new System.Windows.Forms.TextBox();
-			this.pnlOutputControls = new System.Windows.Forms.Panel();
-			this.btnGenerateCode = new System.Windows.Forms.Button();
-			this.lblOutputDirectory = new System.Windows.Forms.Label();
-			this.panel1 = new System.Windows.Forms.Panel();
-			this.btnChooseDirectory = new System.Windows.Forms.Button();
-			this.txtOutputDirectory = new System.Windows.Forms.TextBox();
-			this.sbMain = new System.Windows.Forms.StatusBar();
-			this.pnlMain = new System.Windows.Forms.Panel();
-			this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-			this.mainMenu1 = new System.Windows.Forms.MainMenu();
-			this.mnuFile = new System.Windows.Forms.MenuItem();
-			this.mnuFileOpen = new System.Windows.Forms.MenuItem();
-			this.mnuFileSave = new System.Windows.Forms.MenuItem();
-			this.mnuFileSaveAs = new System.Windows.Forms.MenuItem();
-			this.mnuFileClose = new System.Windows.Forms.MenuItem();
-			this.menuItem4 = new System.Windows.Forms.MenuItem();
-			this.mnuFileExit = new System.Windows.Forms.MenuItem();
-			this.mnuHelp = new System.Windows.Forms.MenuItem();
-			this.mnuHelpAbout = new System.Windows.Forms.MenuItem();
-			this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
-			this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
-			this.tbctlServerTypes.SuspendLayout();
-			this.tabSql2k.SuspendLayout();
-			this.pnlSql2kTablesViews.SuspendLayout();
-			this.pnlSql2kLoginOptions.SuspendLayout();
-			this.pnlDatabaseOptionsLeft.SuspendLayout();
-			this.pnlDatabaseGeneral.SuspendLayout();
-			this.pnlDatabaseOptionsRight.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this._grid)).BeginInit();
-			this.pnlDatabaseOptions.SuspendLayout();
-			this.tbctlMain.SuspendLayout();
-			this.tabDatabaseOptions.SuspendLayout();
-			this.tabCodeOptions.SuspendLayout();
-			this.pnlCodeOptions.SuspendLayout();
-			this.grpSQLOptions.SuspendLayout();
-			this.tabOutput.SuspendLayout();
-			this.pnlOutput.SuspendLayout();
-			this.pnlOutputControls.SuspendLayout();
-			this.panel1.SuspendLayout();
-			this.pnlMain.SuspendLayout();
-			this.SuspendLayout();
-			// 
-			// btnSQL2kLockingHints
-			// 
-			this.btnSQL2kLockingHints.Location = new System.Drawing.Point(8, 208);
-			this.btnSQL2kLockingHints.Name = "btnSQL2kLockingHints";
-			this.btnSQL2kLockingHints.Size = new System.Drawing.Size(120, 23);
-			this.btnSQL2kLockingHints.TabIndex = 10;
-			this.btnSQL2kLockingHints.Text = "Copy Locking Hints";
-			this.ttTunaFishForm.SetToolTip(this.btnSQL2kLockingHints, "This will set the locking hints for all tables the same as the first table in the" +
-				" grid.");
-			this.btnSQL2kLockingHints.Click += new System.EventHandler(this.btnSQL2kLockingHints_Click);
-			// 
-			// mnuGrid
-			// 
-			this.mnuGrid.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					this.mnuGridBaseOn,
-																					this.mnuGridUserOn,
-																					this.mnuGridLine1,
-																					this.mnuGridCollectionOn,
-																					this.mnuGridCollectionOff,
-																					this.mnuGridLine2,
-																					this.mnuGridSelectAll});
-			// 
-			// mnuGridBaseOn
-			// 
-			this.mnuGridBaseOn.Index = 0;
-			this.mnuGridBaseOn.Text = "Set Base Classes On";
-			// 
-			// mnuGridUserOn
-			// 
-			this.mnuGridUserOn.Index = 1;
-			this.mnuGridUserOn.Text = "Set User Classes On";
-			// 
-			// mnuGridLine1
-			// 
-			this.mnuGridLine1.Index = 2;
-			this.mnuGridLine1.Text = "-";
-			// 
-			// mnuGridCollectionOn
-			// 
-			this.mnuGridCollectionOn.Index = 3;
-			this.mnuGridCollectionOn.Text = "Set Collections On";
-			// 
-			// mnuGridCollectionOff
-			// 
-			this.mnuGridCollectionOff.Index = 4;
-			this.mnuGridCollectionOff.Text = "Set Collections Off";
-			// 
-			// mnuGridLine2
-			// 
-			this.mnuGridLine2.Index = 5;
-			this.mnuGridLine2.Text = "-";
-			// 
-			// mnuGridSelectAll
-			// 
-			this.mnuGridSelectAll.Index = 6;
-			this.mnuGridSelectAll.Text = "Select &All Rows";
-			// 
-			// tbctlServerTypes
-			// 
-			this.tbctlServerTypes.Controls.Add(this.tabSql2k);
-			this.tbctlServerTypes.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.tbctlServerTypes.Location = new System.Drawing.Point(4, 4);
-			this.tbctlServerTypes.Name = "tbctlServerTypes";
-			this.tbctlServerTypes.SelectedIndex = 0;
-			this.tbctlServerTypes.Size = new System.Drawing.Size(224, 358);
-			this.tbctlServerTypes.TabIndex = 1;
-			// 
-			// tabSql2k
-			// 
-			this.tabSql2k.Controls.Add(this.btnSQL2kLockingHints);
-			this.tabSql2k.Controls.Add(this.chkIgnoreSQL2KReplicationObjects);
-			this.tabSql2k.Controls.Add(this.pnlSql2kTablesViews);
-			this.tabSql2k.Controls.Add(this.pnlSql2kLoginOptions);
-			this.tabSql2k.Controls.Add(this.btnSql2kEnumerateServers);
-			this.tabSql2k.Controls.Add(this.cmbSql2kServer);
-			this.tabSql2k.Controls.Add(this.lblSql2kDatabase);
-			this.tabSql2k.Controls.Add(this.cmbSql2kDatabase);
-			this.tabSql2k.Location = new System.Drawing.Point(4, 22);
-			this.tabSql2k.Name = "tabSql2k";
-			this.tabSql2k.Size = new System.Drawing.Size(216, 332);
-			this.tabSql2k.TabIndex = 0;
-			this.tabSql2k.Text = "Sql2k";
-			// 
-			// chkIgnoreSQL2KReplicationObjects
-			// 
-			this.chkIgnoreSQL2KReplicationObjects.Checked = true;
-			this.chkIgnoreSQL2KReplicationObjects.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.chkIgnoreSQL2KReplicationObjects.Location = new System.Drawing.Point(8, 180);
-			this.chkIgnoreSQL2KReplicationObjects.Name = "chkIgnoreSQL2KReplicationObjects";
-			this.chkIgnoreSQL2KReplicationObjects.Size = new System.Drawing.Size(168, 24);
-			this.chkIgnoreSQL2KReplicationObjects.TabIndex = 9;
-			this.chkIgnoreSQL2KReplicationObjects.Text = "Ignore Replication Objects";
-			this.chkIgnoreSQL2KReplicationObjects.CheckedChanged += new System.EventHandler(this.chkIgnoreSQL2KReplicationObjects_CheckedChanged);
-			// 
-			// pnlSql2kTablesViews
-			// 
-			this.pnlSql2kTablesViews.Controls.Add(this.rbSql2kTablesAndViews);
-			this.pnlSql2kTablesViews.Controls.Add(this.rbSql2kViews);
-			this.pnlSql2kTablesViews.Controls.Add(this.rbSql2kTables);
-			this.pnlSql2kTablesViews.Location = new System.Drawing.Point(0, 156);
-			this.pnlSql2kTablesViews.Name = "pnlSql2kTablesViews";
-			this.pnlSql2kTablesViews.Size = new System.Drawing.Size(216, 20);
-			this.pnlSql2kTablesViews.TabIndex = 8;
-			// 
-			// rbSql2kTablesAndViews
-			// 
-			this.rbSql2kTablesAndViews.Checked = true;
-			this.rbSql2kTablesAndViews.Location = new System.Drawing.Point(160, 0);
-			this.rbSql2kTablesAndViews.Name = "rbSql2kTablesAndViews";
-			this.rbSql2kTablesAndViews.Size = new System.Drawing.Size(56, 20);
-			this.rbSql2kTablesAndViews.TabIndex = 2;
-			this.rbSql2kTablesAndViews.TabStop = true;
-			this.rbSql2kTablesAndViews.Text = "Both";
-			this.rbSql2kTablesAndViews.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
-			// 
-			// rbSql2kViews
-			// 
-			this.rbSql2kViews.Location = new System.Drawing.Point(68, 0);
-			this.rbSql2kViews.Name = "rbSql2kViews";
-			this.rbSql2kViews.Size = new System.Drawing.Size(56, 20);
-			this.rbSql2kViews.TabIndex = 1;
-			this.rbSql2kViews.Text = "Views";
-			this.rbSql2kViews.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
-			// 
-			// rbSql2kTables
-			// 
-			this.rbSql2kTables.Location = new System.Drawing.Point(8, 0);
-			this.rbSql2kTables.Name = "rbSql2kTables";
-			this.rbSql2kTables.Size = new System.Drawing.Size(56, 20);
-			this.rbSql2kTables.TabIndex = 0;
-			this.rbSql2kTables.Text = "Tables";
-			this.rbSql2kTables.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
-			// 
-			// pnlSql2kLoginOptions
-			// 
-			this.pnlSql2kLoginOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.pnlSql2kLoginOptions.Controls.Add(this.txtSql2kPassword);
-			this.pnlSql2kLoginOptions.Controls.Add(this.lblSql2kPassword);
-			this.pnlSql2kLoginOptions.Controls.Add(this.lblSql2kLoginName);
-			this.pnlSql2kLoginOptions.Controls.Add(this.txtSql2kLoginName);
-			this.pnlSql2kLoginOptions.Controls.Add(this.rbSql2kSqlLogin);
-			this.pnlSql2kLoginOptions.Controls.Add(this.rbSql2kTrustedConnection);
-			this.pnlSql2kLoginOptions.Location = new System.Drawing.Point(0, 32);
-			this.pnlSql2kLoginOptions.Name = "pnlSql2kLoginOptions";
-			this.pnlSql2kLoginOptions.Size = new System.Drawing.Size(216, 88);
-			this.pnlSql2kLoginOptions.TabIndex = 2;
-			// 
-			// txtSql2kPassword
-			// 
-			this.txtSql2kPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.txtSql2kPassword.AutoSize = false;
-			this.txtSql2kPassword.Enabled = false;
-			this.txtSql2kPassword.Location = new System.Drawing.Point(100, 68);
-			this.txtSql2kPassword.Name = "txtSql2kPassword";
-			this.txtSql2kPassword.PasswordChar = '*';
-			this.txtSql2kPassword.Size = new System.Drawing.Size(112, 20);
-			this.txtSql2kPassword.TabIndex = 5;
-			this.txtSql2kPassword.Text = "";
-			this.txtSql2kPassword.WordWrap = false;
-			// 
-			// lblSql2kPassword
-			// 
-			this.lblSql2kPassword.Location = new System.Drawing.Point(16, 68);
-			this.lblSql2kPassword.Name = "lblSql2kPassword";
-			this.lblSql2kPassword.Size = new System.Drawing.Size(84, 20);
-			this.lblSql2kPassword.TabIndex = 4;
-			this.lblSql2kPassword.Text = "Password:";
-			this.lblSql2kPassword.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			// 
-			// lblSql2kLoginName
-			// 
-			this.lblSql2kLoginName.Location = new System.Drawing.Point(16, 48);
-			this.lblSql2kLoginName.Name = "lblSql2kLoginName";
-			this.lblSql2kLoginName.Size = new System.Drawing.Size(84, 20);
-			this.lblSql2kLoginName.TabIndex = 3;
-			this.lblSql2kLoginName.Text = "Login Name:";
-			this.lblSql2kLoginName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			// 
-			// txtSql2kLoginName
-			// 
-			this.txtSql2kLoginName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.txtSql2kLoginName.AutoSize = false;
-			this.txtSql2kLoginName.Enabled = false;
-			this.txtSql2kLoginName.Location = new System.Drawing.Point(100, 48);
-			this.txtSql2kLoginName.Name = "txtSql2kLoginName";
-			this.txtSql2kLoginName.Size = new System.Drawing.Size(112, 20);
-			this.txtSql2kLoginName.TabIndex = 2;
-			this.txtSql2kLoginName.Text = "";
-			this.txtSql2kLoginName.WordWrap = false;
-			// 
-			// rbSql2kSqlLogin
-			// 
-			this.rbSql2kSqlLogin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.rbSql2kSqlLogin.Location = new System.Drawing.Point(8, 28);
-			this.rbSql2kSqlLogin.Name = "rbSql2kSqlLogin";
-			this.rbSql2kSqlLogin.Size = new System.Drawing.Size(204, 20);
-			this.rbSql2kSqlLogin.TabIndex = 1;
-			this.rbSql2kSqlLogin.Text = "Use SQL Server authentication";
-			// 
-			// rbSql2kTrustedConnection
-			// 
-			this.rbSql2kTrustedConnection.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.rbSql2kTrustedConnection.Checked = true;
-			this.rbSql2kTrustedConnection.Location = new System.Drawing.Point(8, 4);
-			this.rbSql2kTrustedConnection.Name = "rbSql2kTrustedConnection";
-			this.rbSql2kTrustedConnection.Size = new System.Drawing.Size(204, 20);
-			this.rbSql2kTrustedConnection.TabIndex = 0;
-			this.rbSql2kTrustedConnection.TabStop = true;
-			this.rbSql2kTrustedConnection.Text = "Use Windows authentication";
-			// 
-			// btnSql2kEnumerateServers
-			// 
-			this.btnSql2kEnumerateServers.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-			this.btnSql2kEnumerateServers.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((System.Byte)(0)));
-			this.btnSql2kEnumerateServers.Location = new System.Drawing.Point(188, 4);
-			this.btnSql2kEnumerateServers.Name = "btnSql2kEnumerateServers";
-			this.btnSql2kEnumerateServers.Size = new System.Drawing.Size(24, 21);
-			this.btnSql2kEnumerateServers.TabIndex = 1;
-			this.btnSql2kEnumerateServers.Text = "...";
-			this.btnSql2kEnumerateServers.Click += new System.EventHandler(this.btnSql2kEnumerateServers_Click);
-			// 
-			// cmbSql2kServer
-			// 
-			this.cmbSql2kServer.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.cmbSql2kServer.Location = new System.Drawing.Point(4, 4);
-			this.cmbSql2kServer.Name = "cmbSql2kServer";
-			this.cmbSql2kServer.Size = new System.Drawing.Size(180, 21);
-			this.cmbSql2kServer.Sorted = true;
-			this.cmbSql2kServer.TabIndex = 0;
-			this.cmbSql2kServer.SelectedIndexChanged += new System.EventHandler(this.cmbSql2kServer_SelectedIndexChanged);
-			// 
-			// lblSql2kDatabase
-			// 
-			this.lblSql2kDatabase.Location = new System.Drawing.Point(4, 128);
-			this.lblSql2kDatabase.Name = "lblSql2kDatabase";
-			this.lblSql2kDatabase.Size = new System.Drawing.Size(56, 20);
-			this.lblSql2kDatabase.TabIndex = 6;
-			this.lblSql2kDatabase.Text = "Database:";
-			this.lblSql2kDatabase.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			// 
-			// cmbSql2kDatabase
-			// 
-			this.cmbSql2kDatabase.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.cmbSql2kDatabase.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-			this.cmbSql2kDatabase.Location = new System.Drawing.Point(60, 128);
-			this.cmbSql2kDatabase.Name = "cmbSql2kDatabase";
-			this.cmbSql2kDatabase.Size = new System.Drawing.Size(152, 21);
-			this.cmbSql2kDatabase.Sorted = true;
-			this.cmbSql2kDatabase.TabIndex = 7;
-			// 
-			// chkAllCollections
-			// 
-			this.chkAllCollections.Enabled = false;
-			this.chkAllCollections.Location = new System.Drawing.Point(8, 56);
-			this.chkAllCollections.Name = "chkAllCollections";
-			this.chkAllCollections.Size = new System.Drawing.Size(192, 24);
-			this.chkAllCollections.TabIndex = 12;
-			this.chkAllCollections.Text = "Select all Collection classes";
-			this.chkAllCollections.CheckedChanged += new System.EventHandler(this.chkAllCollections_CheckedChanged);
-			// 
-			// chkAllExtended
-			// 
-			this.chkAllExtended.Enabled = false;
-			this.chkAllExtended.Location = new System.Drawing.Point(8, 32);
-			this.chkAllExtended.Name = "chkAllExtended";
-			this.chkAllExtended.Size = new System.Drawing.Size(192, 24);
-			this.chkAllExtended.TabIndex = 11;
-			this.chkAllExtended.Text = "Select all User classes";
-			this.chkAllExtended.CheckedChanged += new System.EventHandler(this.chkAllExtended_CheckedChanged);
-			// 
-			// chkAllBases
-			// 
-			this.chkAllBases.Checked = true;
-			this.chkAllBases.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.chkAllBases.Enabled = false;
-			this.chkAllBases.Location = new System.Drawing.Point(8, 8);
-			this.chkAllBases.Name = "chkAllBases";
-			this.chkAllBases.Size = new System.Drawing.Size(152, 24);
-			this.chkAllBases.TabIndex = 10;
-			this.chkAllBases.Text = "Select all Base classes";
-			this.chkAllBases.CheckedChanged += new System.EventHandler(this.chkAllBases_CheckedChanged);
-			// 
-			// pnlDatabaseOptionsLeft
-			// 
-			this.pnlDatabaseOptionsLeft.Controls.Add(this.pnlDatabaseGeneral);
-			this.pnlDatabaseOptionsLeft.Controls.Add(this.tbctlServerTypes);
-			this.pnlDatabaseOptionsLeft.Dock = System.Windows.Forms.DockStyle.Left;
-			this.pnlDatabaseOptionsLeft.DockPadding.Bottom = 4;
-			this.pnlDatabaseOptionsLeft.DockPadding.Left = 4;
-			this.pnlDatabaseOptionsLeft.DockPadding.Top = 4;
-			this.pnlDatabaseOptionsLeft.Location = new System.Drawing.Point(0, 0);
-			this.pnlDatabaseOptionsLeft.Name = "pnlDatabaseOptionsLeft";
-			this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 366);
-			this.pnlDatabaseOptionsLeft.TabIndex = 2;
-			// 
-			// pnlDatabaseGeneral
-			// 
-			this.pnlDatabaseGeneral.Controls.Add(this.chkAllCollections);
-			this.pnlDatabaseGeneral.Controls.Add(this.chkAllExtended);
-			this.pnlDatabaseGeneral.Controls.Add(this.chkAllBases);
-			this.pnlDatabaseGeneral.Dock = System.Windows.Forms.DockStyle.Bottom;
-			this.pnlDatabaseGeneral.Location = new System.Drawing.Point(4, 282);
-			this.pnlDatabaseGeneral.Name = "pnlDatabaseGeneral";
-			this.pnlDatabaseGeneral.Size = new System.Drawing.Size(224, 80);
-			this.pnlDatabaseGeneral.TabIndex = 2;
-			// 
-			// pnlDatabaseOptionsRight
-			// 
-			this.pnlDatabaseOptionsRight.Controls.Add(this._grid);
-			this.pnlDatabaseOptionsRight.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlDatabaseOptionsRight.DockPadding.All = 4;
-			this.pnlDatabaseOptionsRight.Location = new System.Drawing.Point(228, 0);
-			this.pnlDatabaseOptionsRight.Name = "pnlDatabaseOptionsRight";
-			this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(388, 366);
-			this.pnlDatabaseOptionsRight.TabIndex = 3;
-			// 
-			// _grid
-			// 
-			this._grid.CaptionVisible = false;
-			this._grid.DataMember = "";
-			this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
-			this._grid.HeaderForeColor = System.Drawing.SystemColors.ControlText;
-			this._grid.Location = new System.Drawing.Point(4, 4);
-			this._grid.Name = "_grid";
-			this._grid.RowHeadersVisible = false;
-			this._grid.Size = new System.Drawing.Size(380, 358);
-			this._grid.TabIndex = 0;
-			// 
-			// pnlDatabaseOptions
-			// 
-			this.pnlDatabaseOptions.Controls.Add(this.pnlDatabaseOptionsRight);
-			this.pnlDatabaseOptions.Controls.Add(this.pnlDatabaseOptionsLeft);
-			this.pnlDatabaseOptions.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlDatabaseOptions.Location = new System.Drawing.Point(0, 0);
-			this.pnlDatabaseOptions.Name = "pnlDatabaseOptions";
-			this.pnlDatabaseOptions.Size = new System.Drawing.Size(616, 366);
-			this.pnlDatabaseOptions.TabIndex = 4;
-			// 
-			// tbctlMain
-			// 
-			this.tbctlMain.Controls.Add(this.tabDatabaseOptions);
-			this.tbctlMain.Controls.Add(this.tabCodeOptions);
-			this.tbctlMain.Controls.Add(this.tabOutput);
-			this.tbctlMain.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.tbctlMain.ItemSize = new System.Drawing.Size(58, 25);
-			this.tbctlMain.Location = new System.Drawing.Point(0, 0);
-			this.tbctlMain.Name = "tbctlMain";
-			this.tbctlMain.SelectedIndex = 0;
-			this.tbctlMain.Size = new System.Drawing.Size(624, 399);
-			this.tbctlMain.TabIndex = 5;
-			// 
-			// tabDatabaseOptions
-			// 
-			this.tabDatabaseOptions.Controls.Add(this.pnlDatabaseOptions);
-			this.tabDatabaseOptions.Location = new System.Drawing.Point(4, 29);
-			this.tabDatabaseOptions.Name = "tabDatabaseOptions";
-			this.tabDatabaseOptions.Size = new System.Drawing.Size(616, 366);
-			this.tabDatabaseOptions.TabIndex = 0;
-			this.tabDatabaseOptions.Text = "Database";
-			// 
-			// tabCodeOptions
-			// 
-			this.tabCodeOptions.Controls.Add(this.pnlCodeOptions);
-			this.tabCodeOptions.Location = new System.Drawing.Point(4, 29);
-			this.tabCodeOptions.Name = "tabCodeOptions";
-			this.tabCodeOptions.Size = new System.Drawing.Size(616, 366);
-			this.tabCodeOptions.TabIndex = 1;
-			this.tabCodeOptions.Text = "Coding Options";
-			// 
-			// pnlCodeOptions
-			// 
-			this.pnlCodeOptions.Controls.Add(this.grpSQLOptions);
-			this.pnlCodeOptions.Controls.Add(this.txtNamespace);
-			this.pnlCodeOptions.Controls.Add(this.lblNamespace);
-			this.pnlCodeOptions.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlCodeOptions.Location = new System.Drawing.Point(0, 0);
-			this.pnlCodeOptions.Name = "pnlCodeOptions";
-			this.pnlCodeOptions.Size = new System.Drawing.Size(616, 366);
-			this.pnlCodeOptions.TabIndex = 0;
-			// 
-			// grpSQLOptions
-			// 
-			this.grpSQLOptions.Controls.Add(this.lblSQLNameExampleValue);
-			this.grpSQLOptions.Controls.Add(this.lblSQLNameExample);
-			this.grpSQLOptions.Controls.Add(this.txtSQLNameExample);
-			this.grpSQLOptions.Controls.Add(this.chkSQLCustomText);
-			this.grpSQLOptions.Controls.Add(this.chkSQLTime);
-			this.grpSQLOptions.Controls.Add(this.chkSQLDate);
-			this.grpSQLOptions.Location = new System.Drawing.Point(16, 56);
-			this.grpSQLOptions.Name = "grpSQLOptions";
-			this.grpSQLOptions.Size = new System.Drawing.Size(584, 96);
-			this.grpSQLOptions.TabIndex = 2;
-			this.grpSQLOptions.TabStop = false;
-			this.grpSQLOptions.Text = "Stored Procedure Names";
-			// 
-			// lblSQLNameExampleValue
-			// 
-			this.lblSQLNameExampleValue.ForeColor = System.Drawing.SystemColors.ActiveCaption;
-			this.lblSQLNameExampleValue.Location = new System.Drawing.Point(120, 72);
-			this.lblSQLNameExampleValue.Name = "lblSQLNameExampleValue";
-			this.lblSQLNameExampleValue.Size = new System.Drawing.Size(384, 16);
-			this.lblSQLNameExampleValue.TabIndex = 5;
-			this.lblSQLNameExampleValue.Text = "dl_20040131_GetByPrimaryKey";
-			// 
-			// lblSQLNameExample
-			// 
-			this.lblSQLNameExample.Location = new System.Drawing.Point(24, 72);
-			this.lblSQLNameExample.Name = "lblSQLNameExample";
-			this.lblSQLNameExample.Size = new System.Drawing.Size(88, 16);
-			this.lblSQLNameExample.TabIndex = 4;
-			this.lblSQLNameExample.Text = "Example Name:";
-			// 
-			// txtSQLNameExample
-			// 
-			this.txtSQLNameExample.Enabled = false;
-			this.txtSQLNameExample.Location = new System.Drawing.Point(192, 40);
-			this.txtSQLNameExample.MaxLength = 20;
-			this.txtSQLNameExample.Name = "txtSQLNameExample";
-			this.txtSQLNameExample.Size = new System.Drawing.Size(216, 20);
-			this.txtSQLNameExample.TabIndex = 3;
-			this.txtSQLNameExample.Text = "";
-			this.txtSQLNameExample.TextChanged += new System.EventHandler(this.txtSQLNameExample_TextChanged);
-			// 
-			// chkSQLCustomText
-			// 
-			this.chkSQLCustomText.Location = new System.Drawing.Point(24, 40);
-			this.chkSQLCustomText.Name = "chkSQLCustomText";
-			this.chkSQLCustomText.Size = new System.Drawing.Size(176, 24);
-			this.chkSQLCustomText.TabIndex = 2;
-			this.chkSQLCustomText.Text = "Include Custom Text in Name";
-			this.chkSQLCustomText.CheckedChanged += new System.EventHandler(this.chkSQLCustomText_CheckedChanged);
-			// 
-			// chkSQLTime
-			// 
-			this.chkSQLTime.Location = new System.Drawing.Point(192, 16);
-			this.chkSQLTime.Name = "chkSQLTime";
-			this.chkSQLTime.Size = new System.Drawing.Size(160, 24);
-			this.chkSQLTime.TabIndex = 1;
-			this.chkSQLTime.Text = "Include Time in Name";
-			this.chkSQLTime.CheckedChanged += new System.EventHandler(this.chkSQLTime_CheckedChanged);
-			// 
-			// chkSQLDate
-			// 
-			this.chkSQLDate.Checked = true;
-			this.chkSQLDate.CheckState = System.Windows.Forms.CheckState.Checked;
-			this.chkSQLDate.Location = new System.Drawing.Point(24, 16);
-			this.chkSQLDate.Name = "chkSQLDate";
-			this.chkSQLDate.Size = new System.Drawing.Size(136, 24);
-			this.chkSQLDate.TabIndex = 0;
-			this.chkSQLDate.Text = "Include Date in Name";
-			this.chkSQLDate.CheckedChanged += new System.EventHandler(this.chkSQLDate_CheckedChanged);
-			// 
-			// txtNamespace
-			// 
-			this.txtNamespace.Location = new System.Drawing.Point(96, 17);
-			this.txtNamespace.Name = "txtNamespace";
-			this.txtNamespace.Size = new System.Drawing.Size(168, 20);
-			this.txtNamespace.TabIndex = 1;
-			this.txtNamespace.Text = "MyCompany.ORMLib";
-			// 
-			// lblNamespace
-			// 
-			this.lblNamespace.Location = new System.Drawing.Point(16, 16);
-			this.lblNamespace.Name = "lblNamespace";
-			this.lblNamespace.Size = new System.Drawing.Size(72, 23);
-			this.lblNamespace.TabIndex = 0;
-			this.lblNamespace.Text = "Namespace:";
-			this.lblNamespace.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			// 
-			// tabOutput
-			// 
-			this.tabOutput.Controls.Add(this.pnlOutput);
-			this.tabOutput.Location = new System.Drawing.Point(4, 29);
-			this.tabOutput.Name = "tabOutput";
-			this.tabOutput.Size = new System.Drawing.Size(616, 366);
-			this.tabOutput.TabIndex = 3;
-			this.tabOutput.Text = "Output";
-			// 
-			// pnlOutput
-			// 
-			this.pnlOutput.Controls.Add(this.txtOutputResults);
-			this.pnlOutput.Controls.Add(this.pnlOutputControls);
-			this.pnlOutput.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlOutput.Location = new System.Drawing.Point(0, 0);
-			this.pnlOutput.Name = "pnlOutput";
-			this.pnlOutput.Size = new System.Drawing.Size(616, 366);
-			this.pnlOutput.TabIndex = 4;
-			// 
-			// txtOutputResults
-			// 
-			this.txtOutputResults.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.txtOutputResults.Location = new System.Drawing.Point(176, 0);
-			this.txtOutputResults.Multiline = true;
-			this.txtOutputResults.Name = "txtOutputResults";
-			this.txtOutputResults.ReadOnly = true;
-			this.txtOutputResults.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-			this.txtOutputResults.Size = new System.Drawing.Size(440, 366);
-			this.txtOutputResults.TabIndex = 5;
-			this.txtOutputResults.Text = "";
-			// 
-			// pnlOutputControls
-			// 
-			this.pnlOutputControls.Controls.Add(this.btnGenerateCode);
-			this.pnlOutputControls.Controls.Add(this.lblOutputDirectory);
-			this.pnlOutputControls.Controls.Add(this.panel1);
-			this.pnlOutputControls.Dock = System.Windows.Forms.DockStyle.Left;
-			this.pnlOutputControls.Location = new System.Drawing.Point(0, 0);
-			this.pnlOutputControls.Name = "pnlOutputControls";
-			this.pnlOutputControls.Size = new System.Drawing.Size(176, 366);
-			this.pnlOutputControls.TabIndex = 4;
-			// 
-			// btnGenerateCode
-			// 
-			this.btnGenerateCode.Anchor = System.Windows.Forms.AnchorStyles.Top;
-			this.btnGenerateCode.Location = new System.Drawing.Point(51, 64);
-			this.btnGenerateCode.Name = "btnGenerateCode";
-			this.btnGenerateCode.TabIndex = 3;
-			this.btnGenerateCode.Text = "Generate!";
-			this.btnGenerateCode.Click += new System.EventHandler(this.btnGenerateCode_Click);
-			// 
-			// lblOutputDirectory
-			// 
-			this.lblOutputDirectory.Anchor = System.Windows.Forms.AnchorStyles.Top;
-			this.lblOutputDirectory.Location = new System.Drawing.Point(40, 8);
-			this.lblOutputDirectory.Name = "lblOutputDirectory";
-			this.lblOutputDirectory.Size = new System.Drawing.Size(96, 23);
-			this.lblOutputDirectory.TabIndex = 2;
-			this.lblOutputDirectory.Text = "Output Directory:";
-			this.lblOutputDirectory.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-			// 
-			// panel1
-			// 
-			this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-			this.panel1.Controls.Add(this.btnChooseDirectory);
-			this.panel1.Controls.Add(this.txtOutputDirectory);
-			this.panel1.Location = new System.Drawing.Point(4, 24);
-			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(168, 40);
-			this.panel1.TabIndex = 5;
-			// 
-			// btnChooseDirectory
-			// 
-			this.btnChooseDirectory.Location = new System.Drawing.Point(136, 8);
-			this.btnChooseDirectory.Name = "btnChooseDirectory";
-			this.btnChooseDirectory.Size = new System.Drawing.Size(24, 23);
-			this.btnChooseDirectory.TabIndex = 1;
-			this.btnChooseDirectory.Text = "...";
-			this.btnChooseDirectory.Click += new System.EventHandler(this.btnChooseDirectory_Click);
-			// 
-			// txtOutputDirectory
-			// 
-			this.txtOutputDirectory.Location = new System.Drawing.Point(8, 8);
-			this.txtOutputDirectory.Name = "txtOutputDirectory";
-			this.txtOutputDirectory.ReadOnly = true;
-			this.txtOutputDirectory.Size = new System.Drawing.Size(128, 20);
-			this.txtOutputDirectory.TabIndex = 0;
-			this.txtOutputDirectory.Text = "c:\\";
-			// 
-			// sbMain
-			// 
-			this.sbMain.Location = new System.Drawing.Point(0, 399);
-			this.sbMain.Name = "sbMain";
-			this.sbMain.Size = new System.Drawing.Size(624, 22);
-			this.sbMain.TabIndex = 6;
-			// 
-			// pnlMain
-			// 
-			this.pnlMain.Controls.Add(this.tbctlMain);
-			this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.pnlMain.Location = new System.Drawing.Point(0, 0);
-			this.pnlMain.Name = "pnlMain";
-			this.pnlMain.Size = new System.Drawing.Size(624, 399);
-			this.pnlMain.TabIndex = 7;
-			// 
-			// mainMenu1
-			// 
-			this.mainMenu1.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					  this.mnuFile,
-																					  this.mnuHelp});
-			// 
-			// mnuFile
-			// 
-			this.mnuFile.Index = 0;
-			this.mnuFile.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					this.mnuFileOpen,
-																					this.mnuFileSave,
-																					this.mnuFileSaveAs,
-																					this.mnuFileClose,
-																					this.menuItem4,
-																					this.mnuFileExit});
-			this.mnuFile.Text = "&File";
-			// 
-			// mnuFileOpen
-			// 
-			this.mnuFileOpen.Enabled = false;
-			this.mnuFileOpen.Index = 0;
-			this.mnuFileOpen.Text = "&Open";
-			this.mnuFileOpen.Click += new System.EventHandler(this.mnuFileOpen_Click);
-			// 
-			// mnuFileSave
-			// 
-			this.mnuFileSave.Enabled = false;
-			this.mnuFileSave.Index = 1;
-			this.mnuFileSave.Text = "&Save";
-			this.mnuFileSave.Click += new System.EventHandler(this.mnuFileSave_Click);
-			// 
-			// mnuFileSaveAs
-			// 
-			this.mnuFileSaveAs.Enabled = false;
-			this.mnuFileSaveAs.Index = 2;
-			this.mnuFileSaveAs.Text = "Save &As";
-			this.mnuFileSaveAs.Click += new System.EventHandler(this.mnuFileSaveAs_Click);
-			// 
-			// mnuFileClose
-			// 
-			this.mnuFileClose.Enabled = false;
-			this.mnuFileClose.Index = 3;
-			this.mnuFileClose.Text = "&Close";
-			this.mnuFileClose.Click += new System.EventHandler(this.mnuFileClose_Click);
-			// 
-			// menuItem4
-			// 
-			this.menuItem4.Index = 4;
-			this.menuItem4.Text = "-";
-			// 
-			// mnuFileExit
-			// 
-			this.mnuFileExit.Index = 5;
-			this.mnuFileExit.Text = "Exit";
-			this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
-			// 
-			// mnuHelp
-			// 
-			this.mnuHelp.Index = 1;
-			this.mnuHelp.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
-																					this.mnuHelpAbout});
-			this.mnuHelp.Text = "&Help";
-			// 
-			// mnuHelpAbout
-			// 
-			this.mnuHelpAbout.Index = 0;
-			this.mnuHelpAbout.Text = "&About";
-			// 
-			// TunaFishForm
-			// 
-			this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
-			this.ClientSize = new System.Drawing.Size(624, 421);
-			this.Controls.Add(this.pnlMain);
-			this.Controls.Add(this.sbMain);
-			this.Menu = this.mainMenu1;
-			this.MinimumSize = new System.Drawing.Size(620, 455);
-			this.Name = "TunaFishForm";
-			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-			this.Text = "TunaFish [New]";
-			this.Closing += new System.ComponentModel.CancelEventHandler(this.TunaFishForm_Closing);
-			this.Closed += new System.EventHandler(this.TunaFishForm_Closed);
-			this.tbctlServerTypes.ResumeLayout(false);
-			this.tabSql2k.ResumeLayout(false);
-			this.pnlSql2kTablesViews.ResumeLayout(false);
-			this.pnlSql2kLoginOptions.ResumeLayout(false);
-			this.pnlDatabaseOptionsLeft.ResumeLayout(false);
-			this.pnlDatabaseGeneral.ResumeLayout(false);
-			this.pnlDatabaseOptionsRight.ResumeLayout(false);
-			((System.ComponentModel.ISupportInitialize)(this._grid)).EndInit();
-			this.pnlDatabaseOptions.ResumeLayout(false);
-			this.tbctlMain.ResumeLayout(false);
-			this.tabDatabaseOptions.ResumeLayout(false);
-			this.tabCodeOptions.ResumeLayout(false);
-			this.pnlCodeOptions.ResumeLayout(false);
-			this.grpSQLOptions.ResumeLayout(false);
-			this.tabOutput.ResumeLayout(false);
-			this.pnlOutput.ResumeLayout(false);
-			this.pnlOutputControls.ResumeLayout(false);
-			this.panel1.ResumeLayout(false);
-			this.pnlMain.ResumeLayout(false);
-			this.ResumeLayout(false);
+            this.components = new System.ComponentModel.Container();
+            this.ttTunaFishForm = new System.Windows.Forms.ToolTip(this.components);
+            this.btnSQL2kLockingHints = new System.Windows.Forms.Button();
+            this.mnuGrid = new System.Windows.Forms.ContextMenu();
+            this.mnuGridBaseOn = new System.Windows.Forms.MenuItem();
+            this.mnuGridUserOn = new System.Windows.Forms.MenuItem();
+            this.mnuGridLine1 = new System.Windows.Forms.MenuItem();
+            this.mnuGridCollectionOn = new System.Windows.Forms.MenuItem();
+            this.mnuGridCollectionOff = new System.Windows.Forms.MenuItem();
+            this.mnuGridLine2 = new System.Windows.Forms.MenuItem();
+            this.mnuGridSelectAll = new System.Windows.Forms.MenuItem();
+            this.tbctlServerTypes = new System.Windows.Forms.TabControl();
+            this.tabSql2k = new System.Windows.Forms.TabPage();
+            this.chkIgnoreSQL2KReplicationObjects = new System.Windows.Forms.CheckBox();
+            this.pnlSql2kTablesViews = new System.Windows.Forms.Panel();
+            this.rbSql2kTablesAndViews = new System.Windows.Forms.RadioButton();
+            this.rbSql2kViews = new System.Windows.Forms.RadioButton();
+            this.rbSql2kTables = new System.Windows.Forms.RadioButton();
+            this.pnlSql2kLoginOptions = new System.Windows.Forms.Panel();
+            this.txtSql2kPassword = new System.Windows.Forms.TextBox();
+            this.lblSql2kPassword = new System.Windows.Forms.Label();
+            this.lblSql2kLoginName = new System.Windows.Forms.Label();
+            this.txtSql2kLoginName = new System.Windows.Forms.TextBox();
+            this.rbSql2kSqlLogin = new System.Windows.Forms.RadioButton();
+            this.rbSql2kTrustedConnection = new System.Windows.Forms.RadioButton();
+            this.btnSql2kEnumerateServers = new System.Windows.Forms.Button();
+            this.cmbSql2kServer = new System.Windows.Forms.ComboBox();
+            this.lblSql2kDatabase = new System.Windows.Forms.Label();
+            this.cmbSql2kDatabase = new System.Windows.Forms.ComboBox();
+            this.chkAllCollections = new System.Windows.Forms.CheckBox();
+            this.chkAllExtended = new System.Windows.Forms.CheckBox();
+            this.chkAllBases = new System.Windows.Forms.CheckBox();
+            this.pnlDatabaseOptionsLeft = new System.Windows.Forms.Panel();
+            this.pnlDatabaseGeneral = new System.Windows.Forms.Panel();
+            this.pnlDatabaseOptionsRight = new System.Windows.Forms.Panel();
+            this._grid = new System.Windows.Forms.DataGrid();
+            this.pnlDatabaseOptions = new System.Windows.Forms.Panel();
+            this.tbctlMain = new System.Windows.Forms.TabControl();
+            this.tabDatabaseOptions = new System.Windows.Forms.TabPage();
+            this.tabCodeOptions = new System.Windows.Forms.TabPage();
+            this.pnlCodeOptions = new System.Windows.Forms.Panel();
+            this.grpSQLOptions = new System.Windows.Forms.GroupBox();
+            this.lblSQLNameExampleValue = new System.Windows.Forms.Label();
+            this.lblSQLNameExample = new System.Windows.Forms.Label();
+            this.txtSQLNameExample = new System.Windows.Forms.TextBox();
+            this.chkSQLCustomText = new System.Windows.Forms.CheckBox();
+            this.chkSQLTime = new System.Windows.Forms.CheckBox();
+            this.chkSQLDate = new System.Windows.Forms.CheckBox();
+            this.txtNamespace = new System.Windows.Forms.TextBox();
+            this.lblNamespace = new System.Windows.Forms.Label();
+            this.tabOutput = new System.Windows.Forms.TabPage();
+            this.pnlOutput = new System.Windows.Forms.Panel();
+            this.txtOutputResults = new System.Windows.Forms.TextBox();
+            this.pnlOutputControls = new System.Windows.Forms.Panel();
+            this.btnGenerateCode = new System.Windows.Forms.Button();
+            this.lblOutputDirectory = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btnChooseDirectory = new System.Windows.Forms.Button();
+            this.txtOutputDirectory = new System.Windows.Forms.TextBox();
+            this.sbMain = new System.Windows.Forms.StatusBar();
+            this.pnlMain = new System.Windows.Forms.Panel();
+            this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            this.mainMenu1 = new System.Windows.Forms.MainMenu(this.components);
+            this.mnuFile = new System.Windows.Forms.MenuItem();
+            this.mnuFileOpen = new System.Windows.Forms.MenuItem();
+            this.mnuFileSave = new System.Windows.Forms.MenuItem();
+            this.mnuFileSaveAs = new System.Windows.Forms.MenuItem();
+            this.mnuFileClose = new System.Windows.Forms.MenuItem();
+            this.menuItem4 = new System.Windows.Forms.MenuItem();
+            this.mnuFileExit = new System.Windows.Forms.MenuItem();
+            this.mnuHelp = new System.Windows.Forms.MenuItem();
+            this.mnuHelpAbout = new System.Windows.Forms.MenuItem();
+            this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
+            this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
+            this.grpTargetFramework = new System.Windows.Forms.GroupBox();
+            this.radioFramework1_1 = new System.Windows.Forms.RadioButton();
+            this.radioFramework2_0 = new System.Windows.Forms.RadioButton();
+            this.tbctlServerTypes.SuspendLayout();
+            this.tabSql2k.SuspendLayout();
+            this.pnlSql2kTablesViews.SuspendLayout();
+            this.pnlSql2kLoginOptions.SuspendLayout();
+            this.pnlDatabaseOptionsLeft.SuspendLayout();
+            this.pnlDatabaseGeneral.SuspendLayout();
+            this.pnlDatabaseOptionsRight.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this._grid)).BeginInit();
+            this.pnlDatabaseOptions.SuspendLayout();
+            this.tbctlMain.SuspendLayout();
+            this.tabDatabaseOptions.SuspendLayout();
+            this.tabCodeOptions.SuspendLayout();
+            this.pnlCodeOptions.SuspendLayout();
+            this.grpSQLOptions.SuspendLayout();
+            this.tabOutput.SuspendLayout();
+            this.pnlOutput.SuspendLayout();
+            this.pnlOutputControls.SuspendLayout();
+            this.panel1.SuspendLayout();
+            this.pnlMain.SuspendLayout();
+            this.grpTargetFramework.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // btnSQL2kLockingHints
+            // 
+            this.btnSQL2kLockingHints.Location = new System.Drawing.Point(8, 208);
+            this.btnSQL2kLockingHints.Name = "btnSQL2kLockingHints";
+            this.btnSQL2kLockingHints.Size = new System.Drawing.Size(120, 23);
+            this.btnSQL2kLockingHints.TabIndex = 10;
+            this.btnSQL2kLockingHints.Text = "Copy Locking Hints";
+            this.ttTunaFishForm.SetToolTip(this.btnSQL2kLockingHints, "This will set the locking hints for all tables the same as the first table in the" +
+                    " grid.");
+            this.btnSQL2kLockingHints.Click += new System.EventHandler(this.btnSQL2kLockingHints_Click);
+            // 
+            // mnuGrid
+            // 
+            this.mnuGrid.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
+            this.mnuGridBaseOn,
+            this.mnuGridUserOn,
+            this.mnuGridLine1,
+            this.mnuGridCollectionOn,
+            this.mnuGridCollectionOff,
+            this.mnuGridLine2,
+            this.mnuGridSelectAll});
+            // 
+            // mnuGridBaseOn
+            // 
+            this.mnuGridBaseOn.Index = 0;
+            this.mnuGridBaseOn.Text = "Set Base Classes On";
+            // 
+            // mnuGridUserOn
+            // 
+            this.mnuGridUserOn.Index = 1;
+            this.mnuGridUserOn.Text = "Set User Classes On";
+            // 
+            // mnuGridLine1
+            // 
+            this.mnuGridLine1.Index = 2;
+            this.mnuGridLine1.Text = "-";
+            // 
+            // mnuGridCollectionOn
+            // 
+            this.mnuGridCollectionOn.Index = 3;
+            this.mnuGridCollectionOn.Text = "Set Collections On";
+            // 
+            // mnuGridCollectionOff
+            // 
+            this.mnuGridCollectionOff.Index = 4;
+            this.mnuGridCollectionOff.Text = "Set Collections Off";
+            // 
+            // mnuGridLine2
+            // 
+            this.mnuGridLine2.Index = 5;
+            this.mnuGridLine2.Text = "-";
+            // 
+            // mnuGridSelectAll
+            // 
+            this.mnuGridSelectAll.Index = 6;
+            this.mnuGridSelectAll.Text = "Select &All Rows";
+            // 
+            // tbctlServerTypes
+            // 
+            this.tbctlServerTypes.Controls.Add(this.tabSql2k);
+            this.tbctlServerTypes.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tbctlServerTypes.Location = new System.Drawing.Point(4, 4);
+            this.tbctlServerTypes.Name = "tbctlServerTypes";
+            this.tbctlServerTypes.SelectedIndex = 0;
+            this.tbctlServerTypes.Size = new System.Drawing.Size(224, 365);
+            this.tbctlServerTypes.TabIndex = 1;
+            // 
+            // tabSql2k
+            // 
+            this.tabSql2k.Controls.Add(this.btnSQL2kLockingHints);
+            this.tabSql2k.Controls.Add(this.chkIgnoreSQL2KReplicationObjects);
+            this.tabSql2k.Controls.Add(this.pnlSql2kTablesViews);
+            this.tabSql2k.Controls.Add(this.pnlSql2kLoginOptions);
+            this.tabSql2k.Controls.Add(this.btnSql2kEnumerateServers);
+            this.tabSql2k.Controls.Add(this.cmbSql2kServer);
+            this.tabSql2k.Controls.Add(this.lblSql2kDatabase);
+            this.tabSql2k.Controls.Add(this.cmbSql2kDatabase);
+            this.tabSql2k.Location = new System.Drawing.Point(4, 22);
+            this.tabSql2k.Name = "tabSql2k";
+            this.tabSql2k.Size = new System.Drawing.Size(216, 339);
+            this.tabSql2k.TabIndex = 0;
+            this.tabSql2k.Text = "Sql2k";
+            // 
+            // chkIgnoreSQL2KReplicationObjects
+            // 
+            this.chkIgnoreSQL2KReplicationObjects.Checked = true;
+            this.chkIgnoreSQL2KReplicationObjects.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkIgnoreSQL2KReplicationObjects.Location = new System.Drawing.Point(8, 180);
+            this.chkIgnoreSQL2KReplicationObjects.Name = "chkIgnoreSQL2KReplicationObjects";
+            this.chkIgnoreSQL2KReplicationObjects.Size = new System.Drawing.Size(168, 24);
+            this.chkIgnoreSQL2KReplicationObjects.TabIndex = 9;
+            this.chkIgnoreSQL2KReplicationObjects.Text = "Ignore Replication Objects";
+            this.chkIgnoreSQL2KReplicationObjects.CheckedChanged += new System.EventHandler(this.chkIgnoreSQL2KReplicationObjects_CheckedChanged);
+            // 
+            // pnlSql2kTablesViews
+            // 
+            this.pnlSql2kTablesViews.Controls.Add(this.rbSql2kTablesAndViews);
+            this.pnlSql2kTablesViews.Controls.Add(this.rbSql2kViews);
+            this.pnlSql2kTablesViews.Controls.Add(this.rbSql2kTables);
+            this.pnlSql2kTablesViews.Location = new System.Drawing.Point(0, 156);
+            this.pnlSql2kTablesViews.Name = "pnlSql2kTablesViews";
+            this.pnlSql2kTablesViews.Size = new System.Drawing.Size(216, 20);
+            this.pnlSql2kTablesViews.TabIndex = 8;
+            // 
+            // rbSql2kTablesAndViews
+            // 
+            this.rbSql2kTablesAndViews.Checked = true;
+            this.rbSql2kTablesAndViews.Location = new System.Drawing.Point(160, 0);
+            this.rbSql2kTablesAndViews.Name = "rbSql2kTablesAndViews";
+            this.rbSql2kTablesAndViews.Size = new System.Drawing.Size(56, 20);
+            this.rbSql2kTablesAndViews.TabIndex = 2;
+            this.rbSql2kTablesAndViews.TabStop = true;
+            this.rbSql2kTablesAndViews.Text = "Both";
+            this.rbSql2kTablesAndViews.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
+            // 
+            // rbSql2kViews
+            // 
+            this.rbSql2kViews.Location = new System.Drawing.Point(68, 0);
+            this.rbSql2kViews.Name = "rbSql2kViews";
+            this.rbSql2kViews.Size = new System.Drawing.Size(56, 20);
+            this.rbSql2kViews.TabIndex = 1;
+            this.rbSql2kViews.Text = "Views";
+            this.rbSql2kViews.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
+            // 
+            // rbSql2kTables
+            // 
+            this.rbSql2kTables.Location = new System.Drawing.Point(8, 0);
+            this.rbSql2kTables.Name = "rbSql2kTables";
+            this.rbSql2kTables.Size = new System.Drawing.Size(56, 20);
+            this.rbSql2kTables.TabIndex = 0;
+            this.rbSql2kTables.Text = "Tables";
+            this.rbSql2kTables.CheckedChanged += new System.EventHandler(this.Sql2kTablesViews_CheckedChanged);
+            // 
+            // pnlSql2kLoginOptions
+            // 
+            this.pnlSql2kLoginOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlSql2kLoginOptions.Controls.Add(this.txtSql2kPassword);
+            this.pnlSql2kLoginOptions.Controls.Add(this.lblSql2kPassword);
+            this.pnlSql2kLoginOptions.Controls.Add(this.lblSql2kLoginName);
+            this.pnlSql2kLoginOptions.Controls.Add(this.txtSql2kLoginName);
+            this.pnlSql2kLoginOptions.Controls.Add(this.rbSql2kSqlLogin);
+            this.pnlSql2kLoginOptions.Controls.Add(this.rbSql2kTrustedConnection);
+            this.pnlSql2kLoginOptions.Location = new System.Drawing.Point(0, 32);
+            this.pnlSql2kLoginOptions.Name = "pnlSql2kLoginOptions";
+            this.pnlSql2kLoginOptions.Size = new System.Drawing.Size(216, 88);
+            this.pnlSql2kLoginOptions.TabIndex = 2;
+            // 
+            // txtSql2kPassword
+            // 
+            this.txtSql2kPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtSql2kPassword.Enabled = false;
+            this.txtSql2kPassword.Location = new System.Drawing.Point(100, 68);
+            this.txtSql2kPassword.Name = "txtSql2kPassword";
+            this.txtSql2kPassword.PasswordChar = '*';
+            this.txtSql2kPassword.Size = new System.Drawing.Size(112, 20);
+            this.txtSql2kPassword.TabIndex = 5;
+            this.txtSql2kPassword.WordWrap = false;
+            // 
+            // lblSql2kPassword
+            // 
+            this.lblSql2kPassword.Location = new System.Drawing.Point(16, 68);
+            this.lblSql2kPassword.Name = "lblSql2kPassword";
+            this.lblSql2kPassword.Size = new System.Drawing.Size(84, 20);
+            this.lblSql2kPassword.TabIndex = 4;
+            this.lblSql2kPassword.Text = "Password:";
+            this.lblSql2kPassword.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblSql2kLoginName
+            // 
+            this.lblSql2kLoginName.Location = new System.Drawing.Point(16, 48);
+            this.lblSql2kLoginName.Name = "lblSql2kLoginName";
+            this.lblSql2kLoginName.Size = new System.Drawing.Size(84, 20);
+            this.lblSql2kLoginName.TabIndex = 3;
+            this.lblSql2kLoginName.Text = "Login Name:";
+            this.lblSql2kLoginName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txtSql2kLoginName
+            // 
+            this.txtSql2kLoginName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtSql2kLoginName.Enabled = false;
+            this.txtSql2kLoginName.Location = new System.Drawing.Point(100, 48);
+            this.txtSql2kLoginName.Name = "txtSql2kLoginName";
+            this.txtSql2kLoginName.Size = new System.Drawing.Size(112, 20);
+            this.txtSql2kLoginName.TabIndex = 2;
+            this.txtSql2kLoginName.WordWrap = false;
+            // 
+            // rbSql2kSqlLogin
+            // 
+            this.rbSql2kSqlLogin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.rbSql2kSqlLogin.Location = new System.Drawing.Point(8, 28);
+            this.rbSql2kSqlLogin.Name = "rbSql2kSqlLogin";
+            this.rbSql2kSqlLogin.Size = new System.Drawing.Size(204, 20);
+            this.rbSql2kSqlLogin.TabIndex = 1;
+            this.rbSql2kSqlLogin.Text = "Use SQL Server authentication";
+            // 
+            // rbSql2kTrustedConnection
+            // 
+            this.rbSql2kTrustedConnection.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.rbSql2kTrustedConnection.Checked = true;
+            this.rbSql2kTrustedConnection.Location = new System.Drawing.Point(8, 4);
+            this.rbSql2kTrustedConnection.Name = "rbSql2kTrustedConnection";
+            this.rbSql2kTrustedConnection.Size = new System.Drawing.Size(204, 20);
+            this.rbSql2kTrustedConnection.TabIndex = 0;
+            this.rbSql2kTrustedConnection.TabStop = true;
+            this.rbSql2kTrustedConnection.Text = "Use Windows authentication";
+            // 
+            // btnSql2kEnumerateServers
+            // 
+            this.btnSql2kEnumerateServers.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSql2kEnumerateServers.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSql2kEnumerateServers.Location = new System.Drawing.Point(188, 4);
+            this.btnSql2kEnumerateServers.Name = "btnSql2kEnumerateServers";
+            this.btnSql2kEnumerateServers.Size = new System.Drawing.Size(24, 21);
+            this.btnSql2kEnumerateServers.TabIndex = 1;
+            this.btnSql2kEnumerateServers.Text = "...";
+            this.btnSql2kEnumerateServers.Click += new System.EventHandler(this.btnSql2kEnumerateServers_Click);
+            // 
+            // cmbSql2kServer
+            // 
+            this.cmbSql2kServer.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmbSql2kServer.Location = new System.Drawing.Point(4, 4);
+            this.cmbSql2kServer.Name = "cmbSql2kServer";
+            this.cmbSql2kServer.Size = new System.Drawing.Size(180, 21);
+            this.cmbSql2kServer.Sorted = true;
+            this.cmbSql2kServer.TabIndex = 0;
+            this.cmbSql2kServer.SelectedIndexChanged += new System.EventHandler(this.cmbSql2kServer_SelectedIndexChanged);
+            // 
+            // lblSql2kDatabase
+            // 
+            this.lblSql2kDatabase.Location = new System.Drawing.Point(4, 128);
+            this.lblSql2kDatabase.Name = "lblSql2kDatabase";
+            this.lblSql2kDatabase.Size = new System.Drawing.Size(56, 20);
+            this.lblSql2kDatabase.TabIndex = 6;
+            this.lblSql2kDatabase.Text = "Database:";
+            this.lblSql2kDatabase.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmbSql2kDatabase
+            // 
+            this.cmbSql2kDatabase.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmbSql2kDatabase.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSql2kDatabase.Location = new System.Drawing.Point(60, 128);
+            this.cmbSql2kDatabase.Name = "cmbSql2kDatabase";
+            this.cmbSql2kDatabase.Size = new System.Drawing.Size(152, 21);
+            this.cmbSql2kDatabase.Sorted = true;
+            this.cmbSql2kDatabase.TabIndex = 7;
+            // 
+            // chkAllCollections
+            // 
+            this.chkAllCollections.Enabled = false;
+            this.chkAllCollections.Location = new System.Drawing.Point(8, 56);
+            this.chkAllCollections.Name = "chkAllCollections";
+            this.chkAllCollections.Size = new System.Drawing.Size(192, 24);
+            this.chkAllCollections.TabIndex = 12;
+            this.chkAllCollections.Text = "Select all Collection classes";
+            this.chkAllCollections.CheckedChanged += new System.EventHandler(this.chkAllCollections_CheckedChanged);
+            // 
+            // chkAllExtended
+            // 
+            this.chkAllExtended.Enabled = false;
+            this.chkAllExtended.Location = new System.Drawing.Point(8, 32);
+            this.chkAllExtended.Name = "chkAllExtended";
+            this.chkAllExtended.Size = new System.Drawing.Size(192, 24);
+            this.chkAllExtended.TabIndex = 11;
+            this.chkAllExtended.Text = "Select all User classes";
+            this.chkAllExtended.CheckedChanged += new System.EventHandler(this.chkAllExtended_CheckedChanged);
+            // 
+            // chkAllBases
+            // 
+            this.chkAllBases.Checked = true;
+            this.chkAllBases.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkAllBases.Enabled = false;
+            this.chkAllBases.Location = new System.Drawing.Point(8, 8);
+            this.chkAllBases.Name = "chkAllBases";
+            this.chkAllBases.Size = new System.Drawing.Size(152, 24);
+            this.chkAllBases.TabIndex = 10;
+            this.chkAllBases.Text = "Select all Base classes";
+            this.chkAllBases.CheckedChanged += new System.EventHandler(this.chkAllBases_CheckedChanged);
+            // 
+            // pnlDatabaseOptionsLeft
+            // 
+            this.pnlDatabaseOptionsLeft.Controls.Add(this.pnlDatabaseGeneral);
+            this.pnlDatabaseOptionsLeft.Controls.Add(this.tbctlServerTypes);
+            this.pnlDatabaseOptionsLeft.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlDatabaseOptionsLeft.Location = new System.Drawing.Point(0, 0);
+            this.pnlDatabaseOptionsLeft.Name = "pnlDatabaseOptionsLeft";
+            this.pnlDatabaseOptionsLeft.Padding = new System.Windows.Forms.Padding(4, 4, 0, 4);
+            this.pnlDatabaseOptionsLeft.Size = new System.Drawing.Size(228, 373);
+            this.pnlDatabaseOptionsLeft.TabIndex = 2;
+            // 
+            // pnlDatabaseGeneral
+            // 
+            this.pnlDatabaseGeneral.Controls.Add(this.chkAllCollections);
+            this.pnlDatabaseGeneral.Controls.Add(this.chkAllExtended);
+            this.pnlDatabaseGeneral.Controls.Add(this.chkAllBases);
+            this.pnlDatabaseGeneral.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlDatabaseGeneral.Location = new System.Drawing.Point(4, 289);
+            this.pnlDatabaseGeneral.Name = "pnlDatabaseGeneral";
+            this.pnlDatabaseGeneral.Size = new System.Drawing.Size(224, 80);
+            this.pnlDatabaseGeneral.TabIndex = 2;
+            // 
+            // pnlDatabaseOptionsRight
+            // 
+            this.pnlDatabaseOptionsRight.Controls.Add(this._grid);
+            this.pnlDatabaseOptionsRight.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDatabaseOptionsRight.Location = new System.Drawing.Point(228, 0);
+            this.pnlDatabaseOptionsRight.Name = "pnlDatabaseOptionsRight";
+            this.pnlDatabaseOptionsRight.Padding = new System.Windows.Forms.Padding(4);
+            this.pnlDatabaseOptionsRight.Size = new System.Drawing.Size(388, 373);
+            this.pnlDatabaseOptionsRight.TabIndex = 3;
+            // 
+            // _grid
+            // 
+            this._grid.CaptionVisible = false;
+            this._grid.DataMember = "";
+            this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._grid.HeaderForeColor = System.Drawing.SystemColors.ControlText;
+            this._grid.Location = new System.Drawing.Point(4, 4);
+            this._grid.Name = "_grid";
+            this._grid.RowHeadersVisible = false;
+            this._grid.Size = new System.Drawing.Size(380, 365);
+            this._grid.TabIndex = 0;
+            // 
+            // pnlDatabaseOptions
+            // 
+            this.pnlDatabaseOptions.Controls.Add(this.pnlDatabaseOptionsRight);
+            this.pnlDatabaseOptions.Controls.Add(this.pnlDatabaseOptionsLeft);
+            this.pnlDatabaseOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDatabaseOptions.Location = new System.Drawing.Point(0, 0);
+            this.pnlDatabaseOptions.Name = "pnlDatabaseOptions";
+            this.pnlDatabaseOptions.Size = new System.Drawing.Size(616, 373);
+            this.pnlDatabaseOptions.TabIndex = 4;
+            // 
+            // tbctlMain
+            // 
+            this.tbctlMain.Controls.Add(this.tabDatabaseOptions);
+            this.tbctlMain.Controls.Add(this.tabCodeOptions);
+            this.tbctlMain.Controls.Add(this.tabOutput);
+            this.tbctlMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tbctlMain.ItemSize = new System.Drawing.Size(58, 25);
+            this.tbctlMain.Location = new System.Drawing.Point(0, 0);
+            this.tbctlMain.Name = "tbctlMain";
+            this.tbctlMain.SelectedIndex = 0;
+            this.tbctlMain.Size = new System.Drawing.Size(624, 406);
+            this.tbctlMain.TabIndex = 5;
+            // 
+            // tabDatabaseOptions
+            // 
+            this.tabDatabaseOptions.Controls.Add(this.pnlDatabaseOptions);
+            this.tabDatabaseOptions.Location = new System.Drawing.Point(4, 29);
+            this.tabDatabaseOptions.Name = "tabDatabaseOptions";
+            this.tabDatabaseOptions.Size = new System.Drawing.Size(616, 373);
+            this.tabDatabaseOptions.TabIndex = 0;
+            this.tabDatabaseOptions.Text = "Database";
+            // 
+            // tabCodeOptions
+            // 
+            this.tabCodeOptions.Controls.Add(this.pnlCodeOptions);
+            this.tabCodeOptions.Location = new System.Drawing.Point(4, 29);
+            this.tabCodeOptions.Name = "tabCodeOptions";
+            this.tabCodeOptions.Size = new System.Drawing.Size(616, 373);
+            this.tabCodeOptions.TabIndex = 1;
+            this.tabCodeOptions.Text = "Coding Options";
+            // 
+            // pnlCodeOptions
+            // 
+            this.pnlCodeOptions.Controls.Add(this.grpTargetFramework);
+            this.pnlCodeOptions.Controls.Add(this.grpSQLOptions);
+            this.pnlCodeOptions.Controls.Add(this.txtNamespace);
+            this.pnlCodeOptions.Controls.Add(this.lblNamespace);
+            this.pnlCodeOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCodeOptions.Location = new System.Drawing.Point(0, 0);
+            this.pnlCodeOptions.Name = "pnlCodeOptions";
+            this.pnlCodeOptions.Size = new System.Drawing.Size(616, 373);
+            this.pnlCodeOptions.TabIndex = 0;
+            // 
+            // grpSQLOptions
+            // 
+            this.grpSQLOptions.Controls.Add(this.lblSQLNameExampleValue);
+            this.grpSQLOptions.Controls.Add(this.lblSQLNameExample);
+            this.grpSQLOptions.Controls.Add(this.txtSQLNameExample);
+            this.grpSQLOptions.Controls.Add(this.chkSQLCustomText);
+            this.grpSQLOptions.Controls.Add(this.chkSQLTime);
+            this.grpSQLOptions.Controls.Add(this.chkSQLDate);
+            this.grpSQLOptions.Location = new System.Drawing.Point(16, 56);
+            this.grpSQLOptions.Name = "grpSQLOptions";
+            this.grpSQLOptions.Size = new System.Drawing.Size(584, 96);
+            this.grpSQLOptions.TabIndex = 2;
+            this.grpSQLOptions.TabStop = false;
+            this.grpSQLOptions.Text = "Stored Procedure Names";
+            // 
+            // lblSQLNameExampleValue
+            // 
+            this.lblSQLNameExampleValue.ForeColor = System.Drawing.SystemColors.ActiveCaption;
+            this.lblSQLNameExampleValue.Location = new System.Drawing.Point(120, 72);
+            this.lblSQLNameExampleValue.Name = "lblSQLNameExampleValue";
+            this.lblSQLNameExampleValue.Size = new System.Drawing.Size(384, 16);
+            this.lblSQLNameExampleValue.TabIndex = 5;
+            this.lblSQLNameExampleValue.Text = "dl_20040131_GetByPrimaryKey";
+            // 
+            // lblSQLNameExample
+            // 
+            this.lblSQLNameExample.Location = new System.Drawing.Point(24, 72);
+            this.lblSQLNameExample.Name = "lblSQLNameExample";
+            this.lblSQLNameExample.Size = new System.Drawing.Size(88, 16);
+            this.lblSQLNameExample.TabIndex = 4;
+            this.lblSQLNameExample.Text = "Example Name:";
+            // 
+            // txtSQLNameExample
+            // 
+            this.txtSQLNameExample.Enabled = false;
+            this.txtSQLNameExample.Location = new System.Drawing.Point(192, 40);
+            this.txtSQLNameExample.MaxLength = 20;
+            this.txtSQLNameExample.Name = "txtSQLNameExample";
+            this.txtSQLNameExample.Size = new System.Drawing.Size(216, 20);
+            this.txtSQLNameExample.TabIndex = 3;
+            this.txtSQLNameExample.TextChanged += new System.EventHandler(this.txtSQLNameExample_TextChanged);
+            // 
+            // chkSQLCustomText
+            // 
+            this.chkSQLCustomText.Location = new System.Drawing.Point(24, 40);
+            this.chkSQLCustomText.Name = "chkSQLCustomText";
+            this.chkSQLCustomText.Size = new System.Drawing.Size(176, 24);
+            this.chkSQLCustomText.TabIndex = 2;
+            this.chkSQLCustomText.Text = "Include Custom Text in Name";
+            this.chkSQLCustomText.CheckedChanged += new System.EventHandler(this.chkSQLCustomText_CheckedChanged);
+            // 
+            // chkSQLTime
+            // 
+            this.chkSQLTime.Location = new System.Drawing.Point(192, 16);
+            this.chkSQLTime.Name = "chkSQLTime";
+            this.chkSQLTime.Size = new System.Drawing.Size(160, 24);
+            this.chkSQLTime.TabIndex = 1;
+            this.chkSQLTime.Text = "Include Time in Name";
+            this.chkSQLTime.CheckedChanged += new System.EventHandler(this.chkSQLTime_CheckedChanged);
+            // 
+            // chkSQLDate
+            // 
+            this.chkSQLDate.Checked = true;
+            this.chkSQLDate.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkSQLDate.Location = new System.Drawing.Point(24, 16);
+            this.chkSQLDate.Name = "chkSQLDate";
+            this.chkSQLDate.Size = new System.Drawing.Size(136, 24);
+            this.chkSQLDate.TabIndex = 0;
+            this.chkSQLDate.Text = "Include Date in Name";
+            this.chkSQLDate.CheckedChanged += new System.EventHandler(this.chkSQLDate_CheckedChanged);
+            // 
+            // txtNamespace
+            // 
+            this.txtNamespace.Location = new System.Drawing.Point(96, 17);
+            this.txtNamespace.Name = "txtNamespace";
+            this.txtNamespace.Size = new System.Drawing.Size(168, 20);
+            this.txtNamespace.TabIndex = 1;
+            this.txtNamespace.Text = "MyCompany.ORMLib";
+            // 
+            // lblNamespace
+            // 
+            this.lblNamespace.Location = new System.Drawing.Point(16, 16);
+            this.lblNamespace.Name = "lblNamespace";
+            this.lblNamespace.Size = new System.Drawing.Size(72, 23);
+            this.lblNamespace.TabIndex = 0;
+            this.lblNamespace.Text = "Namespace:";
+            this.lblNamespace.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // tabOutput
+            // 
+            this.tabOutput.Controls.Add(this.pnlOutput);
+            this.tabOutput.Location = new System.Drawing.Point(4, 29);
+            this.tabOutput.Name = "tabOutput";
+            this.tabOutput.Size = new System.Drawing.Size(616, 373);
+            this.tabOutput.TabIndex = 3;
+            this.tabOutput.Text = "Output";
+            // 
+            // pnlOutput
+            // 
+            this.pnlOutput.Controls.Add(this.txtOutputResults);
+            this.pnlOutput.Controls.Add(this.pnlOutputControls);
+            this.pnlOutput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlOutput.Location = new System.Drawing.Point(0, 0);
+            this.pnlOutput.Name = "pnlOutput";
+            this.pnlOutput.Size = new System.Drawing.Size(616, 373);
+            this.pnlOutput.TabIndex = 4;
+            // 
+            // txtOutputResults
+            // 
+            this.txtOutputResults.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtOutputResults.Location = new System.Drawing.Point(176, 0);
+            this.txtOutputResults.Multiline = true;
+            this.txtOutputResults.Name = "txtOutputResults";
+            this.txtOutputResults.ReadOnly = true;
+            this.txtOutputResults.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+            this.txtOutputResults.Size = new System.Drawing.Size(440, 373);
+            this.txtOutputResults.TabIndex = 5;
+            // 
+            // pnlOutputControls
+            // 
+            this.pnlOutputControls.Controls.Add(this.btnGenerateCode);
+            this.pnlOutputControls.Controls.Add(this.lblOutputDirectory);
+            this.pnlOutputControls.Controls.Add(this.panel1);
+            this.pnlOutputControls.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlOutputControls.Location = new System.Drawing.Point(0, 0);
+            this.pnlOutputControls.Name = "pnlOutputControls";
+            this.pnlOutputControls.Size = new System.Drawing.Size(176, 373);
+            this.pnlOutputControls.TabIndex = 4;
+            // 
+            // btnGenerateCode
+            // 
+            this.btnGenerateCode.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnGenerateCode.Location = new System.Drawing.Point(51, 64);
+            this.btnGenerateCode.Name = "btnGenerateCode";
+            this.btnGenerateCode.Size = new System.Drawing.Size(75, 23);
+            this.btnGenerateCode.TabIndex = 3;
+            this.btnGenerateCode.Text = "Generate!";
+            this.btnGenerateCode.Click += new System.EventHandler(this.btnGenerateCode_Click);
+            // 
+            // lblOutputDirectory
+            // 
+            this.lblOutputDirectory.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lblOutputDirectory.Location = new System.Drawing.Point(40, 8);
+            this.lblOutputDirectory.Name = "lblOutputDirectory";
+            this.lblOutputDirectory.Size = new System.Drawing.Size(96, 23);
+            this.lblOutputDirectory.TabIndex = 2;
+            this.lblOutputDirectory.Text = "Output Directory:";
+            this.lblOutputDirectory.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // panel1
+            // 
+            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.panel1.Controls.Add(this.btnChooseDirectory);
+            this.panel1.Controls.Add(this.txtOutputDirectory);
+            this.panel1.Location = new System.Drawing.Point(4, 24);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(168, 40);
+            this.panel1.TabIndex = 5;
+            // 
+            // btnChooseDirectory
+            // 
+            this.btnChooseDirectory.Location = new System.Drawing.Point(136, 8);
+            this.btnChooseDirectory.Name = "btnChooseDirectory";
+            this.btnChooseDirectory.Size = new System.Drawing.Size(24, 23);
+            this.btnChooseDirectory.TabIndex = 1;
+            this.btnChooseDirectory.Text = "...";
+            this.btnChooseDirectory.Click += new System.EventHandler(this.btnChooseDirectory_Click);
+            // 
+            // txtOutputDirectory
+            // 
+            this.txtOutputDirectory.Location = new System.Drawing.Point(8, 8);
+            this.txtOutputDirectory.Name = "txtOutputDirectory";
+            this.txtOutputDirectory.ReadOnly = true;
+            this.txtOutputDirectory.Size = new System.Drawing.Size(128, 20);
+            this.txtOutputDirectory.TabIndex = 0;
+            this.txtOutputDirectory.Text = "c:\\";
+            // 
+            // sbMain
+            // 
+            this.sbMain.Location = new System.Drawing.Point(0, 406);
+            this.sbMain.Name = "sbMain";
+            this.sbMain.Size = new System.Drawing.Size(624, 22);
+            this.sbMain.TabIndex = 6;
+            // 
+            // pnlMain
+            // 
+            this.pnlMain.Controls.Add(this.tbctlMain);
+            this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlMain.Location = new System.Drawing.Point(0, 0);
+            this.pnlMain.Name = "pnlMain";
+            this.pnlMain.Size = new System.Drawing.Size(624, 406);
+            this.pnlMain.TabIndex = 7;
+            // 
+            // mainMenu1
+            // 
+            this.mainMenu1.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
+            this.mnuFile,
+            this.mnuHelp});
+            // 
+            // mnuFile
+            // 
+            this.mnuFile.Index = 0;
+            this.mnuFile.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
+            this.mnuFileOpen,
+            this.mnuFileSave,
+            this.mnuFileSaveAs,
+            this.mnuFileClose,
+            this.menuItem4,
+            this.mnuFileExit});
+            this.mnuFile.Text = "&File";
+            // 
+            // mnuFileOpen
+            // 
+            this.mnuFileOpen.Enabled = false;
+            this.mnuFileOpen.Index = 0;
+            this.mnuFileOpen.Text = "&Open";
+            this.mnuFileOpen.Click += new System.EventHandler(this.mnuFileOpen_Click);
+            // 
+            // mnuFileSave
+            // 
+            this.mnuFileSave.Enabled = false;
+            this.mnuFileSave.Index = 1;
+            this.mnuFileSave.Text = "&Save";
+            this.mnuFileSave.Click += new System.EventHandler(this.mnuFileSave_Click);
+            // 
+            // mnuFileSaveAs
+            // 
+            this.mnuFileSaveAs.Enabled = false;
+            this.mnuFileSaveAs.Index = 2;
+            this.mnuFileSaveAs.Text = "Save &As";
+            this.mnuFileSaveAs.Click += new System.EventHandler(this.mnuFileSaveAs_Click);
+            // 
+            // mnuFileClose
+            // 
+            this.mnuFileClose.Enabled = false;
+            this.mnuFileClose.Index = 3;
+            this.mnuFileClose.Text = "&Close";
+            this.mnuFileClose.Click += new System.EventHandler(this.mnuFileClose_Click);
+            // 
+            // menuItem4
+            // 
+            this.menuItem4.Index = 4;
+            this.menuItem4.Text = "-";
+            // 
+            // mnuFileExit
+            // 
+            this.mnuFileExit.Index = 5;
+            this.mnuFileExit.Text = "Exit";
+            this.mnuFileExit.Click += new System.EventHandler(this.mnuFileExit_Click);
+            // 
+            // mnuHelp
+            // 
+            this.mnuHelp.Index = 1;
+            this.mnuHelp.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
+            this.mnuHelpAbout});
+            this.mnuHelp.Text = "&Help";
+            // 
+            // mnuHelpAbout
+            // 
+            this.mnuHelpAbout.Index = 0;
+            this.mnuHelpAbout.Text = "&About";
+            // 
+            // grpTargetFramework
+            // 
+            this.grpTargetFramework.Controls.Add(this.radioFramework2_0);
+            this.grpTargetFramework.Controls.Add(this.radioFramework1_1);
+            this.grpTargetFramework.Location = new System.Drawing.Point(16, 158);
+            this.grpTargetFramework.Name = "grpTargetFramework";
+            this.grpTargetFramework.Size = new System.Drawing.Size(584, 52);
+            this.grpTargetFramework.TabIndex = 6;
+            this.grpTargetFramework.TabStop = false;
+            this.grpTargetFramework.Text = "Target Framework";
+            // 
+            // radioFramework1_1
+            // 
+            this.radioFramework1_1.AutoSize = true;
+            this.radioFramework1_1.Location = new System.Drawing.Point(24, 20);
+            this.radioFramework1_1.Name = "radioFramework1_1";
+            this.radioFramework1_1.Size = new System.Drawing.Size(40, 17);
+            this.radioFramework1_1.TabIndex = 0;
+            this.radioFramework1_1.Text = "1.1";
+            this.radioFramework1_1.UseVisualStyleBackColor = true;
+            // 
+            // radioFramework2_0
+            // 
+            this.radioFramework2_0.AutoSize = true;
+            this.radioFramework2_0.Checked = true;
+            this.radioFramework2_0.Location = new System.Drawing.Point(72, 20);
+            this.radioFramework2_0.Name = "radioFramework2_0";
+            this.radioFramework2_0.Size = new System.Drawing.Size(40, 17);
+            this.radioFramework2_0.TabIndex = 1;
+            this.radioFramework2_0.TabStop = true;
+            this.radioFramework2_0.Text = "2.0";
+            this.radioFramework2_0.UseVisualStyleBackColor = true;
+            // 
+            // TunaFishForm
+            // 
+            this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
+            this.ClientSize = new System.Drawing.Size(624, 428);
+            this.Controls.Add(this.pnlMain);
+            this.Controls.Add(this.sbMain);
+            this.Menu = this.mainMenu1;
+            this.MinimumSize = new System.Drawing.Size(620, 455);
+            this.Name = "TunaFishForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "TunaFish [New]";
+            this.Closed += new System.EventHandler(this.TunaFishForm_Closed);
+            this.Closing += new System.ComponentModel.CancelEventHandler(this.TunaFishForm_Closing);
+            this.tbctlServerTypes.ResumeLayout(false);
+            this.tabSql2k.ResumeLayout(false);
+            this.pnlSql2kTablesViews.ResumeLayout(false);
+            this.pnlSql2kLoginOptions.ResumeLayout(false);
+            this.pnlDatabaseOptionsLeft.ResumeLayout(false);
+            this.pnlDatabaseGeneral.ResumeLayout(false);
+            this.pnlDatabaseOptionsRight.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this._grid)).EndInit();
+            this.pnlDatabaseOptions.ResumeLayout(false);
+            this.tbctlMain.ResumeLayout(false);
+            this.tabDatabaseOptions.ResumeLayout(false);
+            this.tabCodeOptions.ResumeLayout(false);
+            this.pnlCodeOptions.ResumeLayout(false);
+            this.pnlCodeOptions.PerformLayout();
+            this.grpSQLOptions.ResumeLayout(false);
+            this.grpSQLOptions.PerformLayout();
+            this.tabOutput.ResumeLayout(false);
+            this.pnlOutput.ResumeLayout(false);
+            this.pnlOutput.PerformLayout();
+            this.pnlOutputControls.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            this.pnlMain.ResumeLayout(false);
+            this.grpTargetFramework.ResumeLayout(false);
+            this.grpTargetFramework.PerformLayout();
+            this.ResumeLayout(false);
 
 		}
 		#endregion
@@ -1621,6 +1661,12 @@ namespace Cybertivity.DAL.Generator {
 				//coder.GenerateCSharp = cbCSharp.Checked;
 				coder.GenerateCSharp = true;
 				coder.GenerateVBNet = false;
+
+                if (radioFramework1_1.Checked) {
+                    coder.TargetFramework = TargetFramework.v1_1;
+                } else {
+                    coder.TargetFramework = TargetFramework.v2_0;
+                }
 
 				AppendResultsText("Generating code...");
 				coder.GenerateCode();

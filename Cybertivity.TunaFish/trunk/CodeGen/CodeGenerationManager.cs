@@ -8,6 +8,9 @@
 
 
 	namespace Cybertivity.DAL.Generator.CodeGen{
+        enum Days {Sat, Sun, Mon, Tue, Wed, Thu, Fri};
+
+        internal enum TargetFramework{v1_1, v2_0};
 
 		internal class CodeGenerationManager{
 			private string _nameSpace = string.Empty;
@@ -20,6 +23,7 @@
 			private DBTableInfoCollection _tableInfoCol = null;
 			private bool _useCaching = true;
 			private string _storedProcText = string.Empty;
+            private TargetFramework _targetFramework = TargetFramework.v2_0;
 
 
 			internal CodeGenerationManager(TableOptionsCollection toCol, DBTableInfoCollection tableInfoCol, string dbName)	{
@@ -75,7 +79,7 @@
 						//IDBUniqueKey primaryKey = CodeGenerationManager.FindPrimaryKey(table.UniqueKeys);
 						//if(_primaryKey != null){
 							BaseClassWriter.Generate(outdir,to, 
-								table, _nameSpace, _dbName, _useCaching, _storedProcText);
+								table, _nameSpace, _dbName, _useCaching, _storedProcText, _targetFramework);
 						//}
 					}
 				}
@@ -129,7 +133,8 @@
 					outdir, 
 					_nameSpace, 
 					_dbName, 
-					_useCaching);
+					_useCaching,
+                    _targetFramework);
 
 			}
 
@@ -290,6 +295,11 @@
 				get{ return _generateCSharp ;}
 				set{ _generateCSharp = value ;}
 			}
+
+            internal TargetFramework TargetFramework {
+                get { return _targetFramework; }
+                set { _targetFramework = value; }
+            }
 			#endregion Properties
 		}
 	}

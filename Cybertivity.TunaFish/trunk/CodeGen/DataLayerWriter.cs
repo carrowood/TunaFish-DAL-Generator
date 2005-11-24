@@ -29,7 +29,8 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
 		private static TableOptionsCollection _toCol = null;
-		private static DBTableInfoCollection _tableInfoCol = null;
+        private static DBTableInfoCollection _tableInfoCol = null;
+        private static TargetFramework _targetFramework = TargetFramework.v2_0;
 
 
 
@@ -39,12 +40,14 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			string outdir,  
 			string namespc, 
 			string dbName, 
-			bool useCaching) {
+			bool useCaching,
+            TargetFramework targetFramework) {
 			_tableInfoCol = tableInfoCol;
 			_toCol = toCol;
 			_nameSpace = namespc;
 			_outdir = outdir;
 			_dbName = dbName;
+            _targetFramework = targetFramework;
 			_sb = new StringBuilder();
 			BuildContents();
 			WriteContentsToFile();
@@ -241,9 +244,11 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			_sb.Append("		public static RemoteServers ReadRemoteServers(){\r\n");
 			_sb.Append("			RemoteServers remoteServers = null;\r\n");
 			_sb.Append("			if(remoteServers==null & RemoteServers.AllowUserConfiguration){\r\n");
-			_sb.Append("				remoteServers = (RemoteServers) System.Configuration.ConfigurationSettings.GetConfig(\"RemoteServers\");\r\n");
-            //For 2.0 the above line is deprecated and we should use this nxt one instead...
-            _sb.Append("				//remoteServers = (RemoteServers) System.Configuration.ConfigurationManager.GetSection(\"RemoteServers\") as RemoteServers;\r\n");
+            if (_targetFramework == TargetFramework.v1_1) {
+                _sb.Append("				remoteServers = (RemoteServers) System.Configuration.ConfigurationSettings.GetConfig(\"RemoteServers\");\r\n");
+            } else if (_targetFramework == TargetFramework.v2_0) {
+                _sb.Append("				//remoteServers = (RemoteServers) System.Configuration.ConfigurationManager.GetSection(\"RemoteServers\") as RemoteServers;\r\n");
+            }
 			_sb.Append("			}\r\n");
 			_sb.Append("			return remoteServers;\r\n");
 			_sb.Append("		}\r\n");

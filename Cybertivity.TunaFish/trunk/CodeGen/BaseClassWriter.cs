@@ -29,7 +29,8 @@ namespace Cybertivity.DAL.Generator.CodeGen
 		private static DBUniqueKeyCollection _uniqueKeys = null;
 		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
 		private static string _storedProcText = string.Empty;
-		private static bool _readOnly = false;
+        private static bool _readOnly = false;
+        private static TargetFramework _targetFramework = TargetFramework.v2_0;
 
 
 
@@ -40,7 +41,9 @@ namespace Cybertivity.DAL.Generator.CodeGen
 				string namespc, 
 				string dbName, 
 				bool useCaching,
-				string storedProcText) {
+				string storedProcText,
+                TargetFramework targetFramework
+            ) {
 			_storedProcText = storedProcText;
 			_tableOptions = to;
 			_table = table;
@@ -53,6 +56,7 @@ namespace Cybertivity.DAL.Generator.CodeGen
 			_columns =  table.ColumnInfos;
 			_uniqueKeys = _table.UniqueKeys;
 			_primaryKey = CodeGenerationManager.FindPrimaryKey(_uniqueKeys);
+            _targetFramework = targetFramework;
 			if(!CodeGenerationManager.HasPrimaryOrUniqueKey(_uniqueKeys)){
 				_useCaching = false;
 			}else{
@@ -192,7 +196,12 @@ namespace Cybertivity.DAL.Generator.CodeGen
 				enumColumns.Reset();
 				while(enumColumns.MoveNext()){
 					IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
-					_sb.Append("					cmd.Parameters.Add(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) 
+                    if (_targetFramework == TargetFramework.v1_1) {
+                        _sb.Append("					cmd.Parameters.Add");
+                    } else {
+                        _sb.Append("					cmd.Parameters.AddWithValue");
+                    }
+					_sb.Append("(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) 
 						+ "\", this._data." + StringUtils.DBTableNameToTitleCase(c.Name) + ");\r\n");
 				}
 
@@ -396,8 +405,13 @@ namespace Cybertivity.DAL.Generator.CodeGen
 							_sb.Append("				//Unique Key "+ k.Name +"\r\n");
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								_sb.Append("				cmd.Parameters.Add(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) 
+                                IDBColumnInfo c = (IDBColumnInfo)enumKeyColumns.Value;
+                                if (_targetFramework == TargetFramework.v1_1) {
+                                    _sb.Append("					cmd.Parameters.Add");
+                                } else {
+                                    _sb.Append("					cmd.Parameters.AddWithValue");
+                                }
+                                _sb.Append("(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) 
 									+ "\", l" + StringUtils.DBTableNameToTitleCase(c.Name) + ");\r\n");
 							}
 
@@ -669,8 +683,13 @@ namespace Cybertivity.DAL.Generator.CodeGen
 
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								_sb.Append("					cmd.Parameters.Add(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) + "\", " 
+                                IDBColumnInfo c = (IDBColumnInfo)enumKeyColumns.Value;
+                                if (_targetFramework == TargetFramework.v1_1) {
+                                    _sb.Append("					cmd.Parameters.Add");
+                                } else {
+                                    _sb.Append("					cmd.Parameters.AddWithValue");
+                                }
+                                _sb.Append("(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) + "\", " 
 									+ StringUtils.DBTableNameToTitleCase(c.Name) + ");\r\n");
 							}
 							_sb.Append("			\r\n");
@@ -881,8 +900,13 @@ namespace Cybertivity.DAL.Generator.CodeGen
 
 							enumKeyColumns.Reset();
 							while(enumKeyColumns.MoveNext()){
-								IDBColumnInfo c = (IDBColumnInfo) enumKeyColumns.Value;
-								_sb.Append("					cmd.Parameters.Add(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) + "\", this._data." 
+                                IDBColumnInfo c = (IDBColumnInfo)enumKeyColumns.Value;
+                                if (_targetFramework == TargetFramework.v1_1) {
+                                    _sb.Append("					cmd.Parameters.Add");
+                                } else {
+                                    _sb.Append("					cmd.Parameters.AddWithValue");
+                                }
+                                _sb.Append("(\"@" + StringUtils.DBTableNameToTitleCase(c.Name) + "\", this._data." 
 									+ StringUtils.DBTableNameToTitleCase(c.Name) + ");\r\n");
 							}
 

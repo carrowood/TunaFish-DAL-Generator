@@ -100,8 +100,7 @@ namespace Teletrack.Common.DataLayer {
 		public static RemoteServers ReadRemoteServers(){
 			RemoteServers remoteServers = null;
 			if(remoteServers==null & RemoteServers.AllowUserConfiguration){
-				remoteServers = (RemoteServers) System.Configuration.ConfigurationSettings.GetConfig("RemoteServers");
-                //remoteServers = (RemoteServers) System.Configuration.ConfigurationManager.GetSection("RemoteServers") as RemoteServers;			
+				remoteServers = (RemoteServers) System.Configuration.ConfigurationManager.GetSection("RemoteServers") as RemoteServers;			
 			}
 			return remoteServers;
 		}
