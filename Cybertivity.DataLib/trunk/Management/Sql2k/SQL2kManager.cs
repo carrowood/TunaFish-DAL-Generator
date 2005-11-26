@@ -253,36 +253,43 @@ namespace Cybertivity.Data.Management.Sql2k
 					{
 						while (rdr.Read())
 						{
+                            //ignore system related tables and views.  Added for sql2005
+                            if ( string.Compare( rdr["TABLE_OWNER"].ToString(),"INFORMATION_SCHEMA",true )!=0
+                                && string.Compare(rdr["TABLE_OWNER"].ToString(), "sys", true) != 0
+                                ) 
+                            {
+
 							/* ignore any tables in the "IgnoreExact" list
 							   and automatically filter out any tables with
 							   a signature that matches that of a replication
 							   table */
-							if (ignExact.IndexOf(rdr["TABLE_NAME"]) < 0) {
-								bool add = true;
+                                if (ignExact.IndexOf(rdr["TABLE_NAME"]) < 0) {
+                                    bool add = true;
 
-								foreach (string igLike in IgnoreLike) {
-									if (rdr["TABLE_NAME"].ToString().StartsWith(igLike)) {
-										add = false;
-										break;
-									}
-								}
+                                    foreach (string igLike in IgnoreLike) {
+                                        if (rdr["TABLE_NAME"].ToString().StartsWith(igLike)) {
+                                            add = false;
+                                            break;
+                                        }
+                                    }
 
-								if (add){
-									ti = new Sql2kTableInfo(rdr["TABLE_NAME"].ToString());
-									tic.Add(rdr["TABLE_NAME"].ToString(), ti);
+                                    if (add) {
+                                        ti = new Sql2kTableInfo(rdr["TABLE_NAME"].ToString());
+                                        tic.Add(rdr["TABLE_NAME"].ToString(), ti);
 
-									string sType = rdr["TABLE_TYPE"].ToString();
+                                        string sType = rdr["TABLE_TYPE"].ToString();
 
-									if(sType=="SYSTEM TABLE"){
-										ti.Type = TableType.SystemTable;
-									}else if(sType=="TABLE"){
-										ti.Type = TableType.Table;
-									}else if(sType=="VIEW"){
-										ti.Type = TableType.View;
-									}else{
-										ti.Type = TableType.Unknown;
-									}
-								}
+                                        if (sType == "SYSTEM TABLE") {
+                                            ti.Type = TableType.SystemTable;
+                                        } else if (sType == "TABLE") {
+                                            ti.Type = TableType.Table;
+                                        } else if (sType == "VIEW") {
+                                            ti.Type = TableType.View;
+                                        } else {
+                                            ti.Type = TableType.Unknown;
+                                        }
+                                    }
+                                }
 
 								
 							}
