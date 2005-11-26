@@ -14,19 +14,19 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 	/// </summary>
 	public class TestWriter {
 		private static StringBuilder _sb;
-		private static TableOptions _tableOptions = null;
-		private static IDBTableInfo _table = null;
-		private static string _nameSpace = null;
-		private static string _outdir = null;
-		private static string _dbName = null;
-		private static string _tableName = null;
-		private static string _baseClassName = null;
-		private static string _testClassName = null;
-		private static string _dataClassName = null;
-		private static DBColumnInfoCollection _columns =  null;
+		private static TableOptions _tableOptions;
+		private static IDBTableInfo _table;
+		private static string _nameSpace;
+		private static string _outdir;
+		private static string _dbName;
+		private static string _tableName;
+		private static string _baseClassName;
+		private static string _testClassName;
+		private static string _dataClassName;
+		private static DBColumnInfoCollection _columns ;
 		private static bool _useCaching = true;
-		private static DBUniqueKeyCollection _uniqueKeys = null;
-		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
+		private static DBUniqueKeyCollection _uniqueKeys;
+		private static IDBUniqueKey _primaryKey;  //assuming theres not more than one
 		private static string _dbServer = string.Empty;
 
 
@@ -173,7 +173,7 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 			IDictionaryEnumerator enumColumns = _columns.GetEnumerator();
 			while(enumColumns.MoveNext()){
 				IDBColumnInfo c = (IDBColumnInfo) enumColumns.Value;
-				if( (c.SqlDataType.ToString().ToLower()=="guid") ||
+				if( (c.SqlDataType.ToString()=="guid") ||
 					(c.IsIdentity)){
 					_sb.Append("				Assertion.Assert(\r\n");
 					_sb.Append("					\"Commit reported a successful insert but the " + StringUtils.DBTableNameToTitleCase(c.Name) + " was not updated\", \r\n");
@@ -902,7 +902,7 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 
 				if(! c.IsIdentity  && ! isComputed){
 					string sColtype = CodeGenerationManager.ResolveSqlDataTypeToDotNetTypes(c.DataType.Name).ToLower();
-					if(sColtype=="string"){
+					if(sColtype=="string" ){
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = intString;\r\n");
 					}else if( (sColtype=="int16") ||
 						(sColtype=="int32") ||
@@ -912,17 +912,17 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 					} else if((sColtype=="single") ||
 						(sColtype=="double") ){
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Single) i;\r\n");
-					} else if(sColtype=="decimal"){
+                    } else if (sColtype=="decimal") {
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = (Decimal) i;\r\n");
-					} else if(sColtype=="boolean"){
+                    } else if (sColtype=="boolean") {
 						_sb.Append("			if(i%2==0){\r\n");
 						_sb.Append("				c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = true;\r\n");
 						_sb.Append("			}else{\r\n");
 						_sb.Append("				c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = false;\r\n");
 						_sb.Append("			}\r\n");
-					} else if(sColtype=="datetime"){
+                    } else if (sColtype=="datetime") {
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = DateTime.Now;\r\n");
-					} else if(sColtype=="guid"){
+                    } else if (sColtype=="guid") {
 						_sb.Append("			c1." + StringUtils.DBTableNameToTitleCase(c.Name) + " = Guid.NewGuid();\r\n");
 					} else {
 						_sb.Append("			//oops; Unknown type encountered in column " + StringUtils.DBTableNameToTitleCase(c.Name) + ": " + sColtype + "\r\n");

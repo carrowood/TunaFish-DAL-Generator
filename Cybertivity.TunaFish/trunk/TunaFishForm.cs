@@ -449,7 +449,8 @@ namespace Cybertivity.DAL.Generator {
             this.tabSql2k.Name = "tabSql2k";
             this.tabSql2k.Size = new System.Drawing.Size(216, 339);
             this.tabSql2k.TabIndex = 0;
-            this.tabSql2k.Text = "Sql2k";
+            this.tabSql2k.Text = "SQL Server 2000/2005";
+            this.tabSql2k.UseVisualStyleBackColor = true;
             // 
             // chkIgnoreSQL2KReplicationObjects
             // 
@@ -1291,15 +1292,14 @@ namespace Cybertivity.DAL.Generator {
 			Cursor origCursor = Cursor.Current;
 
 			Cursor.Current = Cursors.WaitCursor;
-			sbMain.Text = "Finding MS-SQL 2000 servers";
+			sbMain.Text = "Finding MS SQL Servers";
 			ArrayList svrsFound = new ArrayList(Sql2k.EnumerateServers());
 
 			foreach (Sql2k.KnownServer kSvr in _knownServers) {
 				string svrName = null;
 			
 				foreach (string lSvr in svrsFound) {
-					if (lSvr.ToLower() == kSvr.Name.ToLower())
-						svrName = lSvr;
+                    if (string.Compare(lSvr, kSvr.Name,true) == 0) svrName = lSvr;
 				}
 
 				if (svrName == null)

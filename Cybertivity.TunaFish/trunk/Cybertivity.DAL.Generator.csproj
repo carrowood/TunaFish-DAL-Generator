@@ -154,7 +154,7 @@
       <AutoGen>True</AutoGen>
     </Compile>
     <Compile Include="TunaFishForm.cs">
-      <SubType>Form</SubType>
+      <SubType>Component</SubType>
     </Compile>
     <EmbeddedResource Include="PersistWindowState.resx">
       <DependentUpon>PersistWindowState.cs</DependentUpon>

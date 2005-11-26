@@ -9,13 +9,13 @@ namespace Cybertivity.DAL.Generator
 	/// </summary
 	internal class TableOptions
 	{
-		private string _name = null;
-		private string _className = null;
+		private string _name;
+		private string _className;
 
 		private bool _genBase = true;
-		private bool _genUser = false;
+		private bool _genUser;
 
-		private bool _genCollection = false;
+		private bool _genCollection;
 
 		public TableOptions(string TableName)
 			: this(TableName, "", true, true, false, false) {}

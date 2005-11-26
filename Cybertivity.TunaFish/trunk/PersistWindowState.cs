@@ -20,7 +20,7 @@ namespace Cybertivity.DAL.Generator {
 		private int m_normalWidth;
 		private int m_normalHeight;
 		private FormWindowState m_windowState;
-		private bool m_allowSaveMinimized = false;
+		private bool m_allowSaveMinimized;
 
 		public PersistWindowState() {
 		}

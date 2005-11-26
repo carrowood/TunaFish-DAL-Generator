@@ -148,19 +148,15 @@ namespace Cybertivity.DAL.Generator.DBSupport
 
 			foreach (KnownServer value in svrList)
 			{
-				try
-				{
-					RegistryKey knSvrKey = Registry.CurrentUser.CreateSubKey
-						(sql2kKey + @"\" + settingSubKey + @"\" + value.Name);
+				RegistryKey knSvrKey = Registry.CurrentUser.CreateSubKey
+					(sql2kKey + @"\" + settingSubKey + @"\" + value.Name);
 
-					if (value.WhenFound.AddDays(MAX_KNOWN_SERVER_DAYS) >= DateTime.Now)
-					{
-						knSvrKey.SetValue("WhenFound", value.WhenFound.ToString());
-						knSvrKey.SetValue("LoginName", (value.LoginName == null ? "" : value.LoginName));
-						//hSql2kKey.SetValue(value.Name, value.WhenFound.ToString());
-					}
+				if (value.WhenFound.AddDays(MAX_KNOWN_SERVER_DAYS) >= DateTime.Now)
+				{
+					knSvrKey.SetValue("WhenFound", value.WhenFound.ToString());
+					knSvrKey.SetValue("LoginName", (value.LoginName == null ? "" : value.LoginName));
+					//hSql2kKey.SetValue(value.Name, value.WhenFound.ToString());
 				}
-				catch {}
 			}
 		}
 

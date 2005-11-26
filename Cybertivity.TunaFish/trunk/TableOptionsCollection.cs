@@ -64,11 +64,11 @@ namespace Cybertivity.DAL.Generator
 		///		<para>-or-</para>
 		///		<para>A null reference, to use the <see cref="IComparable"/> implementation of each key.</para>
 		/// </param>
-		public TableOptionsCollection(IComparer comparer) : this()
-		{
-			if (comparer != null)
-				this.comparer = comparer;
-		}
+        //public TableOptionsCollection(IComparer comparer) : this()
+        //{
+        //    if (comparer != null)
+        //        this.comparer = comparer;
+        //}
 
 		/// <summary>
 		///		Initializes a new instance of the <see cref="TableOptionsCollection"/> class that is empty, 
@@ -82,11 +82,11 @@ namespace Cybertivity.DAL.Generator
 		/// </param>
 		/// <param name="capacity">The initial number of elements that the <see cref="TableOptionsCollection"/> can contain.</param>
  		/// <exception cref="ArgumentOutOfRangeException"><paramref name="capacity"/> is less than zero.</exception>
-		public TableOptionsCollection(IComparer comparer, int capacity) : this(capacity)
-		{
-			if (comparer != null)
-				this.comparer = comparer;
-		}
+        //public TableOptionsCollection(IComparer comparer, int capacity) : this(capacity)
+        //{
+        //    if (comparer != null)
+        //        this.comparer = comparer;
+        //}
 
 		/// <summary>
 		///		Initializes a new instance of the <see cref="TableOptionsCollection"/> class that contains 
@@ -102,7 +102,7 @@ namespace Cybertivity.DAL.Generator
 		///		<para>-or-</para>
 		///		<para><pararef name="d"/> contains elements of a type not supported by <see cref="TableOptionsCollection"/>.</para>
 		///	</exception>
-		public TableOptionsCollection(IDictionary d) : this(d, null) {}
+        //public TableOptionsCollection(IDictionary d) : this(d, null) {}
 
 		/// <summary>
 		///		Initializes a new instance of the <see cref="TableOptionsCollection"/> class that contains 
@@ -122,17 +122,17 @@ namespace Cybertivity.DAL.Generator
 		///		<para>-or-</para>
 		///		<para><pararef name="d"/> contains elements of a type not supported by <see cref="TableOptionsCollection"/>.</para>
 		///	</exception>
-		public TableOptionsCollection(IDictionary d, IComparer comparer)
-			: this(comparer, (d == null ? 0 : d.Count))
-		{
-			if (d == null)
-				throw new ArgumentNullException("d", "The IDictionary cannot be null.");
+        //public TableOptionsCollection(IDictionary d, IComparer comparer)
+        //    : this(comparer, (d == null ? 0 : d.Count))
+        //{
+        //    if (d == null)
+        //        throw new ArgumentNullException("d", "The IDictionary cannot be null.");
 
-			d.Keys.CopyTo(keys, 0);
-			d.Values.CopyTo(values, 0);
-			Array.Sort(this.keys, this.values, this.comparer);
-			this.count = d.Count;
-		}
+        //    d.Keys.CopyTo(keys, 0);
+        //    d.Values.CopyTo(values, 0);
+        //    Array.Sort(this.keys, this.values, this.comparer);
+        //    this.count = d.Count;
+        //}
 		#endregion
 
 		#region Properties

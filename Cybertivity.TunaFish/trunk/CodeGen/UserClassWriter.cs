@@ -14,19 +14,19 @@ namespace Cybertivity.DAL.Generator.CodeGen {
 	/// </summary>
 	public class UserClassWriter {
 		private static StringBuilder _sb;
-		private static TableOptions _tableOptions = null;
-		private static IDBTableInfo _table = null;
-		private static string _nameSpace = null;
-		private static string _outdir = null;
-		private static string _dbName = null;
-		private static string _tableName = null;
-		private static string _baseClassName = null;
-		private static string _dataClassName = null;
-		private static DBColumnInfoCollection _columns =  null;
-		private static bool _useCaching = true;
-		private static DBUniqueKeyCollection _uniqueKeys = null;
-		private static IDBUniqueKey _primaryKey = null;  //assuming theres not more than one
-		private static bool _readOnly = false;
+		private static TableOptions _tableOptions;
+		private static IDBTableInfo _table;
+		private static string _nameSpace;
+		private static string _outdir;
+		private static string _dbName;
+		private static string _tableName;
+		private static string _baseClassName;
+		private static string _dataClassName;
+		private static DBColumnInfoCollection _columns;
+		private static bool _useCaching;
+		private static DBUniqueKeyCollection _uniqueKeys;
+		private static IDBUniqueKey _primaryKey;  //assuming theres not more than one
+		private static bool _readOnly;
 
 
 
