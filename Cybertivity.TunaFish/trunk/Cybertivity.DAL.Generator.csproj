@@ -162,6 +162,7 @@
     <EmbeddedResource Include="TunaFish.ico" />
     <EmbeddedResource Include="TunaFishForm.resx">
       <DependentUpon>TunaFishForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <None Include="project.ndoc" />
   </ItemGroup>

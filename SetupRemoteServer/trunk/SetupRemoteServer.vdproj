@@ -1,16 +1,16 @@
 "DeployProject"
 {
-"VSVersion" = "3:701"
-"ProjectType" = "8:{2C2AF0D9-9B47-4FE5-BEF2-169778172667}"
+"VSVersion" = "3:800"
+"ProjectType" = "8:{978C614F-708E-4E1A-B201-565925725DBA}"
 "IsWebType" = "8:FALSE"
 "ProjectName" = "8:SetupRemoteServer"
 "LanguageId" = "3:1033"
 "CodePage" = "3:1252"
 "UILanguageId" = "3:1033"
-"SccProjectName" = "8:SAK"
-"SccLocalPath" = "8:SAK"
-"SccAuxPath" = "8:SAK"
-"SccProvider" = "8:SAK"
+"SccProjectName" = "8:"
+"SccLocalPath" = "8:"
+"SccAuxPath" = "8:"
+"SccProvider" = "8:"
     "Hierarchy"
     {
         "Entry"
@@ -33,68 +33,14 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
-        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
-        "OwnerKey" = "8:_DDBE235601F945367445A4070986BC73"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
-        "OwnerKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_74687F15E13942D9B89D2465A5517FD9"
-        "OwnerKey" = "8:_9CB964306B196EDB543A3E59A4D4AB33"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_9CB964306B196EDB543A3E59A4D4AB33"
-        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_9CB964306B196EDB543A3E59A4D4AB33"
-        "OwnerKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_B1DC41F90CB646409E90CB04C8A9B3F4"
         "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_DDBE235601F945367445A4070986BC73"
-        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_DDBE235601F945367445A4070986BC73"
-        "OwnerKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_F59D920BF1023C9708EDD43C2939C7D4"
-        "OwnerKey" = "8:_81864B10480A4ADC8B0DB852FB9699A0"
         "MsmSig" = "8:_UNDEFINED"
         }
     }
@@ -115,6 +61,17 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+                "Items"
+                {
+                }
+            }
         }
         "Release"
         {
@@ -131,6 +88,17 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+                "Items"
+                {
+                }
+            }
         }
     }
     "Deployable"
@@ -148,21 +116,20 @@
         {
             "LaunchCondition"
             {
-                "{2522A265-4974-4402-83C5-3B575A2E935A}:_E67D20F79F034826B214435BF63EB579"
+                "{A06ECF26-33A3-4562-8140-9B0E340D4F24}:_E67D20F79F034826B214435BF63EB579"
                 {
                 "Name" = "8:.NET Framework"
                 "Message" = "8:[VSDNETMSG]"
-                "SupportedRuntimes" = "8:1.1.4322"
+                "Version" = "8:2.0.50727"
+                "AllowLaterVersions" = "11:FALSE"
                 "InstallUrl" = "8:http://go.microsoft.com/fwlink/?LinkId=9832"
+                "SupportedRuntimes" = "8:1.1.4322"
                 }
             }
         }
-        "Feature"
-        {
-        }
         "File"
         {
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_24FC25C0A4FC409AAF254B0E47CB90C4"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_24FC25C0A4FC409AAF254B0E47CB90C4"
             {
             "SourcePath" = "8:..\\..\\Cybertivity.Remote.Server\\trunk\\web.config"
             "TargetName" = "8:web.config"
@@ -182,7 +149,7 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_3BC0E24834114787AC5ED1B4594D1E02"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_3BC0E24834114787AC5ED1B4594D1E02"
             {
             "SourcePath" = "8:..\\..\\SolutionFiles\\trunk\\DALOverview.html"
             "TargetName" = "8:DALOverview.html"
@@ -202,38 +169,7 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_9CB964306B196EDB543A3E59A4D4AB33"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.1.162, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
-                "ScatterAssemblies"
-                {
-                    "_9CB964306B196EDB543A3E59A4D4AB33"
-                    {
-                    "Name" = "8:Cybertivity.CacheLib.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:Cybertivity.CacheLib.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{A582A373-4685-4296-BEFE-614B80A702C3}:_B1DC41F90CB646409E90CB04C8A9B3F4"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_B1DC41F90CB646409E90CB04C8A9B3F4"
             {
             "SourcePath" = "8:..\\..\\Cybertivity.Remote.Server\\trunk\\DALRemoteServerGuide.html"
             "TargetName" = "8:DALRemoteServerGuide.html"
@@ -253,75 +189,13 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
-            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_DDBE235601F945367445A4070986BC73"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:log4net, Version=1.2.0.30714, Culture=neutral, PublicKeyToken=b32731d11ce58905"
-                "ScatterAssemblies"
-                {
-                    "_DDBE235601F945367445A4070986BC73"
-                    {
-                    "Name" = "8:log4net.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:log4net.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{FB480208-1853-44D0-9ABD-A3B734C3FAAA}:_F59D920BF1023C9708EDD43C2939C7D4"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.1.1846.198, Culture=neutral, PublicKeyToken=49bc144bc30bed2c"
-                "ScatterAssemblies"
-                {
-                    "_F59D920BF1023C9708EDD43C2939C7D4"
-                    {
-                    "Name" = "8:Cybertivity.Remote.InterfaceLib.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:Cybertivity.Remote.InterfaceLib.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_5D479F6B372F45ABB7D598CAC1D9D54F"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
         }
         "FileType"
         {
         }
         "Folder"
         {
-            "{58C0ADA3-3CEA-43BD-A3B3-2EA121BC8217}:_5D479F6B372F45ABB7D598CAC1D9D54F"
+            "{3C67513D-01DD-4637-8A68-80971EB9504F}:_5D479F6B372F45ABB7D598CAC1D9D54F"
             {
             "DefaultLocation" = "8:[ProgramFilesFolder][Manufacturer]\\[ProductName]"
             "Name" = "8:#1925"
@@ -333,7 +207,7 @@
                 {
                 }
             }
-            "{78BAF5CE-F2E5-45BE-83BC-DB6AF387E941}:_B1963AE751164B6A9E309B6A76BA89BA"
+            "{1525181F-901A-416C-8A58-119130FE478E}:_B1963AE751164B6A9E309B6A76BA89BA"
             {
             "Name" = "8:#1919"
             "AlwaysCreate" = "11:FALSE"
@@ -342,7 +216,7 @@
             "Property" = "8:ProgramMenuFolder"
                 "Folders"
                 {
-                    "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_04B4FD50197542E38B394ED6CC3F1A4E"
+                    "{9EF0B969-E518-4E46-987F-47570745A589}:_04B4FD50197542E38B394ED6CC3F1A4E"
                     {
                     "Name" = "8:Cybertivity"
                     "AlwaysCreate" = "11:FALSE"
@@ -351,7 +225,7 @@
                     "Property" = "8:_B8C7F83BA7744EBDA21F987BB917EBA7"
                         "Folders"
                         {
-                            "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_A9389EA5DE4F4A7AA4BDE4E76F1A9BDA"
+                            "{9EF0B969-E518-4E46-987F-47570745A589}:_A9389EA5DE4F4A7AA4BDE4E76F1A9BDA"
                             {
                             "Name" = "8:DAL Remote Server"
                             "AlwaysCreate" = "11:FALSE"
@@ -360,7 +234,7 @@
                             "Property" = "8:_297CBD667A1049BD9968F4045792CB2A"
                                 "Folders"
                                 {
-                                    "{F27BD5C5-A65D-4608-96D4-7C5DA1F76302}:_4062A69F44584889818F26E5220F0132"
+                                    "{9EF0B969-E518-4E46-987F-47570745A589}:_4062A69F44584889818F26E5220F0132"
                                     {
                                     "Name" = "8:Docs"
                                     "AlwaysCreate" = "11:FALSE"
@@ -377,7 +251,7 @@
                     }
                 }
             }
-            "{78BAF5CE-F2E5-45BE-83BC-DB6AF387E941}:_F3938C10F440416DB76D9713332D5DB8"
+            "{1525181F-901A-416C-8A58-119130FE478E}:_F3938C10F440416DB76D9713332D5DB8"
             {
             "Name" = "8:#1916"
             "AlwaysCreate" = "11:FALSE"
@@ -409,6 +283,7 @@
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
+        "InstallAllUsers" = "11:FALSE"
         "ProductVersion" = "8:1.1.1"
         "Manufacturer" = "8:Cybertivity"
         "ARPHELPTELEPHONE" = "8:"
@@ -423,6 +298,10 @@
         "ARPIconIndex" = "3:0"
         "SearchPath" = "8:"
         "UseSystemSearchPath" = "11:TRUE"
+        "TargetPlatform" = "3:0"
+        "PreBuildEvent" = "8:"
+        "PostBuildEvent" = "8:"
+        "RunPostBuildEvent" = "3:0"
         }
         "Registry"
         {
@@ -430,7 +309,7 @@
             {
                 "Keys"
                 {
-                    "{6A471EEF-D31B-40F8-BCF6-C9E8EC783F36}:_996A12CE89FB4CF58CD6333089101360"
+                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_996A12CE89FB4CF58CD6333089101360"
                     {
                     "Name" = "8:Software"
                     "Condition" = "8:"
@@ -439,7 +318,7 @@
                     "Transitive" = "11:FALSE"
                         "Keys"
                         {
-                            "{6A471EEF-D31B-40F8-BCF6-C9E8EC783F36}:_57472DE5B62249468F1BE40583994370"
+                            "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_57472DE5B62249468F1BE40583994370"
                             {
                             "Name" = "8:[Manufacturer]"
                             "Condition" = "8:"
@@ -464,7 +343,7 @@
             {
                 "Keys"
                 {
-                    "{6A471EEF-D31B-40F8-BCF6-C9E8EC783F36}:_FCD001C393404ACEA5B392900828EBD8"
+                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_FCD001C393404ACEA5B392900828EBD8"
                     {
                     "Name" = "8:Software"
                     "Condition" = "8:"
@@ -473,7 +352,7 @@
                     "Transitive" = "11:FALSE"
                         "Keys"
                         {
-                            "{6A471EEF-D31B-40F8-BCF6-C9E8EC783F36}:_707F53EC6C5B4F5B8D87BF26D4650FD5"
+                            "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_707F53EC6C5B4F5B8D87BF26D4650FD5"
                             {
                             "Name" = "8:[Manufacturer]"
                             "Condition" = "8:"
@@ -518,7 +397,7 @@
         }
         "Shortcut"
         {
-            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_0951A38AE53644F89F1226D433CDC02A"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_0951A38AE53644F89F1226D433CDC02A"
             {
             "Name" = "8:web.config"
             "Arguments" = "8:"
@@ -532,7 +411,7 @@
             "Icon" = "8:"
             "Feature" = "8:"
             }
-            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_C1327BBAED604BB9A6E9580457EB7880"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_C1327BBAED604BB9A6E9580457EB7880"
             {
             "Name" = "8:DAL RemoteServer"
             "Arguments" = "8:"
@@ -546,7 +425,7 @@
             "Icon" = "8:"
             "Feature" = "8:"
             }
-            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_DAED346C573B4DCD90DAD8713CC8F553"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_DAED346C573B4DCD90DAD8713CC8F553"
             {
             "Name" = "8:DAL Remote Server Guide"
             "Arguments" = "8:"
@@ -560,7 +439,7 @@
             "Icon" = "8:"
             "Feature" = "8:"
             }
-            "{478F747B-8505-45D1-9AAE-8C3B645C26E3}:_FBC47D1E76C4421C9D71BB8F7CB96BF2"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_FBC47D1E76C4421C9D71BB8F7CB96BF2"
             {
             "Name" = "8:DALOverview.html"
             "Arguments" = "8:"
@@ -577,20 +456,20 @@
         }
         "UserInterface"
         {
-            "{B654A020-6903-4E6A-A86C-75DC463DB54B}:_18D62216208E451BBC2DD94C083CF3D7"
+            "{2479F3F5-0309-486D-8047-8187E2CE5BA0}:_18D62216208E451BBC2DD94C083CF3D7"
             {
             "UseDynamicProperties" = "11:FALSE"
             "IsDependency" = "11:FALSE"
             "SourcePath" = "8:<VsdDialogDir>\\VsdUserInterface.wim"
             }
-            "{8D9DEE8B-DD8B-4F48-9072-C4364E4F4011}:_346DD430E9D74A4192C78C055E34152E"
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_346DD430E9D74A4192C78C055E34152E"
             {
             "Name" = "8:#1900"
             "Sequence" = "3:2"
             "Attributes" = "3:1"
                 "Dialogs"
                 {
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_5CAB7BE489624727B176069C616F9DC1"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_5CAB7BE489624727B176069C616F9DC1"
                     {
                     "Sequence" = "3:300"
                     "DisplayName" = "8:Confirm Installation"
@@ -612,7 +491,7 @@
                             }
                         }
                     }
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_B602FE7844F84F16823659F735CC9BF5"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_B602FE7844F84F16823659F735CC9BF5"
                     {
                     "Sequence" = "3:200"
                     "DisplayName" = "8:Installation Folder"
@@ -634,7 +513,7 @@
                             }
                         }
                     }
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_F436E34B42B243F2BD714701DB04034E"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_F436E34B42B243F2BD714701DB04034E"
                     {
                     "Sequence" = "3:100"
                     "DisplayName" = "8:Welcome"
@@ -684,14 +563,14 @@
                     }
                 }
             }
-            "{8D9DEE8B-DD8B-4F48-9072-C4364E4F4011}:_3D06F4307AA44BD88E21B798A826602F"
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_3D06F4307AA44BD88E21B798A826602F"
             {
             "Name" = "8:#1900"
             "Sequence" = "3:1"
             "Attributes" = "3:1"
                 "Dialogs"
                 {
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_191ABD76DBB84516B1037510A878BCBA"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_191ABD76DBB84516B1037510A878BCBA"
                     {
                     "Sequence" = "3:300"
                     "DisplayName" = "8:Confirm Installation"
@@ -713,7 +592,7 @@
                             }
                         }
                     }
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_AC90581FC675494DAC0EEF04B1945548"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_AC90581FC675494DAC0EEF04B1945548"
                     {
                     "Sequence" = "3:200"
                     "DisplayName" = "8:Installation Folder"
@@ -733,9 +612,22 @@
                             "Setting" = "3:1"
                             "UsePlugInResources" = "11:TRUE"
                             }
+                            "InstallAllUsersVisible"
+                            {
+                            "Name" = "8:InstallAllUsersVisible"
+                            "DisplayName" = "8:#1059"
+                            "Description" = "8:#1159"
+                            "Type" = "3:5"
+                            "ContextData" = "8:1;True=1;False=0"
+                            "Attributes" = "3:0"
+                            "Setting" = "3:0"
+                            "Value" = "3:1"
+                            "DefaultValue" = "3:1"
+                            "UsePlugInResources" = "11:TRUE"
+                            }
                         }
                     }
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_DF142297D58B4C5A82FE3DAAB01BF7F1"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_DF142297D58B4C5A82FE3DAAB01BF7F1"
                     {
                     "Sequence" = "3:100"
                     "DisplayName" = "8:Welcome"
@@ -785,20 +677,20 @@
                     }
                 }
             }
-            "{B654A020-6903-4E6A-A86C-75DC463DB54B}:_412F337808C644B4951992FFCED968C1"
+            "{2479F3F5-0309-486D-8047-8187E2CE5BA0}:_412F337808C644B4951992FFCED968C1"
             {
             "UseDynamicProperties" = "11:FALSE"
             "IsDependency" = "11:FALSE"
             "SourcePath" = "8:<VsdDialogDir>\\VsdBasicDialogs.wim"
             }
-            "{8D9DEE8B-DD8B-4F48-9072-C4364E4F4011}:_6E5DF8331F694D168D3A2D9C5A7AFA74"
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_6E5DF8331F694D168D3A2D9C5A7AFA74"
             {
             "Name" = "8:#1902"
             "Sequence" = "3:1"
             "Attributes" = "3:3"
                 "Dialogs"
                 {
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_5D5A68951A3C46F6927241E4F684C5A5"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_5D5A68951A3C46F6927241E4F684C5A5"
                     {
                     "Sequence" = "3:100"
                     "DisplayName" = "8:Finished"
@@ -835,14 +727,14 @@
                     }
                 }
             }
-            "{8D9DEE8B-DD8B-4F48-9072-C4364E4F4011}:_823EAE71B8294907AFFD1AE803F31B24"
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_823EAE71B8294907AFFD1AE803F31B24"
             {
             "Name" = "8:#1901"
             "Sequence" = "3:1"
             "Attributes" = "3:2"
                 "Dialogs"
                 {
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_A1CE98D0CE64459487E30D1A19A502D3"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_A1CE98D0CE64459487E30D1A19A502D3"
                     {
                     "Sequence" = "3:100"
                     "DisplayName" = "8:Progress"
@@ -879,14 +771,14 @@
                     }
                 }
             }
-            "{8D9DEE8B-DD8B-4F48-9072-C4364E4F4011}:_DE933E2A82114E0FA9FC6CCBABFEA217"
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_DE933E2A82114E0FA9FC6CCBABFEA217"
             {
             "Name" = "8:#1901"
             "Sequence" = "3:2"
             "Attributes" = "3:2"
                 "Dialogs"
                 {
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_98370790C8364DC083C39440C0F8C2D1"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_98370790C8364DC083C39440C0F8C2D1"
                     {
                     "Sequence" = "3:100"
                     "DisplayName" = "8:Progress"
@@ -923,14 +815,14 @@
                     }
                 }
             }
-            "{8D9DEE8B-DD8B-4F48-9072-C4364E4F4011}:_F65D518422174C6CACE0F242D3127CDA"
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_F65D518422174C6CACE0F242D3127CDA"
             {
             "Name" = "8:#1902"
             "Sequence" = "3:2"
             "Attributes" = "3:3"
                 "Dialogs"
                 {
-                    "{18ADD6EC-89FE-4ED7-AD3E-211C40278470}:_FB6B090F8B374AFE92F5D8D84A91D5A3"
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_FB6B090F8B374AFE92F5D8D84A91D5A3"
                     {
                     "Sequence" = "3:100"
                     "DisplayName" = "8:Finished"
@@ -957,24 +849,10 @@
         }
         "MergeModule"
         {
-            "{35A69C6E-5BA4-440D-803D-762B59A45393}:_74687F15E13942D9B89D2465A5517FD9"
-            {
-            "UseDynamicProperties" = "11:TRUE"
-            "IsDependency" = "11:TRUE"
-            "SourcePath" = "8:dotnetfxredist_x86.msm"
-                "Properties"
-                {
-                }
-            "LanguageId" = "3:1033"
-            "Exclude" = "11:TRUE"
-            "Folder" = "8:"
-            "Feature" = "8:"
-            "IsolateTo" = "8:"
-            }
         }
         "ProjectOutput"
         {
-            "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_13AC3167F2DE4E7198E54100302E5581"
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_13AC3167F2DE4E7198E54100302E5581"
             {
             "SourcePath" = "8:..\\..\\Cybertivity.Remote.Server\\trunk\\Cybertivity.Remote.Server.xml"
             "TargetName" = "8:"
@@ -1002,7 +880,7 @@
                 {
                 }
             }
-            "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_59AF44492490400C8B643E405CED7992"
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_59AF44492490400C8B643E405CED7992"
             {
             "SourcePath" = "8:"
             "TargetName" = "8:"
@@ -1030,7 +908,7 @@
                 {
                 }
             }
-            "{8062640A-2EEE-46E9-AB67-688E9A886E9F}:_81864B10480A4ADC8B0DB852FB9699A0"
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_81864B10480A4ADC8B0DB852FB9699A0"
             {
             "SourcePath" = "8:..\\..\\Cybertivity.Remote.Server\\trunk\\obj\\Release\\Cybertivity.Remote.Server.exe"
             "TargetName" = "8:"
@@ -1058,6 +936,9 @@
                 {
                 }
             }
+        }
+        "VJSharpPlugin"
+        {
         }
     }
 }
