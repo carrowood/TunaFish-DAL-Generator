@@ -244,7 +244,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.1.2159.36389, Culture=neutral, PublicKeyToken=49bc144bc30bed2c, processorArchitecture=MSIL"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.Remote.InterfaceLib, Version=1.1.2159.37898, Culture=neutral, PublicKeyToken=49bc144bc30bed2c, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
                     "_4BD469D38BC5DB8EB388B3F3F8756439"
@@ -295,7 +295,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.1.36388, Culture=neutral, PublicKeyToken=49bc144bc30bed2c, processorArchitecture=MSIL"
+            "AssemblyAsmDisplayName" = "8:Cybertivity.CacheLib, Version=0.1.1.37884, Culture=neutral, PublicKeyToken=49bc144bc30bed2c, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
                     "_8E25759426BF453D543FD35CB9DC2AB9"
@@ -431,7 +431,7 @@
                         {
                             "{9EF0B969-E518-4E46-987F-47570745A589}:_A9389EA5DE4F4A7AA4BDE4E76F1A9BDA"
                             {
-                            "Name" = "8:DAL Remote Server"
+                            "Name" = "8:DAL Remote Server 2"
                             "AlwaysCreate" = "11:FALSE"
                             "Condition" = "8:"
                             "Transitive" = "11:FALSE"
@@ -482,7 +482,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:DAL RemoteServer 2"
         "ProductCode" = "8:{401F5555-C7B5-419D-8813-437C300ED67A}"
-        "PackageCode" = "8:{60051DB6-8362-4C2B-859F-8EFD309490D9}"
+        "PackageCode" = "8:{DDA21F45-1583-4D31-BBE7-58CEE1582B89}"
         "UpgradeCode" = "8:{76C0154D-A695-4145-ADE3-4C40918341DF}"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
