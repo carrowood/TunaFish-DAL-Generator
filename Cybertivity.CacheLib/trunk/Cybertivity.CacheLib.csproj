@@ -145,7 +145,7 @@ rem *** Disable Strong-Name validation for the output ***
 sn -Vr "$(TargetPath)"
 
 rem *** Dotfuscate the output ***
-"$(DevEnvDir)..\..\PreEmptive Solutions\Dotfuscator Community Edition\dotfuscator" /q "$(ProjectDir)dotfuscate.xml"
+"$(DevEnvDir)..\..\Application\PreEmptive Solutions\Dotfuscator Community Edition\dotfuscator" /q "$(ProjectDir)dotfuscate.xml"
 
 rem *** XCopy the dotfuscated file over the original output ***
 xcopy "$(ProjectDir)obj\Release\obsfucated\$(TargetFileName)" "$(TargetDir)" /Y
