@@ -11,8 +11,10 @@ using Cybertivity.CacheLib;
 
 namespace Cybertivity.Remote.InterfaceLib {
 
+    /// <summary>
+    /// Wraps often used database code into methods
+    /// </summary>
 	public class DBHelper : MarshalByRefObject, IDBHelper, IDisposable {
-
 		#region Local Members
 		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
 		//private static string _connString = System.Configuration.ConfigurationSettings.AppSettings.Get("ConnectionString");
@@ -22,6 +24,9 @@ namespace Cybertivity.Remote.InterfaceLib {
 		private int InstanceHash;
 		#endregion Local Members
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
 		public DBHelper(){
 			InstanceHash = this.GetHashCode();
 			if(!_isConfigured){
@@ -86,7 +91,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 		/// <param name="spName">The stored procedure name to execute.</param>
 		/// <param name="spParams">An object array of parameters for the stored procedure.  An attempt
 		/// will be made to guess which parameters in the array match which ones in the procedure.  It is recommended
-		/// that they be in the order 
+        /// that they be in the order </param>
 		public DataSet ExecuteDataset(string spName, object[] spParams){
 			spParams = FixParams(spParams);
 			string key = CachedDataSet.BuildKey(spName, spParams);
@@ -100,7 +105,6 @@ namespace Cybertivity.Remote.InterfaceLib {
 		/// Cached results will be returned
 		/// if the remote server is configured to use them and the requested result is cached.
 		/// </summary>
-		/// <param name="cacheName">The cache that we should use</param>
 		/// <param name="spName">The stored procedure name to execute.</param>
 		/// <param name="spParams">An object array of parameters dor the stored procedure.  An attempt
 		/// will be made to guess which parameters in the array match which ones in the procedure.  It is recommended
@@ -117,7 +121,6 @@ namespace Cybertivity.Remote.InterfaceLib {
 		/// <summary>
 		/// Execute a SqlCommand (that returns a 1x1 resultset) using the provided parameters.. 
 		/// </summary>
-		/// <param name="cacheName">The cache that we should use</param>
 		/// <param name="spName">The stored procedure name to execute.</param>
 		/// <param name="spParams">An object array of parameters dor the stored procedure.  An attempt
 		/// will be made to guess which parameters in the array match which ones in the procedure.  It is recommended
@@ -176,7 +179,9 @@ namespace Cybertivity.Remote.InterfaceLib {
 			return data;
 		}
 
-
+        /// <summary>
+        /// Disposes of this object and free up any resources.
+        /// </summary>
 		public void Dispose(){
 			_log.Debug(InstanceHash.ToString() + ": Disposing DBHelper...");
 		}

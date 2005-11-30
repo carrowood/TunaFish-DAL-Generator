@@ -17,6 +17,9 @@ namespace Cybertivity.CacheLib
 		/// was not popular enough...
 		/// </summary>
 		ADDED_TO_CACHE_FAIL,
+        /// <summary>
+        /// This item is already in the cache
+        /// </summary>
 		ALREADY_IN_CACHE,
 		/// <summary>
 		/// The item was successfully removed from the cache.

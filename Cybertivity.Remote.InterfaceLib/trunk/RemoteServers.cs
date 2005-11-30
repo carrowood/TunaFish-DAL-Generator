@@ -12,7 +12,7 @@ using System.Xml.XPath;
 namespace Cybertivity.Remote.InterfaceLib
 {
 	/// <summary>
-	/// Summary description for RemoteServers.
+	/// RemoteServers.
 	/// </summary>
 	public class RemoteServers {
 		#region Local Members
@@ -40,7 +40,14 @@ namespace Cybertivity.Remote.InterfaceLib
 		private static FileSystemWatcher _configWatcher = null;
 
 		//events
+        /// <summary>
+        /// This event is fired anytime the Configuration file was reloaded successfully
+        /// </summary>
 		public event RemoteServerEventHandler ConfigurationReloadSuccess;
+
+        /// <summary>
+        /// This event is fired anytime the Configuration file failed to reloaded after it was modified.
+        /// </summary>
 		public event RemoteServerEventHandler ConfigurationReloadFailure;
 
 		#endregion Local Members
@@ -49,6 +56,9 @@ namespace Cybertivity.Remote.InterfaceLib
 		static RemoteServers(){
 			SetupFileWatcher();;
 		}
+        /// <summary>
+        /// Constructor
+        /// </summary>
 		public RemoteServers(){
 			// Direct instantiations forbiden.
 			// Do this instead:
@@ -97,6 +107,9 @@ namespace Cybertivity.Remote.InterfaceLib
 			}
 		}
 
+        /// <summary>
+        /// Gets the number of remote servers that is known
+        /// </summary>
 		public int KnownRemoteServerCount{
 			get{
 				return KnownRemoteServers.Length;
@@ -528,29 +541,33 @@ namespace Cybertivity.Remote.InterfaceLib
 	}
 
 
-	// Class that contains the data for 
-	// the RemoteServer event. Derives from System.EventArgs.
-	//
+	/// <summary>
+    /// Contains the data for RemoteServer events. Derives from System.EventArgs.
+	/// </summary>
 	public class RemoteServerEventArgs : EventArgs {  
 		private readonly string message ;
       
-		//Constructor.
-		//
+		/// <summary>
+        /// Constructor
+		/// </summary>
+		/// <param name="message"></param>
 		public RemoteServerEventArgs(string message) {
 			this.message = message;
 		}
       
-		// The NumRings property returns the number of rings
-		// that the alarm clock has sounded when the alarm event 
-		// is generated.
-		//
+		/// <summary>
+		/// Gets any message associated with this exception
+		/// </summary>
 		public string Message {     
 			get { return message;}      
 		} 
 	}
 
-	// Delegate declaration.
-	//
+	/// <summary>
+    /// Delegate declaration for remote server events
+	/// </summary>
+	/// <param name="sender"></param>
+	/// <param name="e"></param>
 	public delegate void RemoteServerEventHandler(object sender, RemoteServerEventArgs e);
 
 

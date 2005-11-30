@@ -330,6 +330,9 @@ namespace Cybertivity.Remote.InterfaceLib
 		// Implement IDisposable.
 		// Do not make this method virtual.
 		// A derived class should not be able to override this method.
+        /// <summary>
+        /// Disposes of the instance and frees any memory used.
+        /// </summary>
 		public void Dispose() {
 			Dispose(true);
 			// Take yourself off the Finalization queue 
@@ -345,6 +348,10 @@ namespace Cybertivity.Remote.InterfaceLib
 		// If disposing equals false, the method has been called by the 
 		// runtime from inside the finalizer and you should not reference 
 		// other objects. Only unmanaged resources can be disposed.
+        /// <summary>
+        /// Dispose of the object and free any resources used. 
+        /// </summary>
+        /// <param name="disposing"></param>
 		protected virtual void Dispose(bool disposing) {
 			// Check to see if Dispose has already been called.
 			if(!this.disposed) {
@@ -374,6 +381,9 @@ namespace Cybertivity.Remote.InterfaceLib
 		#endregion IDisposable
 
 		#region Destructor
+        /// <summary>
+        /// Destructor
+        /// </summary>
 		~RemoteServer() {
 			// Do not re-create Dispose clean-up code here.
 			// Calling Dispose(false) is optimal in terms of
