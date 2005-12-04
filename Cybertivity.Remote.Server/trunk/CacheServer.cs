@@ -20,21 +20,22 @@ namespace BareServer1
 	class CacheServer
 	{
 		#region Local Members
-		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);		
+		private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 		private static ulong _timeoutMs = 60000;
 		private static int _port = 1234;
 		private static string _channelType = string.Empty;
 		private static string _formatterType = string.Empty;
-		private static string _connString = string.Empty;
+		//private static string _connString = string.Empty;
 		private static string _useRemoteErrorsSettingsFromConfig = string.Empty;
 		private static string _uri;
 		private static string _uriExtension;
 		#endregion Local Members
 
 		[STAThread]
-		static void Main(string[] args)
+		static void Main()
 		{
-			try{
+			try
+			{
 				AppDomain currentDomain = AppDomain.CurrentDomain;
 				currentDomain.AssemblyLoad += new AssemblyLoadEventHandler(MyAssemblyLoadEventHandler);
 
@@ -42,100 +43,117 @@ namespace BareServer1
 
 				_uri = "DBHelper";
 
-				
-				if(_useRemoteErrorsSettingsFromConfig=="1"){
+
+				if (_useRemoteErrorsSettingsFromConfig == "1")
+				{
 					//WARNING: These 2 lines may cause a memory leak!
 					string fileName = System.Reflection.Assembly.GetExecutingAssembly().Location + ".config";
-                    RemotingConfiguration.Configure(fileName, false);
+					RemotingConfiguration.Configure(fileName, false);
 				}
 
 				IChannel chnl = GetChannel();
 
-                ChannelServices.RegisterChannel(chnl, false);
+				ChannelServices.RegisterChannel(chnl, false);
 				RemotingConfiguration.RegisterWellKnownServiceType(
 					typeof(Cybertivity.Remote.InterfaceLib.DBHelper),
 					_uri + _uriExtension,
 					WellKnownObjectMode.SingleCall);
 
 
-				_log.Info("Now listening at: "+ _channelType 
-					+"://<domain>:" + _port +"/"+ _uri + _uriExtension);
+				_log.Info("Now listening at: " + _channelType
+					+ "://<domain>:" + _port + "/" + _uri + _uriExtension);
 
-				while (true){
+				while (true)
+				{
 					Thread.Sleep(10);
 				}
-			}catch(Exception ex){
+			}
+			catch (Exception ex)
+			{
 				_log.Fatal("Unhandled Exception: " + ex.GetType().Name + ": " + ex.Message);
-			}finally{
+			}
+			finally
+			{
 				Console.WriteLine("Process aborted; Press Enter to exit...");
 				Console.ReadLine();
 			}
 		}
 
-		static void MyAssemblyLoadEventHandler(object sender, AssemblyLoadEventArgs args) {
-			try{
-				string name = args.LoadedAssembly.FullName;
-				_log.Debug("ASSEMBLY LOADED: " + name);
-			}catch{
-				_log.Debug("ASSEMBLY LOADED: (Information unavailable due to an error.)");
-			}
+		static void MyAssemblyLoadEventHandler(object sender, AssemblyLoadEventArgs args)
+		{
+			string name = args.LoadedAssembly.FullName;
+			_log.Debug("ASSEMBLY LOADED: " + name);
+
 		}
 
-		private static IChannel GetChannel(){
+		private static IChannel GetChannel()
+		{
 			IChannel chnl = null;
 			IClientChannelSinkProvider clietSink = null;
 			IServerChannelSinkProvider serverSink = null;
 
 			ListDictionary channelProperties = new ListDictionary();
 			channelProperties.Add("port", _port);
-			channelProperties.Add("timeout",_timeoutMs);
+			channelProperties.Add("timeout", _timeoutMs);
 
-			if(_formatterType=="binary"){
+			if (_formatterType == "binary")
+			{
 				clietSink = new BinaryClientFormatterSinkProvider();
 				serverSink = new BinaryServerFormatterSinkProvider();
 				_uriExtension = ".bin";
-			}else{
+			}
+			else
+			{
 				clietSink = new SoapClientFormatterSinkProvider();
 				serverSink = new SoapServerFormatterSinkProvider();
 				_uriExtension = ".soap";
 			}
 
-			if(_channelType=="tcp"){
+			if (_channelType == "tcp")
+			{
 				chnl = new TcpChannel(channelProperties, clietSink, serverSink);
-			}else{
+			}
+			else
+			{
 				chnl = new HttpChannel(channelProperties, clietSink, serverSink);
 			}
 			return chnl;
 		}
 
-        private static string GetAppSetting(string key)
-        {
-            System.Collections.Specialized.NameValueCollection appSettings = System.Configuration.ConfigurationManager.AppSettings;
-            return appSettings[key];
-        }
+		private static string GetAppSetting(string key)
+		{
+			System.Collections.Specialized.NameValueCollection appSettings = System.Configuration.ConfigurationManager.AppSettings;
+			return appSettings[key];
+		}
 
-		private static void ReadConfig(){
-            _useRemoteErrorsSettingsFromConfig = GetAppSetting("UseRemoteErrorsSettingsFromConfig");
-            string timeoutMs = GetAppSetting("TimeOut");
-            string _connString = GetAppSetting("ConnectionString");
-            string port = GetAppSetting("Port");
-            string channelType = GetAppSetting("ChannelType");
-            string formatterType = GetAppSetting("FormatterType");
+		private static void ReadConfig()
+		{
+			_useRemoteErrorsSettingsFromConfig = GetAppSetting("UseRemoteErrorsSettingsFromConfig");
+			string timeoutMs = GetAppSetting("TimeOut");
+			string _connString = GetAppSetting("ConnectionString");
+			string port = GetAppSetting("Port");
+			string channelType = GetAppSetting("ChannelType");
+			string formatterType = GetAppSetting("FormatterType");
 
-			if(timeoutMs!=null) _timeoutMs = Convert.ToUInt64(timeoutMs);
-			if(port!=null) _port = Convert.ToInt32(port);
+			if (timeoutMs != null) _timeoutMs = Convert.ToUInt64(timeoutMs);
+			if (port != null) _port = Convert.ToInt32(port);
 
-			if(channelType.Trim().ToLower()=="http"){
+			if (String.Compare(channelType.Trim(), "http", true) == 0)
+			{
 				_channelType = "http";
-			}else{
+			}
+			else
+			{
 				_channelType = "tcp";
 			}
 			_log.Info("ChannelType: " + _channelType);
 
-
-			if(formatterType.Trim().ToLower()=="binary"){
+			if (String.Compare(formatterType.Trim(), "binary", true) == 0)
+			{
 				_formatterType = "binary";
-			}else{
+			}
+			else
+			{
 				_formatterType = "soap";
 			}
 			_log.Info("FormatterType: " + _formatterType);
