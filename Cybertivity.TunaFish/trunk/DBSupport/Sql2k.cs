@@ -135,7 +135,7 @@ namespace Cybertivity.DAL.Generator.DBSupport
 
 			foreach (string value in hSql2kKey.GetSubKeyNames())
 			{
-					hSql2kKey.DeleteSubKey(value, false);
+                hSql2kKey.DeleteSubKeyTree(value);
 			}
 
 			ArrayList svrList = new ArrayList(KnownServers);
