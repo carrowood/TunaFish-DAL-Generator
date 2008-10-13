@@ -1533,15 +1533,15 @@ namespace Cybertivity.DAL.Generator {
 						rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = baseClassesChecked;
 						rw[_dataTable.Columns[COLUMN_INDEX_USER]] = userClassesChecked;
 						if(_dbType == DBType.SQL2K){
-							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT]]  = 
-								FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect) tableSettings["LHintSelect"]);
-							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT]]  = 
-								FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect) tableSettings["LHintInsert"]);
-							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE]]  = 
-								FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect) tableSettings["LHintUpdate"]);
-							rw[_dataTable.Columns[COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE]]  = 
-								FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect) tableSettings["LHintDelete"]);
-						}
+                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT]] =
+                                FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect)tableSettings["LHintSelect"]);
+                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT]] =
+                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintInsert"]);
+                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE]] =
+                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintUpdate"]);
+                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]] =
+                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintDelete"]);
+                        }
 					}
 				}
 			}
