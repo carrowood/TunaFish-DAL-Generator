@@ -1500,39 +1500,44 @@ namespace Cybertivity.DAL.Generator {
 			return toCol;
 		}
 
-		private long PopulateGridFromSettings(){
-			if(_settings==null) _settings = new Settings(_currentDBServer,_currentDBName);
-			_grid.SuspendLayout();
+        private long PopulateGridFromSettings(Settings settings)
+        {
+            if (settings == null) settings = new Settings(_currentDBServer, _currentDBName);
+            _grid.SuspendLayout();
 
-			bool allUserClassesChecked = true;
-			bool allBaseClassesChecked = true;
-			bool allCollectionClassesChecked = true;
+            bool allUserClassesChecked = true;
+            bool allBaseClassesChecked = true;
+            bool allCollectionClassesChecked = true;
 
-			IEnumerator e = _settings.TableSettings.GetEnumerator();
-			long lFound = 0;
-			while(e.MoveNext()){
-				DictionaryEntry de = (DictionaryEntry) e.Current;
-				string tableName = (string) de.Key;
-				Hashtable tableSettings = (Hashtable) de.Value;
-				for(int i=0; i<_dataTable.Rows.Count; i++){
-					string tableNameFromGrid = (string) _grid[i,COLUMN_INDEX_TABLE];
-					if(tableNameFromGrid==tableName){
-						lFound +=1;
-						DataRow rw = _dataTable.Rows[i];
+            IEnumerator e = settings.TableSettings.GetEnumerator();
+            long lFound = 0;
+            while (e.MoveNext())
+            {
+                DictionaryEntry de = (DictionaryEntry)e.Current;
+                string tableName = (string)de.Key;
+                Hashtable tableSettings = (Hashtable)de.Value;
+                for (int i = 0; i < _dataTable.Rows.Count; i++)
+                {
+                    string tableNameFromGrid = (string)_grid[i, COLUMN_INDEX_TABLE];
+                    if (tableNameFromGrid == tableName)
+                    {
+                        lFound += 1;
+                        DataRow rw = _dataTable.Rows[i];
 
-						bool userClassesChecked = (bool) tableSettings["GenUser"];
-						bool baseClassesChecked = (bool) tableSettings["GenBase"];
-						bool collectionClassesChecked = (bool) tableSettings["GenCol"];
+                        bool userClassesChecked = (bool)tableSettings["GenUser"];
+                        bool baseClassesChecked = (bool)tableSettings["GenBase"];
+                        bool collectionClassesChecked = (bool)tableSettings["GenCol"];
 
-						allBaseClassesChecked = allBaseClassesChecked & baseClassesChecked;
-						allUserClassesChecked = allUserClassesChecked & userClassesChecked;
-						allCollectionClassesChecked = allCollectionClassesChecked & collectionClassesChecked;
+                        allBaseClassesChecked = allBaseClassesChecked & baseClassesChecked;
+                        allUserClassesChecked = allUserClassesChecked & userClassesChecked;
+                        allCollectionClassesChecked = allCollectionClassesChecked & collectionClassesChecked;
 
-						rw[_dataTable.Columns[COLUMN_INDEX_CLASS]] = (string) tableSettings["ClassName"];
-						rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = collectionClassesChecked;
-						rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = baseClassesChecked;
-						rw[_dataTable.Columns[COLUMN_INDEX_USER]] = userClassesChecked;
-						if(_dbType == DBType.SQL2K){
+                        rw[_dataTable.Columns[COLUMN_INDEX_CLASS]] = (string)tableSettings["ClassName"];
+                        rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = collectionClassesChecked;
+                        rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = baseClassesChecked;
+                        rw[_dataTable.Columns[COLUMN_INDEX_USER]] = userClassesChecked;
+                        if (_dbType == DBType.SQL2K)
+                        {
                             rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT]] =
                                 FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect)tableSettings["LHintSelect"]);
                             rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT]] =
@@ -1542,27 +1547,31 @@ namespace Cybertivity.DAL.Generator {
                             rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]] =
                                 FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintDelete"]);
                         }
-					}
-				}
-			}
+                    }
+                }
+            }
 
-			if(lFound==_settings.TableSettings.Count){
-				chkAllBases.Checked = allBaseClassesChecked;
-				chkAllCollections.Checked = allCollectionClassesChecked;
-				chkAllExtended.Checked = allUserClassesChecked;
-			}else{
-				chkAllBases.Checked = false;
-				chkAllCollections.Checked = false;
-				chkAllExtended.Checked = false;
-			}
+            if (lFound == settings.TableSettings.Count)
+            {
+                chkAllBases.Checked = allBaseClassesChecked;
+                chkAllCollections.Checked = allCollectionClassesChecked;
+                chkAllExtended.Checked = allUserClassesChecked;
+            }
+            else
+            {
+                chkAllBases.Checked = false;
+                chkAllCollections.Checked = false;
+                chkAllExtended.Checked = false;
+            }
 
-			_grid.ResumeLayout();
+            _grid.ResumeLayout();
 
-			if (_dataTable.Rows.Count > 0){
-				this._grid.Select(0) ;
-			}
-			return lFound;
-		}
+            if (_dataTable.Rows.Count > 0)
+            {
+                this._grid.Select(0);
+            }
+            return lFound;
+        }
 
 		private Settings BuildSettingsFromGrid() {
 			Settings newSettings = new Settings(_currentDBServer,_currentDBName);
@@ -2064,7 +2073,7 @@ namespace Cybertivity.DAL.Generator {
 					newSettings.FilePath = path;//in case they have manually moved the file from where it was saved
 
 					if(VerifyFileMatchesDBInfo(newSettings)){
-						long found = PopulateGridFromSettings();
+                        long found = PopulateGridFromSettings(newSettings);
 
 						if(found < newSettings.TableCount){
 							string msg = "One or more tables in the project no longer exist.  They have been removed from the project.";
