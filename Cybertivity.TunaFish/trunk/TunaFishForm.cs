@@ -1421,23 +1421,31 @@ namespace Cybertivity.DAL.Generator {
 
 			for(int i=0; i<_dataTable.Rows.Count; i++){
 				enabled = false;
-				if ( (bool) _grid[i,COLUMN_INDEX_BASE] == true){
+                if ((bool)_dataTable.Rows[i][COLUMN_FIELDNAME_BASE] == true)
+                {
 					enabled = true;
 				}
-				if ( (bool) _grid[i,COLUMN_INDEX_USER] == true){
+                if ((bool)_dataTable.Rows[i][COLUMN_FIELDNAME_USER] == true)
+                {
 					enabled = true;
 				}
-				if ( (bool) _grid[i,COLUMN_INDEX_COLLECTION] == true){
+                if ((bool)_dataTable.Rows[i][COLUMN_FIELDNAME_COLLECTION] == true)
+                {
 					enabled = true;
 				}
 				if(enabled){
-					tables.Add( _grid[i,COLUMN_INDEX_TABLE]);
+                    tables.Add(_dataTable.Rows[i][COLUMN_FIELDNAME_TABLE]);
 				}
 			}
 			
 
 			return tables;
 		}
+
+        private int GetColumnIndexByName(string columnName, DataTable dataTable)
+        {
+            return dataTable.Columns.IndexOf(dataTable.Columns[columnName]);
+        }
 
 		private void _grid_DataRowsChanged(object sender, System.EventArgs e) {
 			if (_dataTable.Rows.Count > 0) {
@@ -1479,120 +1487,117 @@ namespace Cybertivity.DAL.Generator {
 			for(int i=0; i<_dataTable.Rows.Count; i++){
 				TableOptions to ;
 				if(_dbType == DBType.SQL2K){
-					to = new SQL2kTableOptions((string) _grid[i,COLUMN_INDEX_TABLE] );
-				}else{					
-					to = new TableOptions((string) _grid[i,COLUMN_INDEX_TABLE] );
+                    to = new SQL2kTableOptions((string)_dataTable.Rows[i][COLUMN_FIELDNAME_TABLE]);
+				}else{
+                    to = new TableOptions((string)_dataTable.Rows[i][COLUMN_FIELDNAME_TABLE]);
 				}
-				to.ClassName			= (string) _grid[i,COLUMN_INDEX_CLASS];
-				to.GenCollectionClass	= (bool) _grid[i,COLUMN_INDEX_COLLECTION];
-				to.GenBaseClass			= (bool) _grid[i,COLUMN_INDEX_BASE] ;
-				to.GenUserClass			= (bool) _grid[i,COLUMN_INDEX_USER];
+                to.ClassName = (string)_dataTable.Rows[i][COLUMN_FIELDNAME_CLASS];
+                to.GenCollectionClass = (bool)_dataTable.Rows[i][COLUMN_FIELDNAME_COLLECTION];
+                to.GenBaseClass = (bool)_dataTable.Rows[i][COLUMN_FIELDNAME_BASE];
+                to.GenUserClass = (bool)_dataTable.Rows[i][COLUMN_FIELDNAME_USER];
 
 				if(_dbType == DBType.SQL2K){
 					SQL2kTableOptions s2kto = (SQL2kTableOptions) to;
-					s2kto.LockingHintsForSelect = FixSql2kLockingHintsForSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT]);
-					s2kto.LockingHintsForInsert = FixSql2kLockingHintsForNonSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT]);
-					s2kto.LockingHintsForUpdate = FixSql2kLockingHintsForNonSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE]);
-					s2kto.LockingHintsForDelete = FixSql2kLockingHintsForNonSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE]);
+                    s2kto.LockingHintsForSelect = FixSql2kLockingHintsForSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT]);
+                    s2kto.LockingHintsForInsert = FixSql2kLockingHintsForNonSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT]);
+                    s2kto.LockingHintsForUpdate = FixSql2kLockingHintsForNonSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE]);
+                    s2kto.LockingHintsForDelete = FixSql2kLockingHintsForNonSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]);
 				}
-				toCol.Add((string)_grid[i,COLUMN_INDEX_TABLE], to);
+                toCol.Add((string)_dataTable.Rows[i][COLUMN_FIELDNAME_TABLE], to);
 			}
 			return toCol;
 		}
 
-        private long PopulateGridFromSettings(Settings settings)
+        private long PopulateGridFromSettings(Settings settingsToLoad)
         {
-            if (settings == null) settings = new Settings(_currentDBServer, _currentDBName);
-            _grid.SuspendLayout();
+            chkAllBases.Checked = false;
+            chkAllCollections.Checked = false;
+            chkAllExtended.Checked = false;
 
-            bool allUserClassesChecked = true;
-            bool allBaseClassesChecked = true;
-            bool allCollectionClassesChecked = true;
+			if(settingsToLoad==null) settingsToLoad = new Settings(_currentDBServer,_currentDBName);
+            _grid.SuspendLayout();            
 
-            IEnumerator e = settings.TableSettings.GetEnumerator();
-            long lFound = 0;
-            while (e.MoveNext())
-            {
-                DictionaryEntry de = (DictionaryEntry)e.Current;
-                string tableName = (string)de.Key;
-                Hashtable tableSettings = (Hashtable)de.Value;
-                for (int i = 0; i < _dataTable.Rows.Count; i++)
-                {
-                    string tableNameFromGrid = (string)_grid[i, COLUMN_INDEX_TABLE];
-                    if (tableNameFromGrid == tableName)
-                    {
-                        lFound += 1;
-                        DataRow rw = _dataTable.Rows[i];
+			bool allUserClassesChecked = true;
+			bool allBaseClassesChecked = true;
+			bool allCollectionClassesChecked = true;
 
-                        bool userClassesChecked = (bool)tableSettings["GenUser"];
-                        bool baseClassesChecked = (bool)tableSettings["GenBase"];
-                        bool collectionClassesChecked = (bool)tableSettings["GenCol"];
+			IEnumerator e = settingsToLoad.TableSettings.GetEnumerator();
+			long lFound = 0;
+			while(e.MoveNext()){
+				DictionaryEntry de = (DictionaryEntry) e.Current;
+				string tableName = (string) de.Key;
+				Hashtable tableSettings = (Hashtable) de.Value;
+				for(int i=0; i<_dataTable.Rows.Count; i++){
+                    string tableNameFromDataTable = (string)_dataTable.Rows[i][COLUMN_FIELDNAME_TABLE];
+					if(tableNameFromDataTable==tableName){
+						lFound +=1;
 
-                        allBaseClassesChecked = allBaseClassesChecked & baseClassesChecked;
-                        allUserClassesChecked = allUserClassesChecked & userClassesChecked;
-                        allCollectionClassesChecked = allCollectionClassesChecked & collectionClassesChecked;
+						bool userClassesChecked = (bool) tableSettings["GenUser"];
+						bool baseClassesChecked = (bool) tableSettings["GenBase"];
+						bool collectionClassesChecked = (bool) tableSettings["GenCol"];
 
-                        rw[_dataTable.Columns[COLUMN_INDEX_CLASS]] = (string)tableSettings["ClassName"];
-                        rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = collectionClassesChecked;
-                        rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = baseClassesChecked;
-                        rw[_dataTable.Columns[COLUMN_INDEX_USER]] = userClassesChecked;
-                        if (_dbType == DBType.SQL2K)
-                        {
-                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT]] =
-                                FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect)tableSettings["LHintSelect"]);
-                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT]] =
-                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintInsert"]);
-                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE]] =
-                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintUpdate"]);
-                            rw[_dataTable.Columns[COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]] =
-                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintDelete"]);
-                        }
-                    }
-                }
-            }
+						allBaseClassesChecked = allBaseClassesChecked & baseClassesChecked;
+						allUserClassesChecked = allUserClassesChecked & userClassesChecked;
+						allCollectionClassesChecked = allCollectionClassesChecked & collectionClassesChecked;
 
-            if (lFound == settings.TableSettings.Count)
-            {
-                chkAllBases.Checked = allBaseClassesChecked;
-                chkAllCollections.Checked = allCollectionClassesChecked;
-                chkAllExtended.Checked = allUserClassesChecked;
-            }
-            else
-            {
-                chkAllBases.Checked = false;
-                chkAllCollections.Checked = false;
-                chkAllExtended.Checked = false;
-            }
+                        _dataTable.Rows[i][COLUMN_FIELDNAME_CLASS] = (string)tableSettings["ClassName"];
+
+                        _dataTable.Rows[i][COLUMN_FIELDNAME_COLLECTION] = collectionClassesChecked;
+                        _dataTable.Rows[i][COLUMN_FIELDNAME_BASE] = baseClassesChecked;
+                        _dataTable.Rows[i][COLUMN_FIELDNAME_USER] = userClassesChecked;
+
+						if(_dbType == DBType.SQL2K){
+                            _dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT] =
+                                FixSql2kLockingHintsForSelect((Sql2kLockingHintsForSelect)tableSettings["LHintSelect"]); ;
+                            _dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT] =
+                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintInsert"]); ;
+                            _dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE] =
+                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintUpdate"]); ;
+                            _dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE] =
+                                FixSql2kLockingHintsForNonSelect((Sql2kLockingHintsForNonSelect)tableSettings["LHintDelete"]); ;
+						}
+					}
+				}
+			}
+
+			if(lFound==settingsToLoad.TableSettings.Count){
+				if(allBaseClassesChecked) chkAllBases.Checked = true;
+                if (allCollectionClassesChecked) chkAllCollections.Checked = true;
+                if (allUserClassesChecked) chkAllExtended.Checked = true;
+			}else{
+				chkAllBases.Checked = false;
+				chkAllCollections.Checked = false;
+				chkAllExtended.Checked = false;
+			}
 
             _grid.ResumeLayout();
 
-            if (_dataTable.Rows.Count > 0)
-            {
-                this._grid.Select(0);
-            }
-            return lFound;
-        }
+			if (_dataTable.Rows.Count > 0){
+				this._grid.Select(0) ;
+			}
+			return lFound;
+		}
 
 		private Settings BuildSettingsFromGrid() {
 			Settings newSettings = new Settings(_currentDBServer,_currentDBName);
 			if(_settings!=null) newSettings.FilePath = _settings.FilePath;
 
 			for(int i=0; i<_dataTable.Rows.Count; i++){
-				string tableName = (string) _grid[i,COLUMN_INDEX_TABLE];
-				newSettings.AddSetting(tableName,"ClassName",(string) _grid[i,COLUMN_INDEX_CLASS]);
-				newSettings.AddSetting(tableName,"GenCol",(bool) _grid[i,COLUMN_INDEX_COLLECTION]);
-				newSettings.AddSetting(tableName,"GenBase",(bool) _grid[i,COLUMN_INDEX_BASE]);
-				newSettings.AddSetting(tableName,"GenUser",(bool) _grid[i,COLUMN_INDEX_USER]);
+                string tableName = (string)_dataTable.Rows[i][COLUMN_FIELDNAME_TABLE] ;
+                newSettings.AddSetting(tableName, "ClassName", (string)_dataTable.Rows[i][COLUMN_FIELDNAME_CLASS]);
+                newSettings.AddSetting(tableName, "GenCol", (bool)_dataTable.Rows[i][COLUMN_FIELDNAME_COLLECTION]);
+                newSettings.AddSetting(tableName, "GenBase", (bool)_dataTable.Rows[i][COLUMN_FIELDNAME_BASE]);
+                newSettings.AddSetting(tableName, "GenUser", (bool)_dataTable.Rows[i][COLUMN_FIELDNAME_USER]);
 
 				if(_dbType == DBType.SQL2K){
 					newSettings.AddSetting(tableName,"LHintSelect",
-						FixSql2kLockingHintsForSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT]));
+                        FixSql2kLockingHintsForSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_SELECT]));
 					newSettings.AddSetting(tableName,"LHintInsert",
-						FixSql2kLockingHintsForNonSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT]));
+                        FixSql2kLockingHintsForNonSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_INSERT]));
 					newSettings.AddSetting(tableName,"LHintUpdate",
-						FixSql2kLockingHintsForNonSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE]));
+                        FixSql2kLockingHintsForNonSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_UPDATE]));
 					newSettings.AddSetting(tableName,"LHintDelete",
-						FixSql2kLockingHintsForNonSelect((string)_grid[i,COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE]));
+                        FixSql2kLockingHintsForNonSelect((string)_dataTable.Rows[i][COLUMN_FIELDNAME_SQL2K_LOCK_HINT_DELETE]));
 				}
 			}
 			return newSettings;
@@ -1827,7 +1832,7 @@ namespace Cybertivity.DAL.Generator {
 			//Ivory; OldLace; WhiteSmoke; System.Drawing.SystemColors.Info;
 
 			DataGridColumnStyle colStyle;
-			DataGridColumnStyle boolCol;
+            MyDataGridBoolColumn boolCol;
 
 			colStyle = new DataGridTextBoxColumn(); 
 			colStyle.MappingName = COLUMN_FIELDNAME_TABLE; 
@@ -1848,30 +1853,36 @@ namespace Cybertivity.DAL.Generator {
 			boolCol.MappingName = COLUMN_FIELDNAME_BASE;
 			boolCol.HeaderText = COLUMN_FIELDNAME_BASE;
 			boolCol.Width = 55;
-			((DataGridBoolColumn)boolCol).AllowNull = false;
+            boolCol.AllowNull = false;
 			boolCol.ReadOnly = false;
+            boolCol.TrueValue = true;
+            boolCol.FalseValue = false;
 			//hook the new event to our handler in the grid
-			((MyDataGridBoolColumn)boolCol).BoolValueChanged += new BoolValueChangedEventHandler(HandleBoolChanges);
+            boolCol.BoolValueChanged += new BoolValueChangedEventHandler(HandleBoolChanges);
 			_tableStyle.GridColumnStyles.Add(boolCol);
 
 			boolCol = new MyDataGridBoolColumn(COLUMN_INDEX_USER);
 			boolCol.MappingName = COLUMN_FIELDNAME_USER;
 			boolCol.HeaderText = COLUMN_FIELDNAME_USER;
 			boolCol.Width = 55;
-			((DataGridBoolColumn)boolCol).AllowNull = false;
-			boolCol.ReadOnly = false;
+			boolCol.AllowNull = false;
+            boolCol.ReadOnly = false;
+            boolCol.TrueValue = true;
+            boolCol.FalseValue = false;
 			//hook the new event to our handler in the grid
-			((MyDataGridBoolColumn)boolCol).BoolValueChanged += new BoolValueChangedEventHandler(HandleBoolChanges);
+            boolCol.BoolValueChanged += new BoolValueChangedEventHandler(HandleBoolChanges);
 			_tableStyle.GridColumnStyles.Add(boolCol);
 
 			boolCol = new MyDataGridBoolColumn(COLUMN_INDEX_COLLECTION);
 			boolCol.MappingName = COLUMN_FIELDNAME_COLLECTION;
 			boolCol.HeaderText = COLUMN_FIELDNAME_COLLECTION;
 			boolCol.Width = 55;
-			((DataGridBoolColumn)boolCol).AllowNull = false;
-			colStyle.ReadOnly = false;
+            boolCol.AllowNull = false;
+            boolCol.ReadOnly = false;
+            boolCol.TrueValue = true;
+            boolCol.FalseValue = false;
 			//hook the new event to our handler in the grid
-			((MyDataGridBoolColumn)boolCol).BoolValueChanged += new BoolValueChangedEventHandler(HandleBoolChanges);
+            boolCol.BoolValueChanged += new BoolValueChangedEventHandler(HandleBoolChanges);
 			_tableStyle.GridColumnStyles.Add(boolCol);
 
 			_tableStyle.RowHeadersVisible = false;
@@ -1956,11 +1967,11 @@ namespace Cybertivity.DAL.Generator {
 			_grid.SuspendLayout();
 			for(int i=_dataTable.Rows.Count-1; i>=0; i--){
 				DataRow rw = _dataTable.Rows[i];
-				rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = chkAllBases.Checked;
+				rw[COLUMN_FIELDNAME_BASE] = chkAllBases.Checked;
 				//uncheck dependents if needed
 				if( ! chkAllBases.Checked){
-					rw[_dataTable.Columns[COLUMN_INDEX_USER]] = false;
-					rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = false;
+                    rw[COLUMN_FIELDNAME_USER] = false;
+                    rw[COLUMN_FIELDNAME_COLLECTION] = false;
 					chkAllExtended.Checked = false;
 					chkAllCollections.Checked = false;
 				}
@@ -1973,14 +1984,14 @@ namespace Cybertivity.DAL.Generator {
 			_grid.SuspendLayout();
 			for(int i=_dataTable.Rows.Count-1; i>=0; i--){
 				DataRow rw = _dataTable.Rows[i];
-				rw[_dataTable.Columns[COLUMN_INDEX_USER]] = chkAllExtended.Checked;
+				rw[COLUMN_FIELDNAME_USER] = chkAllExtended.Checked;
 				if(chkAllExtended.Checked){
 					chkAllBases.Checked = true;
-					rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = true;
+                    rw[COLUMN_FIELDNAME_BASE] = true;
 				}
 				//uncheck dependents if needed
 				if( ! chkAllExtended.Checked){
-					rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = false;
+                    rw[COLUMN_FIELDNAME_COLLECTION] = false;
 					chkAllCollections.Checked = false;
 				}
 			}	
@@ -1992,10 +2003,10 @@ namespace Cybertivity.DAL.Generator {
 			_grid.SuspendLayout();
 			for(int i=_dataTable.Rows.Count-1; i>=0; i--){
 				DataRow rw = _dataTable.Rows[i];
-				rw[_dataTable.Columns[COLUMN_INDEX_COLLECTION]] = chkAllCollections.Checked;
+				rw[COLUMN_FIELDNAME_COLLECTION] = chkAllCollections.Checked;
 				if(chkAllCollections.Checked){
-					rw[_dataTable.Columns[COLUMN_INDEX_BASE]] = true;
-					rw[_dataTable.Columns[COLUMN_INDEX_USER]] = true;
+					rw[COLUMN_FIELDNAME_BASE] = true;
+					rw[COLUMN_FIELDNAME_USER] = true;
 					chkAllBases.Checked = true;
 					chkAllExtended.Checked = true;
 				}
@@ -2230,9 +2241,9 @@ namespace Cybertivity.DAL.Generator {
 
 		private void btnSQL2kLockingHints_Click(object sender, System.EventArgs e) {
 			string select = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_SELECT];
-			string update = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE];
-			string insert = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT];
-			string delete = (string) _grid[0,COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE];
+            string update = (string)_grid[0, COLUMN_INDEX_SQL2K_LOCK_HINT_UPDATE];
+            string insert = (string)_grid[0, COLUMN_INDEX_SQL2K_LOCK_HINT_INSERT];
+            string delete = (string)_grid[0, COLUMN_INDEX_SQL2K_LOCK_HINT_DELETE];
 
 			for(int i=0; i<_dataTable.Rows.Count; i++){
 				DataRow rw = _dataTable.Rows[i];
