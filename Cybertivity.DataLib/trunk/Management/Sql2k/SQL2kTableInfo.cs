@@ -25,7 +25,7 @@ namespace Cybertivity.Data.Management.Sql2k {
 		/// <summary>
 		/// Use page locks where a single table lock would usually be taken.
 		/// </summary>
-		PagLock,
+		PageLock,
 		/// <summary>
 		/// Perform a scan with the same locking semantics as a transaction running at the READ COMMITTED isolation level. By default, SQL Server 2000 operates at this isolation level.
 		/// </summary>
@@ -81,7 +81,7 @@ namespace Cybertivity.Data.Management.Sql2k {
 		/// <summary>
 		/// Use page locks where a single table lock would usually be taken.
 		/// </summary>
-		PagLock,
+		PageLock,
 		/// <summary>
 		/// Perform a scan with the same locking semantics as a transaction running at the READ COMMITTED isolation level. By default, SQL Server 2000 operates at this isolation level.
 		/// </summary>
