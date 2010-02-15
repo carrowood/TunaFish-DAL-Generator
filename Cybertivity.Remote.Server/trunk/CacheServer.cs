@@ -9,7 +9,7 @@ using System.Collections.Specialized;
 using Cybertivity.Remote.InterfaceLib;
 
 // Configure _log4net using the .config file
-[assembly: log4net.Config.DOMConfigurator(Watch=true)]
+[assembly: log4net.Config.XmlConfigurator(Watch=true)]
 // This will cause _log4net to look for a configuration file
 // called TestApp.exe.config in the application base
 // directory (i.e. the directory containing TestApp.exe)

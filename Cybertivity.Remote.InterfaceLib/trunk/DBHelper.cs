@@ -31,7 +31,7 @@ namespace Cybertivity.Remote.InterfaceLib {
 			InstanceHash = this.GetHashCode();
 			if(!_isConfigured){
 				//for running under IIS
-				log4net.Config.DOMConfigurator.Configure();
+                log4net.Config.XmlConfigurator.Configure();
 				_isConfigured = true;
 				PrintLoadedAssemblies();				
 			}
