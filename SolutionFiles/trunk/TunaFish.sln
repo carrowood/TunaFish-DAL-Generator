@@ -1,5 +1,5 @@
-Microsoft Visual Studio Solution File, Format Version 10.00
-# Visual Studio 2008
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.CacheLib", "..\..\Cybertivity.CacheLib\trunk\Cybertivity.CacheLib.csproj", "{EA1B80AA-B979-4451-AC45-8CACFF2A30E6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cybertivity.CacheLib.Test", "..\..\Cybertivity.CacheLib.Test\trunk\Cybertivity.CacheLib.Test.csproj", "{C89E71DE-67A0-4CF3-94BF-0174B916A6D6}"
